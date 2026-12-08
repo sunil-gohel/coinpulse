@@ -22,6 +22,7 @@ Error:
 | 401 | `INVALID_CREDENTIALS` | Wrong email or password |
 | 404 | `NOT_FOUND` | Resource or route does not exist |
 | 409 | `EMAIL_TAKEN` | Register with existing email |
+| 409 | `DUPLICATE_KEY` | A unique field already exists (generic fallback) |
 | 429 | `RATE_LIMITED` | Too many requests |
 | 502 | `UPSTREAM_ERROR` | CoinGecko failed and no snapshot exists |
 | 500 | `INTERNAL_ERROR` | Anything else |

@@ -63,12 +63,12 @@ coinpulse/
         ├── services/          # marketService (CoinGecko + cache), portfolioService (P/L math)
         ├── models/            # User, Watchlist, Transaction, MarketSnapshot
         ├── middleware/        # requireAuth, validate, errorHandler, notFound
-        └── utils/             # AppError, asyncHandler
+        └── utils/             # AppError
 ```
 
 ## 4. Request flow
 `route → validate(zod) → requireAuth (if protected) → controller → service → model/API → JSON response`
-All errors are thrown as `AppError(status, message)` and formatted by one `errorHandler` middleware:
+All errors are thrown as `AppError(status, message)` and formatted by one `errorHandler` middleware. Express 5 forwards errors from async route handlers to it automatically, so no `asyncHandler` wrapper is needed:
 ```json
 { "success": false, "error": { "message": "Invalid credentials", "code": "INVALID_CREDENTIALS" } }
 ```
