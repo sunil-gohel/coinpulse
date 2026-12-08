@@ -12,7 +12,7 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 
 ## Phase 1 — Backend foundation (Days 2–3)
 - [x] **T1.1** Scaffold `server/`: Express app, `server.js`/`app.js`, nodemon, morgan, helmet, cors, cookie-parser, `GET /api/health`. → `chore(server): scaffold express app`
-- [ ] **T1.2** `config/env.js` (zod-validated env), `config/db.js` (Mongoose connect), `AppError`, `errorHandler`, `notFound`, `validate` middleware. → `feat(server): add config, db connection and error handling`
+- [x] **T1.2** `config/env.js` (zod-validated env), `config/db.js` (Mongoose connect), `AppError`, `errorHandler`, `notFound`, `validate` middleware. → `feat(server): add config, db connection and error handling`
 
 ## Phase 2 — Auth backend (Days 3–4)
 - [ ] **T2.1** `User` model + register/login/logout/me controllers, JWT cookie, `requireAuth`, auth rate limit. → `feat(auth): add jwt cookie authentication`
