@@ -11,7 +11,7 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 - [x] **T0.3** Create CoinGecko Demo account and API key.
 
 ## Phase 1 — Backend foundation (Days 2–3)
-- [ ] **T1.1** Scaffold `server/`: Express app, `server.js`/`app.js`, nodemon, morgan, helmet, cors, cookie-parser, `GET /api/health`. → `chore(server): scaffold express app`
+- [x] **T1.1** Scaffold `server/`: Express app, `server.js`/`app.js`, nodemon, morgan, helmet, cors, cookie-parser, `GET /api/health`. → `chore(server): scaffold express app`
 - [ ] **T1.2** `config/env.js` (zod-validated env), `config/db.js` (Mongoose connect), `AppError`, `asyncHandler`, `errorHandler`, `notFound`, `validate` middleware. → `feat(server): add config, db connection and error handling`
 
 ## Phase 2 — Auth backend (Days 3–4)
