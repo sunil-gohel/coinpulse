@@ -1,4 +1,5 @@
-// Temporary design-token preview for T4.1. T4.2 replaces this with the router and app shell.
+// Development-only page at /design (see router.jsx) to check tokens and components by eye.
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 
 const TOKENS = [
@@ -54,12 +55,12 @@ function Section({ title, children }) {
   );
 }
 
-export default function App() {
+export default function DesignPreview() {
   return (
-    <main className="mx-auto max-w-7xl space-y-10 px-4 py-8 md:px-6">
+    <div className="space-y-10">
       <header>
-        <h1 className="text-3xl font-semibold">CoinPulse</h1>
-        <p className="mt-1 text-text-muted">Design token preview (T4.1). This page is replaced by the app shell in T4.2.</p>
+        <h1 className="text-3xl font-semibold">Design preview</h1>
+        <p className="mt-1 text-text-muted">Development only. Tokens and components from DESIGN.md.</p>
       </header>
 
       <Section title="StatCard">
@@ -95,6 +96,17 @@ export default function App() {
         </div>
       </Section>
 
+      <Section title="Toast (4 s, top-right desktop / top-center mobile)">
+        <div className="flex flex-wrap gap-3">
+          <Button variant="secondary" onClick={() => toast.success('Transaction added')}>
+            Show success toast
+          </Button>
+          <Button variant="secondary" onClick={() => toast.error('Could not reach the server')}>
+            Show error toast
+          </Button>
+        </div>
+      </Section>
+
       <Section title="Tabular numbers (columns line up)">
         <div className="w-full max-w-xs rounded-xl border border-border bg-surface p-4 text-right text-sm tabular-nums">
           <p>$97,000.12</p>
@@ -102,6 +114,6 @@ export default function App() {
           <p>$0.000012</p>
         </div>
       </Section>
-    </main>
+    </div>
   );
 }
