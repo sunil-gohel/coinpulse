@@ -26,7 +26,7 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 - [x] **T4.1** Scaffold `client/` with Vite + React, Tailwind, shadcn/ui init, Inter font, design tokens from DESIGN.md, Vite proxy for `/api`. → `chore(client): scaffold vite react app with tailwind and shadcn`
 - [x] **T4.2** App shell: router, layout with sidebar/bottom nav, axios instance, TanStack Query provider, toast, 404 page, cold-start loader. → `feat(client): add app shell and routing`
 - [x] **T4.2b** Glass design pass: glass tokens + `.glass` utility, floating pill bottom nav, glass header/top nav/sidebar/dropdown/toast, background glows, reduced-transparency fallback, `/design` preview (DESIGN.md §10). → `feat(ui): add glass design system`
-- [ ] **T4.3** Shared components: StatCard, ChangePill, CoinCell, Sparkline, DataTable, Skeletons, EmptyState, number formatters. → `feat(ui): add shared components and formatters`
+- [x] **T4.3** Shared components: StatCard, ChangePill, CoinCell, Sparkline, DataTable, Skeletons, EmptyState, number formatters. → `feat(ui): add shared components and formatters`
 
 ## Phase 5 — Auth frontend (Day 8)
 - [x] **T5.1** Login + Register pages, `useAuth` hook (`/me`), ProtectedRoute with `next` redirect, logout, demo login button. Demo login needs the demo user from the T9.1 seed. → `feat(auth): add login and register pages`
