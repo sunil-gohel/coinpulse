@@ -19,7 +19,7 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 - [x] **T2.2** Test all auth endpoints with the VS Code REST Client extension; save the requests in `docs/api.http`. → `docs: add rest client requests for auth`
 
 ## Phase 3 — Market backend (Days 4–5)
-- [ ] **T3.1** `marketService`: CoinGecko axios client, node-cache, in-flight de-dupe, `MarketSnapshot` fallback. → `feat(market): add coingecko service with caching`
+- [x] **T3.1** `marketService`: CoinGecko axios client, node-cache, in-flight de-dupe, `MarketSnapshot` fallback. → `feat(market): add coingecko service with caching`
 - [ ] **T3.2** Market routes: coins list (search + pagination), coin detail, chart, search. → `feat(market): add market endpoints`
 
 ## Phase 4 — Frontend foundation (Days 6–7)
