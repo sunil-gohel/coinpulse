@@ -1,0 +1,112 @@
+import { useMemo, useState } from 'react';
+import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
+import { useMediaQuery } from '@/hooks/use-media-query';
+import { cn } from '@/lib/utils';
+
+// Tailwind needs full class names, so map each breakpoint to literal classes.
+const HIDE_BELOW = { md: 'hidden md:table-cell', lg: 'hidden lg:table-cell' };
+
+function compare(a, b) {
+  if (a == null) return 1; // empty values always go last
+  if (b == null) return -1;
+  return typeof a === 'string' ? a.localeCompare(b) : a - b;
+}
+
+function SortIcon({ direction }) {
+  const Icon = direction === 'asc' ? ArrowUp : direction === 'desc' ? ArrowDown : ArrowUpDown;
+  return <Icon className={cn('size-3.5', !direction && 'opacity-50')} aria-hidden="true" />;
+}
+
+/**
+ * DESIGN.md §5: sticky header, sortable columns, right-aligned numbers, surface-2 row hover.
+ * Below 640px a table does not fit, so rows render as cards via `renderMobileCard` (DESIGN.md §4).
+ *
+ * columns: [{ key, header, cell(row), sortValue?(row), align?: 'right', hideBelow?: 'md' | 'lg' }]
+ * A column is sortable when it has `sortValue`.
+ */
+export function DataTable({ columns, rows, getRowKey, renderMobileCard, defaultSort, caption }) {
+  const [sort, setSort] = useState(defaultSort ?? null);
+  const isTable = useMediaQuery('(min-width: 640px)');
+
+  const sortedRows = useMemo(() => {
+    const column = columns.find((c) => c.key === sort?.key);
+    if (!column?.sortValue) return rows;
+    const sign = sort.direction === 'asc' ? 1 : -1;
+    return [...rows].sort((a, b) => sign * compare(column.sortValue(a), column.sortValue(b)));
+  }, [rows, columns, sort]);
+
+  const toggleSort = (key) =>
+    setSort((current) =>
+      current?.key === key ? { key, direction: current.direction === 'asc' ? 'desc' : 'asc' } : { key, direction: 'desc' },
+    );
+
+  if (!isTable) {
+    return (
+      <ul className="space-y-2" aria-label={caption}>
+        {sortedRows.map((row) => (
+          <li key={getRowKey(row)}>{renderMobileCard(row)}</li>
+        ))}
+      </ul>
+    );
+  }
+
+  return (
+    <div className="rounded-xl border border-border bg-surface">
+      <table className="w-full text-sm">
+        {caption && <caption className="sr-only">{caption}</caption>}
+        <thead>
+          <tr>
+            {columns.map((column) => {
+              const direction = sort?.key === column.key ? sort.direction : null;
+              const alignRight = column.align === 'right';
+              return (
+                <th
+                  key={column.key}
+                  scope="col"
+                  aria-sort={direction ? (direction === 'asc' ? 'ascending' : 'descending') : undefined}
+                  // top-16 clears the sticky tablet top nav; on desktop the sidebar is beside the table.
+                  className={cn(
+                    'sticky top-16 z-10 border-b border-border bg-surface px-4 py-3 text-xs font-medium text-text-muted first:rounded-tl-xl last:rounded-tr-xl lg:top-0',
+                    alignRight ? 'text-right' : 'text-left',
+                    HIDE_BELOW[column.hideBelow],
+                  )}
+                >
+                  {column.sortValue ? (
+                    <button
+                      type="button"
+                      onClick={() => toggleSort(column.key)}
+                      className={cn('inline-flex min-h-6 items-center gap-1 rounded hover:text-text', alignRight && 'flex-row-reverse')}
+                    >
+                      {column.header}
+                      <SortIcon direction={direction} />
+                    </button>
+                  ) : (
+                    column.header
+                  )}
+                </th>
+              );
+            })}
+          </tr>
+        </thead>
+        <tbody>
+          {sortedRows.map((row) => (
+            <tr key={getRowKey(row)} className="border-b border-border transition-colors last:border-b-0 hover:bg-surface-2">
+              {columns.map((column) => (
+                <td
+                  key={column.key}
+                  className={cn(
+                    'px-4 py-3',
+                    column.align === 'right' && 'text-right tabular-nums',
+                    HIDE_BELOW[column.hideBelow],
+                  )}
+                >
+                  {column.cell(row)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

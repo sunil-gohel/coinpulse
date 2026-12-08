@@ -67,6 +67,7 @@ Contrast: `--profit` and `--loss` text must stay ≥ 4.5:1 on `--bg`, `--surface
 - Line/area chart for price history; gradient fill from line color at 20% to 0%.
 - Donut chart for allocation; max 6 slices, the rest grouped as "Others".
 - Tooltips show full value and date. Axis text `--text-muted`, 12px.
+- Exception: the **Sparkline** is a plain SVG `<polyline>`, not Recharts. A markets page renders up to 100 of them, and a chart library per row is heavy for a 100×32px line. Optional `fill` prop adds a gradient under the line (line colour at 15% → 0%); tables use it without fill.
 
 ## 7. States checklist (every screen)
 - Loading (skeleton) · Empty · Error (with retry) · Success

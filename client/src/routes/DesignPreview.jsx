@@ -1,6 +1,8 @@
 // Development-only page at /design (see router.jsx) to check tokens and components by eye.
 import { toast } from 'sonner';
+import { ComponentsPreview } from '@/components/dev/ComponentsPreview';
 import { GlassPreview } from '@/components/dev/GlassPreview';
+import { StatCard } from '@/components/shared/StatCard';
 import { Button } from '@/components/ui/button';
 
 const TOKENS = [
@@ -24,30 +26,6 @@ const STATS = [
   { label: 'Total P/L', value: '+$1,134.12', change: 27.66 },
   { label: '24h change', value: '−$45.10', change: -0.85 },
 ];
-
-function ChangePill({ value }) {
-  const isUp = value >= 0;
-  const tone = isUp ? 'bg-profit/10 text-profit' : 'bg-loss/10 text-loss';
-  return (
-    <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium tabular-nums ${tone}`}>
-      <span aria-hidden="true">{isUp ? '▲' : '▼'}</span>
-      <span className="sr-only">{isUp ? 'up' : 'down'}</span>
-      {Math.abs(value).toFixed(2)}%
-    </span>
-  );
-}
-
-function StatCard({ label, value, change }) {
-  return (
-    <div className="rounded-xl border border-border bg-surface p-4 md:p-6">
-      <p className="text-xs text-text-muted">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tabular-nums md:text-3xl">{value}</p>
-      <div className="mt-3">
-        <ChangePill value={change} />
-      </div>
-    </div>
-  );
-}
 
 function Section({ title, children }) {
   return (
@@ -77,6 +55,8 @@ export default function DesignPreview() {
           ))}
         </div>
       </Section>
+
+      <ComponentsPreview Section={Section} />
 
       <Section title="Color tokens">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
