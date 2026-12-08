@@ -73,3 +73,38 @@ POST {{baseUrl}}/auth/logout
 
 ### 9. Current user after logout → 401 UNAUTHORIZED
 GET {{baseUrl}}/auth/me
+
+
+# ───────────────────────── Market (public, cached) ─────────────────────────
+# The server logs "[coingecko] GET ..." for every real CoinGecko call.
+# Send request 10 twice within 2 minutes: the second one must NOT add a new log line.
+
+### 10. Top coins, page 1 → 200 (20 coins, total 100)
+GET {{baseUrl}}/market/coins
+
+### 11. Search the cached list + pagination → 200
+GET {{baseUrl}}/market/coins?search=sol&page=1&perPage=5
+
+### 12. perPage over the limit → 400 VALIDATION_ERROR
+GET {{baseUrl}}/market/coins?perPage=101
+
+### 13. Coin detail → 200
+GET {{baseUrl}}/market/coins/bitcoin
+
+### 14. Unknown coin → 404 NOT_FOUND
+GET {{baseUrl}}/market/coins/not-a-real-coin-xyz
+
+### 15. Invalid coin id format → 400 VALIDATION_ERROR (never reaches CoinGecko)
+GET {{baseUrl}}/market/coins/BTC!
+
+### 16. Price chart, 7 days → 200
+GET {{baseUrl}}/market/coins/bitcoin/chart?days=7
+
+### 17. Unsupported chart range → 400 VALIDATION_ERROR
+GET {{baseUrl}}/market/coins/bitcoin/chart?days=5
+
+### 18. Search any coin (also outside the top 100) → 200
+GET {{baseUrl}}/market/search?q=pepe
+
+### 19. Search without text → 400 VALIDATION_ERROR
+GET {{baseUrl}}/market/search?q=

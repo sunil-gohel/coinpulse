@@ -60,6 +60,7 @@ Auth required → `200 { user }`, or `401` if not logged in.
 ## Market (public, cached)
 ### `GET /api/market/coins?page=1&perPage=20&search=sol`
 Returns coins from the cached top-100 list, filtered and paginated on the server.
+Query: `page` ≥ 1 (default 1), `perPage` 1–100 (default 20), `search` optional, max 50 chars, matches name or symbol (case-insensitive). `total` is the count after filtering.
 ```json
 {
   "success": true,
@@ -79,16 +80,17 @@ Returns coins from the cached top-100 list, filtered and paginated on the server
 ```
 
 ### `GET /api/market/coins/:id`
+`id` is a CoinGecko id: lowercase letters, digits and `-` only, max 100 chars (else `400 VALIDATION_ERROR`). Unknown coin → `404 NOT_FOUND`.
 Coin detail: `id, symbol, name, image, description (short), currentPrice, marketCap, marketCapRank, totalVolume, high24h, low24h, ath, athDate, circulatingSupply, maxSupply, change24h, change7d, change30d`.
 
 ### `GET /api/market/coins/:id/chart?days=7`
-`days` ∈ `1 | 7 | 30 | 365`.
+`days` ∈ `1 | 7 | 30 | 365` (default 7). Same `id` rules as above.
 ```json
 { "success": true, "data": { "prices": [[1733641200000, 97000.12], ["..."]] } }
 ```
 
 ### `GET /api/market/search?q=pepe`
-Search any coin (for adding transactions for coins outside the top 100).
+Search any coin (for adding transactions for coins outside the top 100). `q` is required, 1–50 chars.
 ```json
 { "success": true, "data": { "results": [ { "id": "pepe", "symbol": "PEPE", "name": "Pepe", "thumb": "https://..." } ] } }
 ```
