@@ -1,6 +1,6 @@
 # API DOCUMENTATION
 
-Base URL: `/api` (local: `http://localhost:5000/api`, production: proxied through Vercel).
+Base URL: `/api` (local: `http://localhost:5050/api`, production: proxied through Vercel).
 All requests and responses are JSON. Auth uses an httpOnly cookie named `token`; the client must send requests with `withCredentials: true`.
 
 ## Response format

@@ -44,7 +44,7 @@ If code and docs disagree, stop and ask me. Update the docs when we agree on a c
 ## Commands
 ```bash
 # server
-cd server && npm install && npm run dev    # http://localhost:5000
+cd server && npm install && npm run dev    # http://localhost:5050
 # client
 cd client && npm install && npm run dev    # http://localhost:5173
 ```

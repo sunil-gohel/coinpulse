@@ -32,7 +32,7 @@ The client (`*.vercel.app`) and API (`*.onrender.com`) are different sites. Brow
   ]
 }
 ```
-In local dev, Vite's `server.proxy` does the same job (`/api` → `http://localhost:5000`).
+In local dev, Vite's `server.proxy` does the same job (`/api` → `http://localhost:5050`).
 
 ## 3. Folder structure (monorepo)
 ```
@@ -110,7 +110,7 @@ For each coin, from the user's transactions sorted by date:
 ## 8. Environments
 | Env | Client | API | DB |
 |---|---|---|---|
-| Local | `localhost:5173` (Vite proxy) | `localhost:5000` | Atlas free cluster, db `coinpulse_dev` |
+| Local | `localhost:5173` (Vite proxy) | `localhost:5050` | Atlas free cluster, db `coinpulse_dev` |
 | Production | `coinpulse.vercel.app` | `coinpulse-api.onrender.com` | Atlas free cluster, db `coinpulse` |
 
 ## 9. Security checklist
