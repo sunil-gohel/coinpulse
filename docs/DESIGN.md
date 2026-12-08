@@ -9,7 +9,7 @@ Design is done directly in code with Tailwind CSS + shadcn/ui. No Figma. This fi
 4. **Mobile-ready.** Every screen works at 360px width.
 
 ## 2. Color tokens (dark theme default)
-Define as CSS variables in `client/src/index.css` and map them in `tailwind.config.js`.
+Define as CSS variables in `client/src/index.css` and map them to Tailwind utilities with `@theme inline` in the same file (Tailwind v4 has no `tailwind.config.js`). shadcn/ui variables (`--background`, `--card`, `--ring`, …) point at these tokens, so shadcn components follow this palette automatically. Utility names: `bg-bg`, `bg-surface`, `bg-surface-2`, `border-border`, `text-text`, `text-text-muted`, `bg-primary`, `text-profit`, `text-loss`, `text-warning`.
 
 | Token | Hex | Use |
 |---|---|---|
@@ -21,10 +21,13 @@ Define as CSS variables in `client/src/index.css` and map them in `tailwind.conf
 | `--text-muted` | `#8A93A6` | Labels, secondary text |
 | `--primary` | `#F0B90B` | Primary buttons, active nav, focus ring |
 | `--profit` | `#16C784` | Positive change, buy |
-| `--loss` | `#EA3943` | Negative change, sell |
+| `--loss` | `#EF6970` | Negative change, sell (lightened from `#EA3943` to pass 4.5:1 contrast on `--surface-2`) |
 | `--warning` | `#F5A524` | Warnings |
 
 Rule: never show profit/loss with color alone — always add a `+`/`−` sign or an ▲/▼ icon (accessibility).
+Pills: arrow only. Tables/text: signed percentage (+2.34%).
+
+Contrast: `--profit` and `--loss` text must stay ≥ 4.5:1 on `--bg`, `--surface` and `--surface-2`, including on their own 10% tint (ChangePill). Checked values: profit lowest 6.13:1, loss lowest 4.64:1 (both on `--surface-2` pill).
 
 ## 3. Typography
 - Font: **Inter** (Google Fonts, free). Numbers use `font-variant-numeric: tabular-nums` so columns line up.
@@ -33,7 +36,7 @@ Rule: never show profit/loss with color alone — always add a `+`/`−` sign or
 
 ## 4. Spacing & layout
 - 4px base grid (Tailwind default). Card padding `p-4` mobile, `p-6` desktop.
-- Radius: `rounded-xl` cards, `rounded-lg` buttons and inputs.
+- Radius: `rounded-xl` cards (12px), `rounded-lg` buttons and inputs (8px). Set by shadcn's `--radius: 0.5rem` in `index.css`.
 - Layout: left sidebar (240px) on ≥1024px; bottom tab bar on mobile.
 - Max content width `1280px`, centered.
 
@@ -47,11 +50,11 @@ Rule: never show profit/loss with color alone — always add a `+`/`−` sign or
 ## 5. Components (shadcn/ui based)
 | Component | Notes |
 |---|---|
-| Button | Variants: `primary`, `secondary`, `ghost`, `destructive`. Loading state shows a spinner and disables the button. |
+| Button | Variants: `primary`, `secondary`, `ghost`, `destructive`. Loading state shows a spinner and disables the button. Disabled (any variant): `surface-2` background, `text-muted` text, `cursor-not-allowed` — never a faded primary. |
 | Input / Select / DatePicker | Label above, error text below in `--loss`. |
 | Card | `bg-surface border border-border rounded-xl` |
 | StatCard | Label (muted, 12px) + value (24–32px, tabular) + change pill. |
-| ChangePill | `▲ 2.34%` green or `▼ 1.20%` red, small rounded background at 10% opacity. |
+| ChangePill | `▲ 2.34%` green or `▼ 1.20%` red — arrow only, no `+`/`−` sign. Small rounded background at 10% opacity. Screen-reader text says "up"/"down". |
 | DataTable | Sticky header, sortable columns, right-aligned numbers, row hover `surface-2`. |
 | CoinCell | 24px coin logo + name + muted symbol. |
 | Sparkline | 7-day mini line chart, 100×32px, colored by 7d trend. |
