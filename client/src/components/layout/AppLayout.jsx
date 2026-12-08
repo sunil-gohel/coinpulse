@@ -1,5 +1,6 @@
 import { Outlet, ScrollRestoration } from 'react-router';
 import { BottomNav } from './BottomNav';
+import { MobileHeader } from './MobileHeader';
 import { Sidebar } from './Sidebar';
 import { TopNav } from './TopNav';
 
@@ -16,6 +17,7 @@ export function AppLayout() {
       <Sidebar />
 
       <div className="lg:pl-60">
+        <MobileHeader />
         <TopNav />
         {/* On mobile the extra bottom padding keeps the last content above the fixed bottom nav. */}
         <main

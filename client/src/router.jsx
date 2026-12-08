@@ -1,5 +1,8 @@
 import { createBrowserRouter } from 'react-router';
+import { GuestRoute } from '@/components/auth/GuestRoute';
+import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { AppLayout } from '@/components/layout/AppLayout';
+import { AuthAwareLayout } from '@/components/layout/AuthAwareLayout';
 import { PublicLayout } from '@/components/layout/PublicLayout';
 import CoinDetail from '@/routes/CoinDetail';
 import Dashboard from '@/routes/Dashboard';
@@ -22,20 +25,33 @@ export const router = createBrowserRouter([
     element: <PublicLayout />,
     children: [
       { path: '/', element: <Landing /> },
-      { path: '/login', element: <Login /> },
-      { path: '/register', element: <Register /> },
+      {
+        element: <GuestRoute />,
+        children: [
+          { path: '/login', element: <Login /> },
+          { path: '/register', element: <Register /> },
+        ],
+      },
     ],
   },
   {
-    element: <AppLayout />,
+    element: <ProtectedRoute />,
     children: [
-      { path: '/dashboard', element: <Dashboard /> },
-      { path: '/markets', element: <Markets /> },
-      { path: '/coins/:id', element: <CoinDetail /> },
-      { path: '/portfolio', element: <Portfolio /> },
-      { path: '/watchlist', element: <Watchlist /> },
-      ...devRoutes,
-      { path: '*', element: <NotFound /> },
+      {
+        element: <AppLayout />,
+        children: [
+          { path: '/dashboard', element: <Dashboard /> },
+          { path: '/markets', element: <Markets /> },
+          { path: '/coins/:id', element: <CoinDetail /> },
+          { path: '/portfolio', element: <Portfolio /> },
+          { path: '/watchlist', element: <Watchlist /> },
+          ...devRoutes,
+        ],
+      },
     ],
+  },
+  {
+    element: <AuthAwareLayout />,
+    children: [{ path: '*', element: <NotFound /> }],
   },
 ]);

@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router';
 import { cn } from '@/lib/utils';
+import { AccountMenu } from './AccountMenu';
 import { Logo } from './Logo';
 import { NAV_ITEMS } from './nav-items';
 
@@ -29,6 +30,9 @@ export function TopNav() {
             ))}
           </ul>
         </nav>
+        <div className="ml-auto">
+          <AccountMenu />
+        </div>
       </div>
     </header>
   );

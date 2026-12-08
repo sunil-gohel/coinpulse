@@ -1,12 +1,9 @@
 import { useEffect, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { LoaderCircle, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { api } from '@/lib/api-client';
+import { useAuth } from '@/hooks/use-auth';
 
 const SLOW_AFTER_MS = 3000;
-const RETRY_DELAY_MS = 3000;
-const MAX_RETRIES = 30; // ~90 s of waiting, longer than a Render cold start
 
 function useBecomesSlow(isWaiting) {
   const [isSlow, setIsSlow] = useState(false);
@@ -26,27 +23,21 @@ function FullPage({ children }) {
   );
 }
 
-// USER_FLOWS Flow 3: show a loader until the API answers, and keep retrying while it wakes up,
-// so the app opens by itself as soon as the server is ready.
+// USER_FLOWS Flow 3: show a loader until the session check (/auth/me) answers. useAuth keeps
+// retrying while the server wakes up, so the app opens by itself as soon as it is ready.
 export function ServerWakeGate({ children }) {
-  const health = useQuery({
-    queryKey: ['health'],
-    queryFn: () => api.get('/health'),
-    retry: (failureCount) => failureCount < MAX_RETRIES,
-    retryDelay: RETRY_DELAY_MS,
-    staleTime: Infinity,
-  });
-  const isWaiting = !health.isSuccess && health.isFetching;
+  const session = useAuth();
+  const isWaiting = !session.isSuccess && session.isFetching;
   const isSlow = useBecomesSlow(isWaiting);
 
-  if (health.isSuccess) return children;
+  if (session.isSuccess) return children;
 
-  if (health.isError && !health.isFetching) {
+  if (session.isError && !session.isFetching) {
     return (
       <FullPage>
         <p className="text-lg font-semibold">Can’t reach the server</p>
         <p className="text-sm text-text-muted">The CoinPulse API is not responding. Please try again in a moment.</p>
-        <Button onClick={() => health.refetch()}>
+        <Button onClick={() => session.refetch()}>
           <RefreshCw aria-hidden="true" />
           Retry
         </Button>

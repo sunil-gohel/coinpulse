@@ -59,7 +59,7 @@ Contrast: `--profit` and `--loss` text must stay ≥ 4.5:1 on `--bg`, `--surface
 | CoinCell | 24px coin logo + name + muted symbol. |
 | Sparkline | 7-day mini line chart, 100×32px, colored by 7d trend. |
 | Modal / Sheet | Dialog on desktop, bottom sheet on mobile (transaction form). |
-| Toast | Top-right desktop, top-center mobile. Auto-dismiss 4s. |
+| Toast | Top-right desktop, top-center mobile. Auto-dismiss 4s; toasts with an action button (Retry, Undo) stay 10s. |
 | Skeleton | Shown for every loading list/card — never a blank screen. |
 | EmptyState | Icon + one-line message + primary action (e.g. "Add your first transaction"). |
 
