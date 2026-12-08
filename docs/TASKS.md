@@ -6,9 +6,9 @@ Mark `[x]` when the task meets `ACCEPTANCE_CRITERIA.md`.
 Estimated total: ~3 weeks at 2–3 hours/day.
 
 ## Phase 0 — Setup (Day 1)
-- [ ] **T0.1** Create GitHub repo `coinpulse`, add these docs, `.gitignore` (node_modules, .env, dist), `.nvmrc`. → `docs: add project planning documents`
-- [ ] **T0.2** Create MongoDB Atlas free cluster, DB user, allow network access; get connection string.
-- [ ] **T0.3** Create CoinGecko Demo account and API key.
+- [x] **T0.1** Create GitHub repo `coinpulse`, add these docs, `.gitignore` (node_modules, .env, dist), `.nvmrc`. → `docs: add project planning documents`
+- [x] **T0.2** Create MongoDB Atlas free cluster, DB user, allow network access; get connection string.
+- [x] **T0.3** Create CoinGecko Demo account and API key.
 
 ## Phase 1 — Backend foundation (Days 2–3)
 - [ ] **T1.1** Scaffold `server/`: Express app, `server.js`/`app.js`, nodemon, morgan, helmet, cors, cookie-parser, `GET /api/health`. → `chore(server): scaffold express app`
