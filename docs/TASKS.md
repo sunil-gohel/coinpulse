@@ -28,7 +28,7 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 - [ ] **T4.3** Shared components: StatCard, ChangePill, CoinCell, Sparkline, DataTable, Skeletons, EmptyState, number formatters. → `feat(ui): add shared components and formatters`
 
 ## Phase 5 — Auth frontend (Day 8)
-- [ ] **T5.1** Login + Register pages, `useAuth` hook (`/me`), ProtectedRoute with `next` redirect, logout, demo login button. → `feat(auth): add login and register pages`
+- [x] **T5.1** Login + Register pages, `useAuth` hook (`/me`), ProtectedRoute with `next` redirect, logout, demo login button. Demo login needs the demo user from the T9.1 seed. → `feat(auth): add login and register pages`
 
 ## Phase 6 — Markets frontend (Days 9–10)
 - [ ] **T6.1** Markets page: table/cards, search, pagination, auto-refresh, stale banner, CoinGecko footer. Also downsample `sparkline7d` on the server from 168 to ~40 points (a 20-coin page is ~67 KB today; a 100×32px sparkline does not need more). → `feat(market): add markets page`
