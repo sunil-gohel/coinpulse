@@ -20,7 +20,7 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 
 ## Phase 3 — Market backend (Days 4–5)
 - [x] **T3.1** `marketService`: CoinGecko axios client, node-cache, in-flight de-dupe, `MarketSnapshot` fallback. → `feat(market): add coingecko service with caching`
-- [ ] **T3.2** Market routes: coins list (search + pagination), coin detail, chart, search. → `feat(market): add market endpoints`
+- [x] **T3.2** Market routes: coins list (search + pagination), coin detail, chart, search. → `feat(market): add market endpoints`
 
 ## Phase 4 — Frontend foundation (Days 6–7)
 - [ ] **T4.1** Scaffold `client/` with Vite + React, Tailwind, shadcn/ui init, Inter font, design tokens from DESIGN.md, Vite proxy for `/api`. → `chore(client): scaffold vite react app with tailwind and shadcn`
@@ -31,7 +31,7 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 - [ ] **T5.1** Login + Register pages, `useAuth` hook (`/me`), ProtectedRoute with `next` redirect, logout, demo login button. → `feat(auth): add login and register pages`
 
 ## Phase 6 — Markets frontend (Days 9–10)
-- [ ] **T6.1** Markets page: table/cards, search, pagination, auto-refresh, stale banner, CoinGecko footer. → `feat(market): add markets page`
+- [ ] **T6.1** Markets page: table/cards, search, pagination, auto-refresh, stale banner, CoinGecko footer. Also downsample `sparkline7d` on the server from 168 to ~40 points (a 20-coin page is ~67 KB today; a 100×32px sparkline does not need more). → `feat(market): add markets page`
 - [ ] **T6.2** Coin detail page: header, chart with ranges, stats grid. → `feat(market): add coin detail page`
 
 ## Phase 7 — Watchlist (Day 11)
