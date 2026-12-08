@@ -1,0 +1,150 @@
+# API DOCUMENTATION
+
+Base URL: `/api` (local: `http://localhost:5000/api`, production: proxied through Vercel).
+All requests and responses are JSON. Auth uses an httpOnly cookie named `token`; the client must send requests with `withCredentials: true`.
+
+## Response format
+Success:
+```json
+{ "success": true, "data": { } }
+```
+Error:
+```json
+{ "success": false, "error": { "message": "Human readable message", "code": "ERROR_CODE", "details": [] } }
+```
+
+### Common error codes
+| HTTP | code | When |
+|---|---|---|
+| 400 | `VALIDATION_ERROR` | Body/query/params failed zod validation (`details` lists fields) |
+| 400 | `INSUFFICIENT_QUANTITY` | Sell quantity is more than held |
+| 401 | `UNAUTHORIZED` | Missing/invalid/expired token |
+| 401 | `INVALID_CREDENTIALS` | Wrong email or password |
+| 404 | `NOT_FOUND` | Resource or route does not exist |
+| 409 | `EMAIL_TAKEN` | Register with existing email |
+| 429 | `RATE_LIMITED` | Too many requests |
+| 502 | `UPSTREAM_ERROR` | CoinGecko failed and no snapshot exists |
+| 500 | `INTERNAL_ERROR` | Anything else |
+
+---
+
+## Health
+### `GET /api/health`
+Public. Used to wake Render and for uptime checks.
+```json
+{ "success": true, "data": { "status": "ok", "uptime": 123.4 } }
+```
+
+## Auth
+### `POST /api/auth/register`
+Body:
+```json
+{ "name": "Riya Shah", "email": "riya@example.com", "password": "Secret@123" }
+```
+Rules: name 2–50 chars; valid email; password ≥ 8 chars with a letter and a number.
+`201` → sets cookie, returns user:
+```json
+{ "success": true, "data": { "user": { "id": "665f...", "name": "Riya Shah", "email": "riya@example.com", "currency": "usd" } } }
+```
+
+### `POST /api/auth/login`
+Body: `{ "email": "...", "password": "..." }` → `200` sets cookie, returns `{ user }`. Wrong details → `401 INVALID_CREDENTIALS`.
+
+### `POST /api/auth/logout`
+Auth required. Clears cookie → `200 { "success": true, "data": null }`.
+
+### `GET /api/auth/me`
+Auth required → `200 { user }`, or `401` if not logged in.
+
+## Market (public, cached)
+### `GET /api/market/coins?page=1&perPage=20&search=sol`
+Returns coins from the cached top-100 list, filtered and paginated on the server.
+```json
+{
+  "success": true,
+  "data": {
+    "coins": [
+      {
+        "id": "solana", "symbol": "SOL", "name": "Solana",
+        "image": "https://...", "currentPrice": 142.31, "marketCap": 66000000000,
+        "marketCapRank": 5, "change24h": -1.24, "change7d": 4.8,
+        "sparkline7d": [140.1, 141.3, "..."]
+      }
+    ],
+    "page": 1, "perPage": 20, "total": 100,
+    "stale": false, "updatedAt": "2026-12-08T07:00:00.000Z"
+  }
+}
+```
+
+### `GET /api/market/coins/:id`
+Coin detail: `id, symbol, name, image, description (short), currentPrice, marketCap, marketCapRank, totalVolume, high24h, low24h, ath, athDate, circulatingSupply, maxSupply, change24h, change7d, change30d`.
+
+### `GET /api/market/coins/:id/chart?days=7`
+`days` ∈ `1 | 7 | 30 | 365`.
+```json
+{ "success": true, "data": { "prices": [[1733641200000, 97000.12], ["..."]] } }
+```
+
+### `GET /api/market/search?q=pepe`
+Search any coin (for adding transactions for coins outside the top 100).
+```json
+{ "success": true, "data": { "results": [ { "id": "pepe", "symbol": "PEPE", "name": "Pepe", "thumb": "https://..." } ] } }
+```
+
+## Watchlist (auth required)
+### `GET /api/watchlist`
+Returns the user's coins with live market data (same shape as market coin objects).
+
+### `POST /api/watchlist`
+Body: `{ "coinId": "bitcoin" }` → `201` updated list. Duplicate is ignored. Max 50 → `400`.
+
+### `DELETE /api/watchlist/:coinId`
+`200` updated list.
+
+## Transactions (auth required)
+### `GET /api/transactions?coinId=bitcoin&page=1&limit=20`
+Newest first. `coinId` optional.
+```json
+{ "success": true, "data": { "transactions": [ { "id": "...", "coinId": "bitcoin", "symbol": "BTC", "coinName": "Bitcoin", "image": "...", "type": "buy", "quantity": 0.05, "pricePerCoin": 60000, "fee": 2, "date": "2026-10-01T00:00:00.000Z", "note": "" } ], "page": 1, "limit": 20, "total": 12 } }
+```
+
+### `POST /api/transactions`
+Body:
+```json
+{ "coinId": "bitcoin", "symbol": "BTC", "coinName": "Bitcoin", "image": "https://...", "type": "buy", "quantity": 0.05, "pricePerCoin": 60000, "fee": 2, "date": "2026-10-01", "note": "First buy" }
+```
+`201` created transaction. Sell more than held → `400 INSUFFICIENT_QUANTITY`. Future date → `400 VALIDATION_ERROR`.
+
+### `PATCH /api/transactions/:id`
+Any subset of the fields above → `200` updated. Must belong to the user, else `404`. Re-checks that holdings never go below zero.
+
+### `DELETE /api/transactions/:id`
+`200 { "success": true, "data": null }`. Rejected with `400 INSUFFICIENT_QUANTITY` if deleting a buy would make a later sell invalid.
+
+## Portfolio (auth required)
+### `GET /api/portfolio/summary`
+```json
+{
+  "success": true,
+  "data": {
+    "totalValue": 5234.12, "totalCost": 4100.00,
+    "unrealisedPnL": 1134.12, "unrealisedPnLPercent": 27.66,
+    "realisedPnL": 120.50, "change24hValue": -45.10, "change24hPercent": -0.85,
+    "allocation": [ { "coinId": "bitcoin", "symbol": "BTC", "value": 3100.00, "percent": 59.2 } ],
+    "topGainer": { "coinId": "solana", "pnlPercent": 64.2 },
+    "topLoser": { "coinId": "cardano", "pnlPercent": -12.4 },
+    "stale": false, "updatedAt": "2026-12-08T07:00:00.000Z"
+  }
+}
+```
+
+### `GET /api/portfolio/holdings`
+```json
+{ "success": true, "data": { "holdings": [ { "coinId": "bitcoin", "symbol": "BTC", "name": "Bitcoin", "image": "...", "quantity": 0.05, "avgBuyPrice": 60000, "currentPrice": 97000, "costBasis": 3000, "currentValue": 4850, "unrealisedPnL": 1850, "pnlPercent": 61.67, "change24h": 1.2 } ] } }
+```
+Coins with quantity 0 are excluded.
+
+## Rate limits
+- `/api/auth/*`: 20 requests / 15 min / IP
+- All other routes: 300 requests / 15 min / IP

@@ -1,0 +1,81 @@
+# DESIGN — UI/UX Guidelines
+
+Design is done directly in code with Tailwind CSS + shadcn/ui. No Figma. This file is the single source of truth for the look and feel.
+
+## 1. Principles
+1. **Data first.** Numbers are the hero. Big, aligned, easy to scan.
+2. **Calm, not flashy.** Dark neutral surfaces; color only for meaning (profit, loss, focus).
+3. **Fast feedback.** Every action shows a loading state, a success toast or an error message.
+4. **Mobile-ready.** Every screen works at 360px width.
+
+## 2. Color tokens (dark theme default)
+Define as CSS variables in `client/src/index.css` and map them in `tailwind.config.js`.
+
+| Token | Hex | Use |
+|---|---|---|
+| `--bg` | `#0B0E14` | App background |
+| `--surface` | `#131722` | Cards, tables, sidebar |
+| `--surface-2` | `#1C2130` | Hover rows, inputs |
+| `--border` | `#262C3A` | Dividers, card borders |
+| `--text` | `#E6E8EE` | Primary text |
+| `--text-muted` | `#8A93A6` | Labels, secondary text |
+| `--primary` | `#F0B90B` | Primary buttons, active nav, focus ring |
+| `--profit` | `#16C784` | Positive change, buy |
+| `--loss` | `#EA3943` | Negative change, sell |
+| `--warning` | `#F5A524` | Warnings |
+
+Rule: never show profit/loss with color alone — always add a `+`/`−` sign or an ▲/▼ icon (accessibility).
+
+## 3. Typography
+- Font: **Inter** (Google Fonts, free). Numbers use `font-variant-numeric: tabular-nums` so columns line up.
+- Scale: `12 / 14 / 16 / 20 / 24 / 32 px` (Tailwind `text-xs` → `text-3xl`).
+- Body 14px on tables, 16px elsewhere. Headings semibold, body regular.
+
+## 4. Spacing & layout
+- 4px base grid (Tailwind default). Card padding `p-4` mobile, `p-6` desktop.
+- Radius: `rounded-xl` cards, `rounded-lg` buttons and inputs.
+- Layout: left sidebar (240px) on ≥1024px; bottom tab bar on mobile.
+- Max content width `1280px`, centered.
+
+### Breakpoints
+| Name | Width | Layout |
+|---|---|---|
+| Mobile | < 640px | Single column, bottom nav, tables become cards |
+| Tablet | 640–1023px | Two-column grids, top nav |
+| Desktop | ≥ 1024px | Sidebar + content |
+
+## 5. Components (shadcn/ui based)
+| Component | Notes |
+|---|---|
+| Button | Variants: `primary`, `secondary`, `ghost`, `destructive`. Loading state shows a spinner and disables the button. |
+| Input / Select / DatePicker | Label above, error text below in `--loss`. |
+| Card | `bg-surface border border-border rounded-xl` |
+| StatCard | Label (muted, 12px) + value (24–32px, tabular) + change pill. |
+| ChangePill | `▲ 2.34%` green or `▼ 1.20%` red, small rounded background at 10% opacity. |
+| DataTable | Sticky header, sortable columns, right-aligned numbers, row hover `surface-2`. |
+| CoinCell | 24px coin logo + name + muted symbol. |
+| Sparkline | 7-day mini line chart, 100×32px, colored by 7d trend. |
+| Modal / Sheet | Dialog on desktop, bottom sheet on mobile (transaction form). |
+| Toast | Top-right desktop, top-center mobile. Auto-dismiss 4s. |
+| Skeleton | Shown for every loading list/card — never a blank screen. |
+| EmptyState | Icon + one-line message + primary action (e.g. "Add your first transaction"). |
+
+## 6. Charts (Recharts)
+- Line/area chart for price history; gradient fill from line color at 20% to 0%.
+- Donut chart for allocation; max 6 slices, the rest grouped as "Others".
+- Tooltips show full value and date. Axis text `--text-muted`, 12px.
+
+## 7. States checklist (every screen)
+- Loading (skeleton) · Empty · Error (with retry) · Success
+- Server cold start: full-page loader with "Waking up the server, this can take up to a minute on free hosting."
+
+## 8. Accessibility
+- Color contrast ≥ 4.5:1 for text.
+- All interactive elements reachable by keyboard; visible focus ring (`--primary`).
+- Inputs have labels; icons-only buttons have `aria-label`.
+- Respect `prefers-reduced-motion`.
+
+## 9. Number formatting
+- Currency: `Intl.NumberFormat`, 2 decimals for ≥ $1, up to 6 significant digits below $1.
+- Large numbers: compact (`$1.23B`) in tables, full in detail views.
+- Percentages: 2 decimals with sign (`+3.45%`).

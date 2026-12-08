@@ -1,0 +1,67 @@
+# TASKS — Development Roadmap
+
+Work top to bottom, one task at a time. Each task = one plan → code → test → explain → commit.
+Mark `[x]` when the task meets `ACCEPTANCE_CRITERIA.md`.
+
+Estimated total: ~3 weeks at 2–3 hours/day.
+
+## Phase 0 — Setup (Day 1)
+- [ ] **T0.1** Create GitHub repo `coinpulse`, add these docs, `.gitignore` (node_modules, .env, dist), `.nvmrc`. → `docs: add project planning documents`
+- [ ] **T0.2** Create MongoDB Atlas free cluster, DB user, allow network access; get connection string.
+- [ ] **T0.3** Create CoinGecko Demo account and API key.
+
+## Phase 1 — Backend foundation (Days 2–3)
+- [ ] **T1.1** Scaffold `server/`: Express app, `server.js`/`app.js`, nodemon, morgan, helmet, cors, cookie-parser, `GET /api/health`. → `chore(server): scaffold express app`
+- [ ] **T1.2** `config/env.js` (zod-validated env), `config/db.js` (Mongoose connect), `AppError`, `asyncHandler`, `errorHandler`, `notFound`, `validate` middleware. → `feat(server): add config, db connection and error handling`
+
+## Phase 2 — Auth backend (Days 3–4)
+- [ ] **T2.1** `User` model + register/login/logout/me controllers, JWT cookie, `requireAuth`, auth rate limit. → `feat(auth): add jwt cookie authentication`
+- [ ] **T2.2** Test all auth endpoints with Thunder Client / Postman; save the collection in `docs/api-collection.json`. → `docs: add api collection for auth`
+
+## Phase 3 — Market backend (Days 4–5)
+- [ ] **T3.1** `marketService`: CoinGecko axios client, node-cache, in-flight de-dupe, `MarketSnapshot` fallback. → `feat(market): add coingecko service with caching`
+- [ ] **T3.2** Market routes: coins list (search + pagination), coin detail, chart, search. → `feat(market): add market endpoints`
+
+## Phase 4 — Frontend foundation (Days 6–7)
+- [ ] **T4.1** Scaffold `client/` with Vite + React, Tailwind, shadcn/ui init, Inter font, design tokens from DESIGN.md, Vite proxy for `/api`. → `chore(client): scaffold vite react app with tailwind and shadcn`
+- [ ] **T4.2** App shell: router, layout with sidebar/bottom nav, axios instance, TanStack Query provider, toast, 404 page, cold-start loader. → `feat(client): add app shell and routing`
+- [ ] **T4.3** Shared components: StatCard, ChangePill, CoinCell, Sparkline, DataTable, Skeletons, EmptyState, number formatters. → `feat(ui): add shared components and formatters`
+
+## Phase 5 — Auth frontend (Day 8)
+- [ ] **T5.1** Login + Register pages, `useAuth` hook (`/me`), ProtectedRoute with `next` redirect, logout, demo login button. → `feat(auth): add login and register pages`
+
+## Phase 6 — Markets frontend (Days 9–10)
+- [ ] **T6.1** Markets page: table/cards, search, pagination, auto-refresh, stale banner, CoinGecko footer. → `feat(market): add markets page`
+- [ ] **T6.2** Coin detail page: header, chart with ranges, stats grid. → `feat(market): add coin detail page`
+
+## Phase 7 — Watchlist (Day 11)
+- [ ] **T7.1** Backend: `Watchlist` model + routes. → `feat(watchlist): add watchlist api`
+- [ ] **T7.2** Frontend: watchlist page, ☆ toggle on markets/detail with optimistic update + undo. → `feat(watchlist): add watchlist ui`
+
+## Phase 8 — Portfolio (Days 12–15)
+- [ ] **T8.1** Backend: `Transaction` model + CRUD routes with ownership and quantity checks. → `feat(portfolio): add transactions api`
+- [ ] **T8.2** Backend: `portfolioService` (avg cost, P/L, allocation) + summary/holdings routes. Add a hand-calculated example as a unit test. → `feat(portfolio): add holdings and summary calculations`
+- [ ] **T8.3** Frontend: Add/Edit transaction modal/sheet with coin search combobox and total preview. → `feat(portfolio): add transaction form`
+- [ ] **T8.4** Frontend: Portfolio page (holdings table + transactions tab with edit/delete). → `feat(portfolio): add portfolio page`
+- [ ] **T8.5** Frontend: Dashboard (stat cards, allocation donut, top holdings, gainer/loser, empty state). "Your position" card on coin detail. → `feat(dashboard): add portfolio dashboard`
+
+## Phase 9 — Polish (Days 16–17)
+- [ ] **T9.1** Seed script with demo user + transactions. → `chore: add demo seed script`
+- [ ] **T9.2** Responsive pass at 360 / 768 / 1440; keyboard + Lighthouse accessibility pass. → `fix(ui): responsive and accessibility improvements`
+- [ ] **T9.3** Landing page (hero, features, CTA). → `feat: add landing page`
+
+## Phase 10 — Deploy (Day 18)
+- [ ] **T10.1** Deploy API on Render (env vars, start command, health check path `/api/health`). → `chore: add render deploy config`
+- [ ] **T10.2** Deploy client on Vercel with `vercel.json` rewrites; test login on the live URL. → `chore: add vercel config`
+- [ ] **T10.3** Run seed against production DB; final check against every item in ACCEPTANCE_CRITERIA.md.
+
+## Phase 11 — Showcase (Day 19)
+- [ ] **T11.1** README: live link, demo login, screenshots (desktop + mobile), 30-sec demo GIF, features, tech stack, architecture diagram, setup steps, "What I learned". → `docs: complete readme`
+- [ ] **T11.2** Pin repo on GitHub profile, add topics (`mern`, `react`, `nodejs`, `mongodb`, `express`, `crypto`), add to resume + LinkedIn.
+
+## Stretch (only after Phase 11)
+- [ ] S1 Currency toggle USD/INR
+- [ ] S2 Light theme
+- [ ] S3 CSV export of transactions
+- [ ] S4 In-app price alerts
+- [ ] S5 Tests (Vitest + Supertest) + GitHub Actions CI

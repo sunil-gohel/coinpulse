@@ -1,0 +1,121 @@
+# ARCHITECTURE
+
+## 1. High-level diagram
+```
+ Browser (React, Vite)                 Vercel
+ ┌──────────────────────┐   /api/*   ┌──────────────────────────┐
+ │  client.vercel.app   │ ─────────▶ │ rewrite → Render API URL │
+ └──────────────────────┘            └────────────┬─────────────┘
+                                                  ▼
+                                   Render (Express API, Node)
+                                   ┌────────────────────────────┐
+                                   │ routes → controllers →      │
+                                   │ services → models           │
+                                   │                             │
+                                   │ marketService ──▶ node-cache│
+                                   └──────┬──────────────┬───────┘
+                                          ▼              ▼
+                                  MongoDB Atlas     CoinGecko Demo API
+                                  (users, txns,     (prices, charts)
+                                   watchlist,
+                                   market snapshot)
+```
+
+## 2. Why the Vercel proxy?
+The client (`*.vercel.app`) and API (`*.onrender.com`) are different sites. Browsers increasingly block third-party cookies, which would break login. A rewrite in `client/vercel.json` sends `/api/*` to Render, so the browser sees one origin and the httpOnly cookie works.
+
+```json
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://<your-api>.onrender.com/api/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
+```
+In local dev, Vite's `server.proxy` does the same job (`/api` → `http://localhost:5000`).
+
+## 3. Folder structure (monorepo)
+```
+coinpulse/
+├── CLAUDE.md
+├── README.md
+├── docs/                      # all planning docs
+├── client/
+│   ├── vercel.json
+│   ├── .env.example
+│   └── src/
+│       ├── main.jsx, App.jsx
+│       ├── routes/            # page components (Dashboard, Markets, CoinDetail, ...)
+│       ├── components/
+│       │   ├── ui/            # shadcn/ui components
+│       │   └── ...            # StatCard, ChangePill, CoinCell, Sparkline, ...
+│       ├── features/          # auth/, market/, watchlist/, portfolio/  (hooks + api per feature)
+│       ├── lib/               # axios instance, formatters, queryClient
+│       └── index.css          # design tokens
+└── server/
+    ├── .env.example
+    └── src/
+        ├── server.js          # starts app, connects DB
+        ├── app.js             # express app, middleware, routes
+        ├── config/            # env.js (validated with zod), db.js
+        ├── routes/            # auth, market, watchlist, transactions, portfolio
+        ├── controllers/
+        ├── services/          # marketService (CoinGecko + cache), portfolioService (P/L math)
+        ├── models/            # User, Watchlist, Transaction, MarketSnapshot
+        ├── middleware/        # requireAuth, validate, errorHandler, notFound
+        └── utils/             # AppError, asyncHandler
+```
+
+## 4. Request flow
+`route → validate(zod) → requireAuth (if protected) → controller → service → model/API → JSON response`
+All errors are thrown as `AppError(status, message)` and formatted by one `errorHandler` middleware:
+```json
+{ "success": false, "error": { "message": "Invalid credentials", "code": "INVALID_CREDENTIALS" } }
+```
+
+## 5. Authentication
+1. `POST /api/auth/register` or `/login` → server checks password with bcrypt → signs JWT `{ sub: userId }` (expires 7d).
+2. JWT is set as cookie `token`: `httpOnly`, `secure` in production, `sameSite: 'lax'`, `maxAge` 7d.
+3. `requireAuth` middleware reads the cookie, verifies the JWT, attaches `req.user`.
+4. Client calls `GET /api/auth/me` on load to know if the user is logged in.
+5. `POST /api/auth/logout` clears the cookie.
+
+## 6. Market data & caching (protect the free API budget)
+The CoinGecko Demo plan allows **10,000 calls per month**. Only `marketService` talks to CoinGecko.
+
+| Data | CoinGecko endpoint | Cache TTL |
+|---|---|---|
+| Top 100 markets + sparkline | `/coins/markets?vs_currency=usd&per_page=100&sparkline=true&price_change_percentage=24h,7d` | 120 s |
+| Coin detail | `/coins/{id}` (no tickers/community/dev data) | 300 s |
+| Price chart | `/coins/{id}/market_chart?days={1,7,30,365}` | 10 min (1d) / 1 h (others) |
+| Search | `/search?query=` | 1 h |
+
+Rules:
+- Use one in-memory `node-cache`. Key = endpoint + params.
+- Holdings/watchlist prices are read from the cached top-100 list first; only coins outside it trigger `/simple/price` (batched, one call for all ids, TTL 120 s).
+- After each successful markets fetch, save it to the `MarketSnapshot` collection. If CoinGecko fails or returns 429, serve the last snapshot and add `"stale": true` to the response.
+- In-flight de-duplication: if a fetch for the same key is already running, await the same promise.
+- Budget check: ~120 s TTL ≈ max 720 market calls/day only while someone is using the app; Render sleeps when idle, so real usage stays far below the cap.
+
+## 7. Portfolio math (server, `portfolioService`)
+For each coin, from the user's transactions sorted by date:
+- `quantity = Σ buy.qty − Σ sell.qty`
+- Average cost method: on each buy, `avgCost = (avgCost × qty + price × buyQty) / (qty + buyQty)`; sells reduce quantity and do not change `avgCost`.
+- `costBasis = quantity × avgCost`
+- `currentValue = quantity × currentPrice`
+- `unrealisedPnL = currentValue − costBasis`, `pnlPercent = unrealisedPnL / costBasis × 100`
+- `realisedPnL += (sellPrice − avgCost) × sellQty` on each sell
+- A sell larger than the held quantity is rejected with `400 INSUFFICIENT_QUANTITY`.
+
+## 8. Environments
+| Env | Client | API | DB |
+|---|---|---|---|
+| Local | `localhost:5173` (Vite proxy) | `localhost:5000` | Atlas free cluster, db `coinpulse_dev` |
+| Production | `coinpulse.vercel.app` | `coinpulse-api.onrender.com` | Atlas free cluster, db `coinpulse` |
+
+## 9. Security checklist
+- Passwords hashed with bcrypt (cost 10).
+- `helmet()`, CORS limited to `CLIENT_URL`, `express-rate-limit` on `/api/auth/*` (e.g. 20 requests / 15 min / IP).
+- All input validated with zod; Mongo ObjectIds validated before queries.
+- Users can only read/modify their own watchlist and transactions (always filter by `userId`).
+- Secrets only in env vars; `.env` is git-ignored.
