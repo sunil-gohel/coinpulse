@@ -48,7 +48,7 @@ export function AccountMenu({ showName = false, align = 'end', side = 'bottom' }
         )}
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align={align} side={side} className="w-56 border border-border">
+      <DropdownMenuContent align={align} side={side} className="glass! w-56 border">
         <DropdownMenuLabel className="font-normal">
           <span className="block truncate text-sm font-medium text-text">{user.name}</span>
           <span className="block truncate text-xs text-text-muted">{user.email}</span>

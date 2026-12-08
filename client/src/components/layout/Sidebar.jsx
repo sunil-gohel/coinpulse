@@ -7,7 +7,7 @@ import { NAV_ITEMS } from './nav-items';
 // Desktop only (≥ 1024px), 240px wide, as in DESIGN.md §4.
 export function Sidebar() {
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-border bg-surface lg:flex">
+    <aside className="fixed inset-y-0 left-0 z-40 glass-subtle hidden w-60 flex-col border-r lg:flex">
       <div className="flex h-16 items-center px-5">
         <Logo />
       </div>
@@ -31,7 +31,7 @@ export function Sidebar() {
           ))}
         </ul>
       </nav>
-      <div className="mt-auto border-t border-border p-3">
+      <div className="mt-auto border-t border-(--glass-border) p-3">
         <AccountMenu showName align="start" side="top" />
       </div>
     </aside>

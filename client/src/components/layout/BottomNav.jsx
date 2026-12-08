@@ -2,24 +2,26 @@ import { NavLink } from 'react-router';
 import { cn } from '@/lib/utils';
 import { NAV_ITEMS } from './nav-items';
 
-// Mobile only (< 640px). The bottom padding keeps tabs above the iPhone home indicator;
-// env() only works because index.html sets viewport-fit=cover.
+// Mobile only (< 640px). A floating glass pill (DESIGN.md §10), 16px from the edges and
+// 16px + safe area from the bottom; env() only works because index.html sets viewport-fit=cover.
 export function BottomNav() {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] sm:hidden"
+      className="glass fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 rounded-full border p-1.5 sm:hidden"
     >
-      <ul className="grid grid-cols-4">
+      <ul className="grid grid-cols-4 gap-1">
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
           <li key={to}>
-            {/* min-h-14 (56px) and a quarter of the screen width: well above the 44×44px touch target. */}
+            {/* min-h-14 (56px) and ~80px wide: well above the 44×44px touch target. */}
             <NavLink
               to={to}
               className={({ isActive }) =>
                 cn(
-                  'flex min-h-14 min-w-11 flex-col items-center justify-center gap-1 px-1 text-xs font-medium transition-colors',
-                  isActive ? 'text-primary' : 'text-text-muted hover:text-text',
+                  'flex min-h-14 min-w-11 flex-col items-center justify-center gap-1 rounded-full px-1 text-xs font-medium transition-colors',
+                  isActive
+                    ? 'glass-pill text-primary'
+                    : 'text-glass-text-muted hover:text-text',
                 )
               }
             >

@@ -19,11 +19,12 @@ export function AppLayout() {
       <div className="lg:pl-60">
         <MobileHeader />
         <TopNav />
-        {/* On mobile the extra bottom padding keeps the last content above the fixed bottom nav. */}
+        {/* On mobile the bottom padding lets the last content scroll above the floating nav pill
+            (70px pill + 16px gap + safe area); everything else scrolls behind the glass. */}
         <main
           id="main"
           tabIndex={-1}
-          className="mx-auto w-full max-w-7xl px-4 pt-6 pb-[calc(5.5rem_+_env(safe-area-inset-bottom))] outline-none sm:pb-10 md:px-6"
+          className="mx-auto w-full max-w-7xl px-4 pt-6 pb-[calc(6.5rem_+_env(safe-area-inset-bottom))] outline-none sm:pb-10 md:px-6"
         >
           <Outlet />
         </main>

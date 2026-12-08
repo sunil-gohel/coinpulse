@@ -82,3 +82,37 @@ Contrast: `--profit` and `--loss` text must stay ≥ 4.5:1 on `--bg`, `--surface
 - Currency: `Intl.NumberFormat`, 2 decimals for ≥ $1, up to 6 significant digits below $1.
 - Large numbers: compact (`$1.23B`) in tables, full in detail views.
 - Percentages: 2 decimals with sign (`+3.45%`).
+
+## 10. Glass (floating surfaces)
+An Apple "Liquid Glass" style for elements that float above the page. It tells the user "this sits on top", so it is used **only** on floating or overlay elements:
+
+| Uses glass | Stays solid |
+|---|---|
+| Mobile bottom nav (floating pill), mobile header, tablet top nav, account dropdown, modal / bottom sheet, toast | Cards, tables, StatCards, forms, page content |
+| Desktop sidebar: **subtle** glass (translucent + highlight, no blur, see Performance) | |
+
+### Tokens (`index.css`)
+| Token | Value | Use |
+|---|---|---|
+| `--glass-bg` | `rgb(19 23 34 / 0.75)` (`--surface` at 75%) | Glass background |
+| `--glass-border` | `rgb(255 255 255 / 0.09)` | 1px edge |
+| `--glass-highlight` | `rgb(255 255 255 / 0.10)` | 1px inner line along the top edge (light catching the rim) |
+| `--glass-filter` | `blur(22px) saturate(180%)` | `backdrop-filter` |
+| `--glass-text-muted` | `#B8C0CF` | Secondary text on glass (instead of `--text-muted`) |
+
+Use the `.glass` utility class (background, border colour, highlight, shadow, blur). Add border sides on the element (`border`, `border-b`, ...). `.glass-pill` marks the active item inside glass; `.glass-subtle` is the no-blur sidebar version. On shadcn components that set their own background (e.g. dropdown), use `glass!` so it wins.
+
+### Floating bottom nav (mobile)
+- Pill shape (`rounded-full`), 16px from the screen edges and 16px + safe area from the bottom.
+- Active tab: a glass pill behind it (`.glass-pill`: `black/20` tint, 1px highlight + faint rim), icon and label in `--primary`. Inactive: `--glass-text-muted`. The tint is darker, not lighter, because a white tint drops `--primary` below 4.5:1 over a bright backdrop.
+- Page content scrolls behind it; `main` has enough bottom padding that the last item can scroll above it.
+
+### Background glows
+Glass only shows when something is behind it, so the app background has two very soft radial glows (primary top-left, profit bottom-right, ≤ 10% opacity) on a fixed layer behind everything. They are plain gradients, not blurred elements, so they cost nothing to render.
+
+### Accessibility
+- Text on glass must be ≥ 4.5:1 (WCAG formula), measured against the worst case: glass over a solid `--text` white or `--primary` yellow backdrop. At 75%: `--text` 7.1:1, `--glass-text-muted` 4.8:1, `--primary` 4.8:1, `--primary` on `.glass-pill` 6.1:1.
+- `prefers-reduced-transparency: reduce` and browsers without `backdrop-filter` get a solid `--surface` background.
+
+### Performance
+`backdrop-filter` is only used on small fixed/sticky elements (navs, header, menu, toast, sheet). Never on large scrolling areas, cards or lists. The desktop sidebar is full height, and nothing scrolls behind it, so it uses translucency without blur.

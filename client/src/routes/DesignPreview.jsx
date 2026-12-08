@@ -1,5 +1,6 @@
 // Development-only page at /design (see router.jsx) to check tokens and components by eye.
 import { toast } from 'sonner';
+import { GlassPreview } from '@/components/dev/GlassPreview';
 import { Button } from '@/components/ui/button';
 
 const TOKENS = [
@@ -13,6 +14,8 @@ const TOKENS = [
   ['--profit', '#16C784', 'Positive change, buy'],
   ['--loss', '#EF6970', 'Negative change, sell'],
   ['--warning', '#F5A524', 'Warnings'],
+  ['--glass-bg', 'surface 75%', 'Floating navs, menus, toasts'],
+  ['--glass-text-muted', '#B8C0CF', 'Secondary text on glass'],
 ];
 
 // Sample numbers only (from API_DOCUMENTATION.md), not live data.
@@ -62,6 +65,10 @@ export default function DesignPreview() {
         <h1 className="text-3xl font-semibold">Design preview</h1>
         <p className="mt-1 text-text-muted">Development only. Tokens and components from DESIGN.md.</p>
       </header>
+
+      <Section title="Glass (DESIGN.md §10): floating surfaces over scrolling content">
+        <GlassPreview />
+      </Section>
 
       <Section title="StatCard">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
