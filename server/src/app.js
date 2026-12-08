@@ -5,10 +5,18 @@ import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
 import { env } from './config/env.js';
 import healthRoutes from './routes/health-routes.js';
+import authRoutes from './routes/auth-routes.js';
+import { apiLimiter, authLimiter } from './middleware/rate-limit.js';
 import { notFound } from './middleware/not-found.js';
 import { errorHandler } from './middleware/error-handler.js';
 
 const app = express();
+
+// Render sits behind one proxy; without this every user shares the proxy's IP in the rate limiter.
+// Only in production, because locally a client could fake X-Forwarded-For to dodge the limit.
+if (env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
 
 app.use(helmet());
 // credentials: true lets the browser send the httpOnly auth cookie cross-origin in local dev.
@@ -20,7 +28,10 @@ if (env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
 
+// Health stays above the limiter so uptime checks never use up the budget.
 app.use('/api/health', healthRoutes);
+app.use('/api', apiLimiter);
+app.use('/api/auth', authLimiter, authRoutes);
 
 // These two must stay last: notFound catches unmatched routes, errorHandler formats every error.
 app.use(notFound);
