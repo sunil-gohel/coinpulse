@@ -1,0 +1,75 @@
+# CoinPulse API — manual tests for the VS Code "REST Client" extension (humao.rest-client).
+#
+# How to use:
+#   1. Start the API:  cd server && npm run dev
+#   2. Open this file in VS Code and click "Send Request" above any request.
+#
+# Notes:
+#   - REST Client remembers cookies like a browser, so /auth/me works after login.
+#   - Auth routes allow 20 requests per 15 minutes per IP. If you get 429 RATE_LIMITED,
+#     restart the server (the limit is kept in memory) or wait 15 minutes.
+#   - The values below are dummy test data for local development only. Never put real passwords here.
+
+@baseUrl = http://localhost:5050/api
+@email = test.user@example.com
+@password = Testpass123
+
+### 1. Health check → 200
+GET {{baseUrl}}/health
+
+### 2. Register → 201 on the first run, 409 EMAIL_TAKEN after that
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### 3. Register with the same email → 409 EMAIL_TAKEN
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### 4. Register with invalid data → 400 VALIDATION_ERROR (one entry per field in "details")
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "T",
+  "email": "not-an-email",
+  "password": "short"
+}
+
+### 5. Login with a wrong password → 401 INVALID_CREDENTIALS (same message as an unknown email)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "Wrongpass999"
+}
+
+### 6. Login → 200 and sets the httpOnly "token" cookie
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### 7. Current user (needs the cookie from request 6) → 200
+GET {{baseUrl}}/auth/me
+
+### 8. Logout → 200 and clears the cookie
+POST {{baseUrl}}/auth/logout
+
+### 9. Current user after logout → 401 UNAUTHORIZED
+GET {{baseUrl}}/auth/me

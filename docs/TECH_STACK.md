@@ -52,6 +52,7 @@ Everything here is free and open source, or has a free tier that is enough for t
 - **Prettier** + **ESLint** (default React/Node configs)
 - **Conventional Commits** for messages
 - Node version pinned in `.nvmrc` and `"engines"` in `package.json`
+- **VS Code REST Client** extension for manual API testing (requests saved in `docs/api.http`)
 
 ## Not allowed
 - Paid APIs or paid tiers of any service

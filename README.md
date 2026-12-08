@@ -66,6 +66,7 @@ npm run dev               # http://localhost:5173
 | [Architecture](docs/ARCHITECTURE.md) | System design, auth, caching |
 | [Database Schema](docs/DATABASE_SCHEMA.md) | Mongoose models |
 | [API](docs/API_DOCUMENTATION.md) | Endpoint reference |
+| [API requests](docs/api.http) | Ready-to-run requests for the VS Code REST Client extension |
 | [User Flows](docs/USER_FLOWS.md) | User journeys |
 | [Acceptance Criteria](docs/ACCEPTANCE_CRITERIA.md) | Definition of done |
 | [Tasks](docs/TASKS.md) | Development roadmap |
