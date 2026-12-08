@@ -23,7 +23,7 @@ A task is **done** only when every box for it is checked.
 - [ ] Refreshing the page keeps me logged in (via `/api/auth/me`).
 - [ ] Protected routes redirect to `/login?next=<path>` when logged out, and back after login.
 - [ ] Logout clears the cookie and cached user data.
-- [ ] More than 20 auth requests in 15 min from one IP returns 429.
+- [ ] More than 20 login/register requests in 15 min from one IP returns 429 (`/me` is not counted).
 
 ## F2 — Market list
 - [ ] Shows 20 coins per page out of the top 100, with price, 24h %, 7d %, market cap, sparkline.

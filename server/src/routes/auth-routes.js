@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { login, logout, me, register } from '../controllers/auth-controller.js';
+import { authLimiter } from '../middleware/rate-limit.js';
 import { requireAuth } from '../middleware/require-auth.js';
 import { validate } from '../middleware/validate.js';
 
@@ -25,8 +26,9 @@ const loginSchema = z.object({
 
 const router = Router();
 
-router.post('/register', validate({ body: registerSchema }), register);
-router.post('/login', validate({ body: loginSchema }), login);
+// Strict limit only where passwords are tried; /me runs on every page load and stays on the global limit.
+router.post('/register', authLimiter, validate({ body: registerSchema }), register);
+router.post('/login', authLimiter, validate({ body: loginSchema }), login);
 router.post('/logout', requireAuth, logout);
 router.get('/me', requireAuth, me);
 

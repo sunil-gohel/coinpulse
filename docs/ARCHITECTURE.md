@@ -115,7 +115,7 @@ For each coin, from the user's transactions sorted by date:
 
 ## 9. Security checklist
 - Passwords hashed with bcrypt (cost 10).
-- `helmet()`, CORS limited to `CLIENT_URL`, `express-rate-limit` on `/api/auth/*` (e.g. 20 requests / 15 min / IP).
+- `helmet()`, CORS limited to `CLIENT_URL`, `express-rate-limit`: 20 requests / 15 min / IP on login and register, 300 / 15 min on all other `/api` routes.
 - All input validated with zod; Mongo ObjectIds validated before queries.
 - Users can only read/modify their own watchlist and transactions (always filter by `userId`).
 - Secrets only in env vars; `.env` is git-ignored.

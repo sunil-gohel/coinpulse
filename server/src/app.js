@@ -7,7 +7,7 @@ import { env } from './config/env.js';
 import healthRoutes from './routes/health-routes.js';
 import authRoutes from './routes/auth-routes.js';
 import marketRoutes from './routes/market-routes.js';
-import { apiLimiter, authLimiter } from './middleware/rate-limit.js';
+import { apiLimiter } from './middleware/rate-limit.js';
 import { notFound } from './middleware/not-found.js';
 import { errorHandler } from './middleware/error-handler.js';
 
@@ -32,7 +32,7 @@ if (env.NODE_ENV === 'development') {
 // Health stays above the limiter so uptime checks never use up the budget.
 app.use('/api/health', healthRoutes);
 app.use('/api', apiLimiter);
-app.use('/api/auth', authLimiter, authRoutes);
+app.use('/api/auth', authRoutes);
 app.use('/api/market', marketRoutes);
 
 // These two must stay last: notFound catches unmatched routes, errorHandler formats every error.

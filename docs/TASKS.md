@@ -15,7 +15,7 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 - [x] **T1.2** `config/env.js` (zod-validated env), `config/db.js` (Mongoose connect), `AppError`, `errorHandler`, `notFound`, `validate` middleware. → `feat(server): add config, db connection and error handling`
 
 ## Phase 2 — Auth backend (Days 3–4)
-- [x] **T2.1** `User` model + register/login/logout/me controllers, JWT cookie, `requireAuth`, auth rate limit (20 req / 15 min). Also adds the global API limiter (300 req / 15 min on all `/api` routes except `/api/health`). → `feat(auth): add jwt cookie authentication`
+- [x] **T2.1** `User` model + register/login/logout/me controllers, JWT cookie, `requireAuth`, auth rate limit (20 req / 15 min, login and register only; moved off `/me` in T5.1). Also adds the global API limiter (300 req / 15 min on all `/api` routes except `/api/health`). → `feat(auth): add jwt cookie authentication`
 - [x] **T2.2** Test all auth endpoints with the VS Code REST Client extension; save the requests in `docs/api.http`. → `docs: add rest client requests for auth`
 
 ## Phase 3 — Market backend (Days 4–5)

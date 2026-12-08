@@ -149,5 +149,5 @@ Any subset of the fields above → `200` updated. Must belong to the user, else 
 Coins with quantity 0 are excluded.
 
 ## Rate limits
-- `/api/auth/*`: 20 requests / 15 min / IP
+- `POST /api/auth/login` and `POST /api/auth/register`: 20 requests / 15 min / IP (`/me` and `/logout` use the general limit, because `/me` runs on every page load)
 - All other routes: 300 requests / 15 min / IP
