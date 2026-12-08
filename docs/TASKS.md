@@ -24,7 +24,7 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 
 ## Phase 4 — Frontend foundation (Days 6–7)
 - [x] **T4.1** Scaffold `client/` with Vite + React, Tailwind, shadcn/ui init, Inter font, design tokens from DESIGN.md, Vite proxy for `/api`. → `chore(client): scaffold vite react app with tailwind and shadcn`
-- [ ] **T4.2** App shell: router, layout with sidebar/bottom nav, axios instance, TanStack Query provider, toast, 404 page, cold-start loader. → `feat(client): add app shell and routing`
+- [x] **T4.2** App shell: router, layout with sidebar/bottom nav, axios instance, TanStack Query provider, toast, 404 page, cold-start loader. → `feat(client): add app shell and routing`
 - [ ] **T4.3** Shared components: StatCard, ChangePill, CoinCell, Sparkline, DataTable, Skeletons, EmptyState, number formatters. → `feat(ui): add shared components and formatters`
 
 ## Phase 5 — Auth frontend (Day 8)
