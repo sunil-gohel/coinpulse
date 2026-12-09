@@ -35,14 +35,15 @@ export const router = createBrowserRouter([
     ],
   },
   {
-    element: <ProtectedRoute />,
+    element: <AppLayout />,
     children: [
+      // USER_FLOWS sitemap: market pages are public; only their actions (☆, add transaction) need login.
+      { path: '/markets', element: <Markets /> },
+      { path: '/coins/:id', element: <CoinDetail /> },
       {
-        element: <AppLayout />,
+        element: <ProtectedRoute />,
         children: [
           { path: '/dashboard', element: <Dashboard /> },
-          { path: '/markets', element: <Markets /> },
-          { path: '/coins/:id', element: <CoinDetail /> },
           { path: '/portfolio', element: <Portfolio /> },
           { path: '/watchlist', element: <Watchlist /> },
           ...devRoutes,

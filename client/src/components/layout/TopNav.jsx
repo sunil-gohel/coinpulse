@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router';
 import { cn } from '@/lib/utils';
-import { AccountMenu } from './AccountMenu';
+import { AccountArea } from './AccountArea';
 import { Logo } from './Logo';
 import { NAV_ITEMS } from './nav-items';
 
@@ -16,6 +16,7 @@ export function TopNav() {
               <li key={to}>
                 <NavLink
                   to={to}
+                  title={label}
                   className={({ isActive }) =>
                     cn(
                       'inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors',
@@ -23,15 +24,17 @@ export function TopNav() {
                     )
                   }
                 >
-                  <Icon className="size-4" aria-hidden="true" />
-                  {label}
+                  {/* With "Log in" / "Sign up" there is no room for icons and labels: icons only
+                      below 768px (label kept for screen readers), labels only from 768px. */}
+                  <Icon className="size-4 md:hidden" aria-hidden="true" />
+                  <span className="sr-only md:not-sr-only">{label}</span>
                 </NavLink>
               </li>
             ))}
           </ul>
         </nav>
         <div className="ml-auto">
-          <AccountMenu />
+          <AccountArea />
         </div>
       </div>
     </header>

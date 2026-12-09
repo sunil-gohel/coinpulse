@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router';
 import { cn } from '@/lib/utils';
-import { AccountMenu } from './AccountMenu';
+import { AccountArea } from './AccountArea';
 import { Logo } from './Logo';
 import { NAV_ITEMS } from './nav-items';
 
@@ -32,7 +32,7 @@ export function Sidebar() {
         </ul>
       </nav>
       <div className="mt-auto border-t border-(--glass-border) p-3">
-        <AccountMenu showName align="start" side="top" />
+        <AccountArea showName align="start" side="top" />
       </div>
     </aside>
   );

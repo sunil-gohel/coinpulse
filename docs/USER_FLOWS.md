@@ -15,6 +15,7 @@ Protected (redirect to /login?next=... if logged out)
 └── /watchlist
 ```
 Navigation: Sidebar (desktop) / bottom tabs (mobile): Dashboard · Markets · Portfolio · Watchlist · Account menu.
+Logged out (on `/markets` and `/coins/:id`): the same app shell, with **Log in** and **Sign up** (both carry `next=<current page>`) in place of the account menu. Dashboard, Portfolio and Watchlist stay in the nav and lead to `/login?next=...`.
 
 ---
 
