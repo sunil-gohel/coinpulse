@@ -15,7 +15,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: CLIENT_URL
-        value: https://coinpulse-lac-chi.vercel.app
+        value: https://coinpulse-sunil.vercel.app
       - key: JWT_EXPIRES_IN
         value: 7d
       - key: MONGODB_URI # same Atlas cluster, database `coinpulse` (not coinpulse_dev)

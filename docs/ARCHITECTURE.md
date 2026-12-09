@@ -27,7 +27,7 @@ The client (`*.vercel.app`) and API (`*.onrender.com`) are different sites. Brow
 ```json
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://<your-api>.onrender.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://coinpulse-api-3mje.onrender.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
@@ -115,7 +115,15 @@ For each coin, from the user's transactions sorted by date:
 | Env | Client | API | DB |
 |---|---|---|---|
 | Local | `localhost:5173` (Vite proxy) | `localhost:5050` | Atlas free cluster, db `coinpulse_dev` |
-| Production | `coinpulse.vercel.app` | `coinpulse-api.onrender.com` | Atlas free cluster, db `coinpulse` |
+| Production | `coinpulse-sunil.vercel.app` | `coinpulse-api-3mje.onrender.com` (Singapore, `render.yaml`) | Atlas free cluster, db `coinpulse` |
+
+Deploy notes:
+- The API is a Render Blueprint (`render.yaml`). Secrets (`MONGODB_URI`, `JWT_SECRET`, `COINGECKO_API_KEY`) are `sync: false`, so they live only in the Render dashboard. Production has its own `JWT_SECRET`.
+- `coinpulse-sunil.vercel.app` is the primary domain; the auto-assigned `coinpulse-lac-chi.vercel.app` 308-redirects to it. The Render and Vercel GitHub apps can only see this repository.
+- The client is a Vercel project with root directory `client` (Vite preset, no env vars needed: `VITE_API_BASE_URL` defaults to `/api`).
+- Atlas Network Access must allow `0.0.0.0/0`, because Render's free plan has no fixed outbound IPs.
+- Behind the Vercel rewrite the rate limiter still sees each visitor's own IP (checked: the same key via Vercel and direct), so users don't share one limit.
+- Seeding production: run `npm run seed` in `server/` with `MONGODB_URI` pointing at the `coinpulse` database.
 
 ## 9. Security checklist
 - Passwords hashed with bcrypt (cost 10).

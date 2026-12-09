@@ -3,7 +3,7 @@
 > Track your crypto holdings, profit/loss and allocation with live market prices.
 > Built with the MERN stack (MongoDB, Express, React, Node.js).
 
-**🔗 Live demo:** _coming soon_ · **Demo login:** `demo@coinpulse.dev` / `Demo@1234`
+**🔗 Live demo:** [coinpulse-sunil.vercel.app](https://coinpulse-sunil.vercel.app) · **Demo login:** `demo@coinpulse.dev` / `Demo@1234`
 
 > ⏳ The API runs on Render's free plan and sleeps when idle. The first load can take up to a minute — after that it's fast.
 
