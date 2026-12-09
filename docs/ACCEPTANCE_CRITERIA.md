@@ -53,14 +53,21 @@ A task is **done** only when every box for it is checked.
 - [ ] Editing or deleting a transaction that would make holdings negative is rejected.
 - [ ] Transactions list is newest first, paginated, and filterable by coin.
 - [ ] Editing/deleting someone else's transaction returns 404.
+- [ ] *(Research F3)* I can switch between "Price per coin" and "Total spent"; in total mode the derived price per coin is shown and saved.
+- [ ] *(Research F3)* A price I typed is never replaced by the current price (not on refetch, not on changing the coin).
+- [ ] *(Research F3)* "Save & add another" saves and keeps the form open with the same coin and type; on an error, everything I typed stays.
+- [ ] *(Research F3)* I can add a transaction for any coin without adding it to my watchlist first.
 
 ## F6 — Holdings & P/L
 - [ ] Quantity, average buy price, cost basis, value and P/L match a hand-calculated example (documented in a test or in the PR description).
 - [ ] Coins with zero quantity are hidden from holdings.
 - [ ] P/L shows sign, color and ▲/▼ icon.
+- [ ] *(Research F4)* The holdings list shows avg buy price, invested and P/L without opening a coin, at 360px and 1440px.
 
 ## F7 — Dashboard
-- [ ] Shows total value, total P/L ($ and %), and 24h change.
+- [ ] Shows total value, invested, total P/L ($ and %), and 24h change as the first row. *(Research F4)*
+- [ ] *(Research F1)* A "How is this calculated?" note explains average cost, invested and P/L.
+- [ ] *(Research F8)* While data refetches, the last numbers stay on screen (no blank cards).
 - [ ] Allocation donut shows max 6 slices + "Others"; percentages add up to 100% (±0.1 rounding).
 - [ ] Top gainer and top loser are correct for the current holdings.
 - [ ] New user sees the empty state with an "Add your first transaction" button.
