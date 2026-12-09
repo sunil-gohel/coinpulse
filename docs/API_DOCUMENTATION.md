@@ -18,6 +18,7 @@ Error:
 |---|---|---|
 | 400 | `VALIDATION_ERROR` | Body/query/params failed zod validation (`details` lists fields) |
 | 400 | `INSUFFICIENT_QUANTITY` | Sell quantity is more than held |
+| 400 | `WATCHLIST_FULL` | Adding a 51st coin to the watchlist |
 | 401 | `UNAUTHORIZED` | Missing/invalid/expired token |
 | 401 | `INVALID_CREDENTIALS` | Wrong email or password |
 | 404 | `NOT_FOUND` | Resource or route does not exist |
@@ -97,14 +98,19 @@ Search any coin (for adding transactions for coins outside the top 100). `q` is 
 ```
 
 ## Watchlist (auth required)
+Every route only reads or changes the logged-in user's own list. `coinId` follows the same id rules as market routes.
+
 ### `GET /api/watchlist`
-Returns the user's coins with live market data (same shape as market coin objects).
+The user's coins with live market data (same shape as market coin objects), sorted by market cap rank. Coins outside the top 100 are fetched in one extra cached call; if that call fails they are left out of `coins` (still in `coinIds`) and `stale` is `true`.
+```json
+{ "success": true, "data": { "coinIds": ["bitcoin", "solana"], "coins": [ { "id": "bitcoin", "...": "..." } ], "stale": false, "updatedAt": "2026-12-08T07:00:00.000Z" } }
+```
 
 ### `POST /api/watchlist`
-Body: `{ "coinId": "bitcoin" }` → `201` updated list. Duplicate is ignored. Max 50 → `400`.
+Body: `{ "coinId": "bitcoin" }` → `201 { "coinIds": [...] }`. Duplicate is ignored (still `201`). Unknown coin → `404 NOT_FOUND`. Already 50 coins → `400 WATCHLIST_FULL`. The add is one atomic update, so the limit also holds under parallel requests.
 
 ### `DELETE /api/watchlist/:coinId`
-`200` updated list.
+`200 { "coinIds": [...] }`. Removing a coin that is not in the list is not an error.
 
 ## Transactions (auth required)
 ### `GET /api/transactions?coinId=bitcoin&page=1&limit=20`

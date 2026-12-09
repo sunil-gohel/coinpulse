@@ -108,3 +108,23 @@ GET {{baseUrl}}/market/search?q=pepe
 
 ### 19. Search without text → 400 VALIDATION_ERROR
 GET {{baseUrl}}/market/search?q=
+
+# --- Watchlist (log in first with the login request above) ---
+
+### 20. Watchlist → 200 { coinIds, coins, stale, updatedAt }
+GET {{baseUrl}}/watchlist
+
+### 21. Add a coin → 201 { coinIds } (adding it again is a no-op, still 201)
+POST {{baseUrl}}/watchlist
+Content-Type: application/json
+
+{ "coinId": "bitcoin" }
+
+### 22. Unknown coin → 404 NOT_FOUND
+POST {{baseUrl}}/watchlist
+Content-Type: application/json
+
+{ "coinId": "not-a-real-coin-xyz" }
+
+### 23. Remove a coin → 200 { coinIds }
+DELETE {{baseUrl}}/watchlist/bitcoin

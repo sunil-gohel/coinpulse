@@ -111,6 +111,49 @@ export function getTopMarkets() {
   return cached(MARKETS_KEY, (result) => (result.stale ? STALE_TTL : env.CACHE_TTL_MARKETS), fetchMarkets);
 }
 
+/**
+ * Market data for specific coins (the watchlist), in the same shape as the top-100 list.
+ * Most ids are in the cached top 100; only the rest cost one extra CoinGecko call, cached too.
+ * If that extra call fails, those coins are left out and the result is marked stale.
+ */
+export async function getMarketsByIds(ids) {
+  const top = await getTopMarkets();
+  const byId = new Map(top.coins.map((coin) => [coin.id, coin]));
+  const missing = ids.filter((id) => !byId.has(id));
+  let { stale } = top;
+
+  if (missing.length > 0) {
+    try {
+      const extra = await cached(`markets:ids:${[...missing].sort().join(',')}`, env.CACHE_TTL_MARKETS, async () => {
+        const { data } = await coingecko.get('/coins/markets', {
+          params: { vs_currency: 'usd', ids: missing.join(','), sparkline: true, price_change_percentage: '24h,7d' },
+        });
+        return data.map(toCoin);
+      });
+      extra.forEach((coin) => byId.set(coin.id, coin));
+    } catch (error) {
+      console.warn(`Watchlist coins outside the top 100 unavailable: ${error.message}`);
+      stale = true;
+    }
+  }
+
+  const coins = ids.map((id) => byId.get(id)).filter(Boolean);
+  return { coins, stale, updatedAt: top.updatedAt };
+}
+
+/** True when CoinGecko knows this id. Top-100 ids are answered from cache. */
+export async function coinExists(id) {
+  const { coins } = await getTopMarkets();
+  if (coins.some((coin) => coin.id === id)) return true;
+  try {
+    await getCoinDetail(id);
+    return true;
+  } catch (error) {
+    if (error.code === 'NOT_FOUND') return false;
+    throw error;
+  }
+}
+
 export async function getCoinDetail(id) {
   const detail = await cached(
     `coin:${id}`,
