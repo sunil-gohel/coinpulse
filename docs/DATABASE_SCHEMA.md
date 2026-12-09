@@ -65,4 +65,6 @@ Indexes: `{ key: 1 }` unique. Upsert on each successful fetch.
 Well inside the free limit.
 
 ## Seed data
-`server/src/scripts/seed.js` creates a demo user (`demo@coinpulse.dev` / `Demo@1234`) with ~10 transactions across BTC, ETH, SOL, so reviewers can try the app without signing up. Run with `npm run seed`.
+`server/src/scripts/seed.js` creates a demo user (`demo@coinpulse.dev` / `Demo@1234`) with 11 transactions across BTC, ETH, SOL over the last ~3 months, so reviewers can try the app without signing up. Run with `npm run seed` (in `server/`).
+- Prices are real daily closes from CoinGecko (4 API calls per run). Dates are picked by rule (e.g. "cheapest day 3–14 days ago"), so the story holds whenever it runs: early buys, profit taken near a peak, a recent dip buy, with some holdings up, some down and some realised profit.
+- Safe to re-run: it resets the demo password and replaces the demo user's transactions (visitors may have changed them). No other user is touched.
