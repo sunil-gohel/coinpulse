@@ -33,7 +33,7 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 
 ## Phase 6 — Markets frontend (Days 9–10)
 - [x] **T6.1** Markets page: table/cards, search, pagination, auto-refresh, stale banner, CoinGecko footer. Also downsample `sparkline7d` on the server from 168 to ~40 points (a 20-coin page is ~67 KB today; a 100×32px sparkline does not need more). → `feat(market): add markets page`
-- [ ] **T6.2** Coin detail page: header, chart with ranges, stats grid. → `feat(market): add coin detail page`
+- [x] **T6.2** Coin detail page: header, chart with ranges, stats grid. → `feat(market): add coin detail page`
 
 ## Phase 7 — Watchlist (Day 11)
 - [ ] **T7.1** Backend: `Watchlist` model + routes. → `feat(watchlist): add watchlist api`
