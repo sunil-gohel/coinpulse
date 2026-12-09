@@ -52,8 +52,8 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 - [ ] **T9.3** Landing page (hero, features, CTA). → `feat: add landing page`
 
 ## Phase 10 — Deploy (Day 18)
-- [ ] **T10.1** Deploy API on Render (env vars, start command, health check path `/api/health`). → `chore: add render deploy config`
-- [ ] **T10.2** Deploy client on Vercel with `vercel.json` rewrites; test login on the live URL. → `chore: add vercel config`
+- [x] **T10.1** Deploy API on Render (env vars, start command, health check path `/api/health`). → `chore: add render deploy config`
+- [x] **T10.2** Deploy client on Vercel with `vercel.json` rewrites; test login on the live URL. → `chore: add vercel config`
 - [ ] **T10.3** Run seed against production DB; final check against every item in ACCEPTANCE_CRITERIA.md.
 - [ ] **T10.4** Add PostHog (analytics, funnels, session replay with input masking) and Sentry (client + server error tracking), both free tier. Keys only in env vars; mask every input in replays and send no emails or names (Sentry `sendDefaultPii: false`). → `feat: add posthog analytics and sentry error tracking`
 
