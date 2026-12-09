@@ -1,12 +1,13 @@
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { ChangePill } from '@/components/shared/ChangePill';
 import { CoinCell } from '@/components/shared/CoinCell';
 import { DataTable } from '@/components/shared/DataTable';
 import { Sparkline } from '@/components/shared/Sparkline';
 import { formatCompactCurrency, formatCurrency, formatPercent } from '@/lib/format';
 import { cn } from '@/lib/utils';
+import { CoinLink } from './CoinLink';
+import { coinPath, useMarketsReturnState } from './coin-paths';
 
-const coinPath = (coin) => `/coins/${coin.id}`;
 const trendLabel = (coin) =>
   `${coin.name} 7-day trend, ${coin.sparkline7d.at(-1) >= coin.sparkline7d[0] ? 'up' : 'down'}`;
 
@@ -28,9 +29,9 @@ const COLUMNS = [
     header: 'Coin',
     // A real link keeps the row reachable by keyboard (Tab + Enter) and allows open-in-new-tab.
     cell: (c) => (
-      <Link to={coinPath(c)} className="block max-w-44 rounded outline-none xl:max-w-56">
+      <CoinLink coin={c} className="block max-w-44 rounded outline-none xl:max-w-56">
         <CoinCell image={c.image} name={c.name} symbol={c.symbol} />
-      </Link>
+      </CoinLink>
     ),
   },
   { key: 'price', header: 'Price', align: 'right', cell: (c) => formatCurrency(c.currentPrice) },
@@ -59,8 +60,8 @@ const COLUMNS = [
 // USER_FLOWS Flow 4.6: on mobile each coin is a card (coin, price, 24h pill); the whole card is the link.
 function MobileCoinCard(coin) {
   return (
-    <Link
-      to={coinPath(coin)}
+    <CoinLink
+      coin={coin}
       className="flex min-h-16 items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4 transition-colors outline-none hover:bg-surface-2"
     >
       <span className="min-w-0">
@@ -70,12 +71,13 @@ function MobileCoinCard(coin) {
         <span className="text-sm font-medium tabular-nums">{formatCurrency(coin.currentPrice)}</span>
         <ChangePill value={coin.change24h} />
       </span>
-    </Link>
+    </CoinLink>
   );
 }
 
 export function MarketsTable({ coins, isUpdating }) {
   const navigate = useNavigate();
+  const returnState = useMarketsReturnState();
   return (
     // While a new page or search loads, the old rows stay (no blink), just dimmed.
     <div aria-busy={isUpdating} className={cn('transition-opacity', isUpdating && 'opacity-60')}>
@@ -85,7 +87,7 @@ export function MarketsTable({ coins, isUpdating }) {
         rows={coins}
         getRowKey={(c) => c.id}
         renderMobileCard={MobileCoinCard}
-        onRowClick={(coin) => navigate(coinPath(coin))}
+        onRowClick={(coin) => navigate(coinPath(coin), { state: returnState })}
       />
     </div>
   );

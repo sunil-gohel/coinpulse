@@ -21,6 +21,8 @@ const percent = new Intl.NumberFormat('en-US', {
 
 const quantity = new Intl.NumberFormat('en-US', { maximumFractionDigits: 8 });
 
+const compactNumber = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 });
+
 const PLACEHOLDER = '—';
 const isNumber = (value) => typeof value === 'number' && Number.isFinite(value);
 
@@ -46,4 +48,10 @@ export function formatPercent(value) {
 export function formatQuantity(value) {
   if (!isNumber(value)) return PLACEHOLDER;
   return quantity.format(value);
+}
+
+/** Large plain numbers (e.g. coin supply), compact: 589.24T · 20.12M */
+export function formatCompactNumber(value) {
+  if (!isNumber(value)) return PLACEHOLDER;
+  return compactNumber.format(value);
 }

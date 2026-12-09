@@ -3,6 +3,7 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import { Pagination } from '@/components/shared/Pagination';
 import { CardListSkeleton, TableSkeleton } from '@/components/shared/Skeletons';
 import { Input } from '@/components/ui/input';
+import { CoinGeckoAttribution } from '@/features/market/CoinGeckoAttribution';
 import { MarketsTable } from '@/features/market/MarketsTable';
 import { useMarketFilters } from '@/features/market/use-market-filters';
 import { MARKETS_PER_PAGE, useMarkets } from '@/features/market/use-markets';
@@ -91,17 +92,7 @@ export default function Markets() {
 
       <MarketsContent query={query} search={search} page={page} setPage={setPage} />
 
-      <footer className="text-center text-xs text-text-muted">
-        Data provided by{' '}
-        <a
-          href="https://www.coingecko.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline underline-offset-2 hover:text-text"
-        >
-          CoinGecko
-        </a>
-      </footer>
+      <CoinGeckoAttribution />
     </section>
   );
 }

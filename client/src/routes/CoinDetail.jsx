@@ -1,7 +1,79 @@
-import { useParams } from 'react-router';
-import { PagePlaceholder } from '@/components/PagePlaceholder';
+import { ArrowLeft, SearchX, TriangleAlert } from 'lucide-react';
+import { Link, useLocation, useParams } from 'react-router';
+import { EmptyState } from '@/components/shared/EmptyState';
+import { StatCardSkeleton } from '@/components/shared/Skeletons';
+import { Skeleton } from '@/components/ui/skeleton';
+import { CoinGeckoAttribution } from '@/features/market/CoinGeckoAttribution';
+import { CoinHeader } from '@/features/market/CoinHeader';
+import { CoinStats } from '@/features/market/CoinStats';
+import { marketsBackPath } from '@/features/market/coin-paths';
+import { PriceChart } from '@/features/market/PriceChart';
+import { useCoin } from '@/features/market/use-coin';
+
+// 400 means the id is not even a valid CoinGecko id, so for the user it is "not found" too.
+const isNotFound = (error) => error?.status === 404 || error?.status === 400;
+
+function CoinDetailSkeleton() {
+  return (
+    <div role="status" aria-label="Loading coin" className="space-y-6">
+      <div className="flex items-center gap-3">
+        <Skeleton className="size-10 rounded-full" />
+        <Skeleton className="h-7 w-40" />
+      </div>
+      <Skeleton className="h-80 w-full rounded-xl" />
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+        {Array.from({ length: 6 }, (_, i) => (
+          <StatCardSkeleton key={i} />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function CoinDetail() {
   const { id } = useParams();
-  return <PagePlaceholder title={`Coin: ${id}`} task="T6.2" />;
+  const backTo = marketsBackPath(useLocation().state);
+  const { data: coin, isPending, isError, error, refetch } = useCoin(id);
+
+  let content;
+  if (isPending) content = <CoinDetailSkeleton />;
+  else if (isNotFound(error)) {
+    content = (
+      <EmptyState
+        icon={SearchX}
+        message={`We couldn't find a coin called '${id}'.`}
+        action={{ label: 'Back to markets', to: backTo }}
+      />
+    );
+  } else if (isError) {
+    content = (
+      <EmptyState
+        icon={TriangleAlert}
+        message={error.message}
+        action={{ label: 'Try again', onClick: () => refetch() }}
+      />
+    );
+  } else {
+    content = (
+      <div className="space-y-6">
+        <CoinHeader coin={coin} />
+        <PriceChart coin={coin} />
+        <CoinStats coin={coin} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <Link
+        to={backTo}
+        className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm text-text-muted hover:text-text"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" />
+        Markets
+      </Link>
+      {content}
+      <CoinGeckoAttribution />
+    </div>
+  );
 }

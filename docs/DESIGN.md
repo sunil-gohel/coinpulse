@@ -81,7 +81,7 @@ Contrast: `--profit` and `--loss` text must stay ≥ 4.5:1 on `--bg`, `--surface
 
 ## 9. Number formatting
 - Currency: `Intl.NumberFormat`, 2 decimals for ≥ $1, up to 6 significant digits below $1.
-- Large numbers: compact (`$1.23B`) in tables, full in detail views.
+- Large numbers: compact (`$1.23B`) in tables, full in detail views. Exception: below 640px the coin detail stats grid (2 columns) shows compact values, because `$957,628,773,639.00` does not fit.
 - Percentages: 2 decimals with sign (`+3.45%`).
 
 ## 10. Glass (floating surfaces)
