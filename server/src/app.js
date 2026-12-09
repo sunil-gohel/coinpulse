@@ -7,6 +7,7 @@ import { env } from './config/env.js';
 import healthRoutes from './routes/health-routes.js';
 import authRoutes from './routes/auth-routes.js';
 import marketRoutes from './routes/market-routes.js';
+import transactionRoutes from './routes/transaction-routes.js';
 import watchlistRoutes from './routes/watchlist-routes.js';
 import { apiLimiter } from './middleware/rate-limit.js';
 import { notFound } from './middleware/not-found.js';
@@ -36,6 +37,7 @@ app.use('/api', apiLimiter);
 app.use('/api/auth', authRoutes);
 app.use('/api/market', marketRoutes);
 app.use('/api/watchlist', watchlistRoutes);
+app.use('/api/transactions', transactionRoutes);
 
 // These two must stay last: notFound catches unmatched routes, errorHandler formats every error.
 app.use(notFound);

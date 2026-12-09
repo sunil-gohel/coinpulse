@@ -124,10 +124,14 @@ Body:
 ```json
 { "coinId": "bitcoin", "symbol": "BTC", "coinName": "Bitcoin", "image": "https://...", "type": "buy", "quantity": 0.05, "pricePerCoin": 60000, "fee": 2, "date": "2026-10-01", "note": "First buy" }
 ```
-`201` created transaction. Sell more than held → `400 INSUFFICIENT_QUANTITY`. Future date → `400 VALIDATION_ERROR`.
+`201` created transaction. `fee` (default 0), `image` (https URL or empty) and `note` (max 200) are optional.
+- Sell more than held on that date → `400 INSUFFICIENT_QUANTITY`, message `"You only hold 0.6 BTC"`, `details: [{ coinId, held }]`.
+- Future date → `400 VALIDATION_ERROR` (14 h of grace for time zones ahead of UTC). Quantity ≤ 0, price or fee < 0 → `400`.
+- Unknown `coinId` → `404 NOT_FOUND`.
+- Writes for one user run one after another, so parallel sells cannot together sell more than is held.
 
 ### `PATCH /api/transactions/:id`
-Any subset of the fields above → `200` updated. Must belong to the user, else `404`. Re-checks that holdings never go below zero.
+Any subset of the fields above → `200` updated. Must belong to the user, else `404`. Re-checks that holdings never go below zero (both coins, if `coinId` changes); the message names the sale that would break, e.g. `"This change would make the sale on Oct 10, 2026 invalid: you would only hold 0.5 BTC then"`.
 
 ### `DELETE /api/transactions/:id`
 `200 { "success": true, "data": null }`. Rejected with `400 INSUFFICIENT_QUANTITY` if deleting a buy would make a later sell invalid.
@@ -142,18 +146,21 @@ Any subset of the fields above → `200` updated. Must belong to the user, else 
     "unrealisedPnL": 1134.12, "unrealisedPnLPercent": 27.66,
     "realisedPnL": 120.50, "change24hValue": -45.10, "change24hPercent": -0.85,
     "allocation": [ { "coinId": "bitcoin", "symbol": "BTC", "value": 3100.00, "percent": 59.2 } ],
-    "topGainer": { "coinId": "solana", "pnlPercent": 64.2 },
-    "topLoser": { "coinId": "cardano", "pnlPercent": -12.4 },
+    "topGainer": { "coinId": "solana", "symbol": "SOL", "pnlPercent": 64.2 },
+    "topLoser": { "coinId": "cardano", "symbol": "ADA", "pnlPercent": -12.4 },
     "stale": false, "updatedAt": "2026-12-08T07:00:00.000Z"
   }
 }
 ```
+- `allocation`: the 6 largest holdings by value, then one `{ "coinId": "others", "symbol": "Others" }` slice; percents (0.1 precision) always add up to exactly 100.
+- `topGainer` / `topLoser` are `null` unless some holding is actually up / down. Percent fields are `null` when there is nothing to divide by (empty portfolio, zero cost).
+- `realisedPnL` includes closed positions. A holding without a current price is left out of value and unrealised P/L (never shown as a fake loss) and `stale` is `true`.
 
 ### `GET /api/portfolio/holdings`
 ```json
-{ "success": true, "data": { "holdings": [ { "coinId": "bitcoin", "symbol": "BTC", "name": "Bitcoin", "image": "...", "quantity": 0.05, "avgBuyPrice": 60000, "currentPrice": 97000, "costBasis": 3000, "currentValue": 4850, "unrealisedPnL": 1850, "pnlPercent": 61.67, "change24h": 1.2 } ] } }
+{ "success": true, "data": { "holdings": [ { "coinId": "bitcoin", "symbol": "BTC", "name": "Bitcoin", "image": "...", "quantity": 0.05, "avgBuyPrice": 60000, "currentPrice": 97000, "costBasis": 3000, "currentValue": 4850, "unrealisedPnL": 1850, "pnlPercent": 61.67, "change24h": 1.2 } ], "stale": false, "updatedAt": "2026-12-08T07:00:00.000Z" } }
 ```
-Coins with quantity 0 are excluded.
+Coins with quantity 0 are excluded. Sorted by `currentValue`, largest first. If a coin's price is unavailable, `currentPrice`, `currentValue`, `unrealisedPnL`, `pnlPercent` and `change24h` are `null`.
 
 ## Rate limits
 - `POST /api/auth/login` and `POST /api/auth/register`: 20 requests / 15 min / IP (`/me` and `/logout` use the general limit, because `/me` runs on every page load)
