@@ -1,0 +1,26 @@
+# Render Blueprint for the API (T10.1). Free plan: sleeps after 15 min idle, ~1 min cold start.
+# Secrets use `sync: false`: Render asks for them in the dashboard, so they never live in git.
+services:
+  - type: web
+    name: coinpulse-api
+    runtime: node
+    plan: free
+    region: singapore # closest free region to India
+    rootDir: server
+    buildCommand: npm ci # NODE_ENV=production also applies at build time, so dev dependencies are skipped
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_URL
+        value: https://coinpulse.vercel.app
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: MONGODB_URI # same Atlas cluster, database `coinpulse` (not coinpulse_dev)
+        sync: false
+      - key: JWT_SECRET # a new one for production, never the dev value
+        sync: false
+      - key: COINGECKO_API_KEY
+        sync: false
