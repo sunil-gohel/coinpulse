@@ -61,6 +61,7 @@ Auth required → `200 { user }`, or `401` if not logged in.
 ### `GET /api/market/coins?page=1&perPage=20&search=sol`
 Returns coins from the cached top-100 list, filtered and paginated on the server.
 Query: `page` ≥ 1 (default 1), `perPage` 1–100 (default 20), `search` optional, max 50 chars, matches name or symbol (case-insensitive). `total` is the count after filtering.
+`sparkline7d` is downsampled on the server from CoinGecko's 168 hourly points to 40 evenly spaced points (first and last kept, so the 7d trend direction is unchanged). This cut a 20-coin page from ~67 KB to ~20 KB.
 ```json
 {
   "success": true,

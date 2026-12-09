@@ -4,7 +4,7 @@ import { useMediaQuery } from '@/hooks/use-media-query';
 import { cn } from '@/lib/utils';
 
 // Tailwind needs full class names, so map each breakpoint to literal classes.
-const HIDE_BELOW = { md: 'hidden md:table-cell', lg: 'hidden lg:table-cell' };
+const HIDE_BELOW = { md: 'hidden md:table-cell', lg: 'hidden lg:table-cell', xl: 'hidden xl:table-cell' };
 
 function compare(a, b) {
   if (a == null) return 1; // empty values always go last
@@ -21,10 +21,12 @@ function SortIcon({ direction }) {
  * DESIGN.md §5: sticky header, sortable columns, right-aligned numbers, surface-2 row hover.
  * Below 640px a table does not fit, so rows render as cards via `renderMobileCard` (DESIGN.md §4).
  *
- * columns: [{ key, header, cell(row), sortValue?(row), align?: 'right', hideBelow?: 'md' | 'lg' }]
+ * columns: [{ key, header, cell(row), sortValue?(row), align?: 'right', hideBelow?: 'md' | 'lg' | 'xl' }]
  * A column is sortable when it has `sortValue`.
+ * `onRowClick(row)` makes the whole row clickable for mouse users. Keyboard users still need a real
+ * link or button inside the row; clicks on those are left alone so they do not fire twice.
  */
-export function DataTable({ columns, rows, getRowKey, renderMobileCard, defaultSort, caption }) {
+export function DataTable({ columns, rows, getRowKey, renderMobileCard, defaultSort, caption, onRowClick }) {
   const [sort, setSort] = useState(defaultSort ?? null);
   const isTable = useMediaQuery('(min-width: 640px)');
 
@@ -90,7 +92,14 @@ export function DataTable({ columns, rows, getRowKey, renderMobileCard, defaultS
         </thead>
         <tbody>
           {sortedRows.map((row) => (
-            <tr key={getRowKey(row)} className="border-b border-border transition-colors last:border-b-0 hover:bg-surface-2">
+            <tr
+              key={getRowKey(row)}
+              onClick={onRowClick && ((event) => !event.target.closest('a, button') && onRowClick(row))}
+              className={cn(
+                'border-b border-border transition-colors last:border-b-0 hover:bg-surface-2',
+                onRowClick && 'cursor-pointer',
+              )}
+            >
               {columns.map((column) => (
                 <td
                   key={column.key}

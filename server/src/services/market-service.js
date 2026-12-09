@@ -9,6 +9,7 @@ const STALE_TTL = 30; // While CoinGecko is down, retry at most every 30 s inste
 const NOT_FOUND_TTL = 600; // Cache unknown ids too, so random ids cannot burn the API budget.
 const SEARCH_TTL = 3600;
 const chartTtl = (days) => (days === 1 ? 600 : 3600);
+const SPARKLINE_POINTS = 40; // Enough detail for a 100×32px line; 168 hourly points were ~75% of the payload.
 
 const upstreamError = () =>
   new AppError(502, 'Market data is temporarily unavailable, please try again shortly', 'UPSTREAM_ERROR');
@@ -22,6 +23,13 @@ function shortDescription(html = '') {
   return lastSentenceEnd > 100 ? cut.slice(0, lastSentenceEnd + 1) : `${cut}…`;
 }
 
+// Evenly spaced samples that always keep the first and last price, so the 7d trend colour stays correct.
+function downsample(values, size = SPARKLINE_POINTS) {
+  if (values.length <= size) return values;
+  const step = (values.length - 1) / (size - 1);
+  return Array.from({ length: size }, (_, i) => values[Math.round(i * step)]);
+}
+
 const toCoin = (c) => ({
   id: c.id,
   symbol: c.symbol.toUpperCase(),
@@ -32,7 +40,7 @@ const toCoin = (c) => ({
   marketCapRank: c.market_cap_rank,
   change24h: c.price_change_percentage_24h_in_currency ?? c.price_change_percentage_24h,
   change7d: c.price_change_percentage_7d_in_currency,
-  sparkline7d: c.sparkline_in_7d?.price ?? [],
+  sparkline7d: downsample(c.sparkline_in_7d?.price ?? []),
 });
 
 const toCoinDetail = (c) => {
