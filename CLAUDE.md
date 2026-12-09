@@ -21,6 +21,7 @@ All planning docs live in `/docs`. Read the relevant ones before starting any ta
 | `docs/USER_FLOWS.md` | Screen-by-screen user journeys |
 | `docs/ACCEPTANCE_CRITERIA.md` | Definition of done for each feature |
 | `docs/TASKS.md` | Ordered roadmap — work on ONE task at a time |
+| `docs/ux/` | UX research track: research plan, interview script, survey, competitive analysis, assumptions |
 
 If code and docs disagree, stop and ask me. Update the docs when we agree on a change.
 
@@ -33,6 +34,7 @@ If code and docs disagree, stop and ask me. Update the docs when we agree on a c
 6. **Never commit secrets.** `.env` files stay in `.gitignore`. Only `.env.example` is committed.
 7. **Suggest a commit message** at the end of each task using Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`, `test:`). I will run the commit myself.
 8. Keep files small (< ~200 lines). Prefer clear names over comments; comment only the "why".
+9. **Kabhi bhi nakli user research data (quotes, interviews, survey results) mat banana. Personas tab tak 'assumption' marked rahenge jab tak real research se validate na hon.** (Never invent user research data. Personas stay marked as assumptions until real research validates them; see `docs/ux/assumptions.md`.)
 
 ## Code style
 - JavaScript (ES modules) on both client and server. No TypeScript for now.

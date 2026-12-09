@@ -69,7 +69,22 @@ npm run dev               # http://localhost:5173
 | [API requests](docs/api.http) | Ready-to-run requests for the VS Code REST Client extension |
 | [User Flows](docs/USER_FLOWS.md) | User journeys |
 | [Acceptance Criteria](docs/ACCEPTANCE_CRITERIA.md) | Definition of done |
-| [Tasks](docs/TASKS.md) | Development roadmap |
+| [Tasks](docs/TASKS.md) | Development roadmap and UX track |
+
+## 🔍 UX Research
+CoinPulse is also a research-led product design case study. The UX track runs alongside development (see the [UX track in TASKS](docs/TASKS.md#ux-track-runs-alongside-dev)):
+**Discover** (survey + interviews with Indian crypto investors) → **Define** (findings, personas, journey) → **Competitive analysis** → **Update flows** before the portfolio features are built → **Usability test** on the live app → **Case study**.
+
+| Doc | Description |
+|---|---|
+| [Research plan](docs/ux/research-plan.md) | Goals, research questions, participants, timeline |
+| [Interview script](docs/ux/interview-script.md) | 20-minute semi-structured interview (Hinglish) |
+| [Survey](docs/ux/survey.md) | Google Form questions and screener |
+| [Recruitment messages](docs/ux/recruitment-message.md) | WhatsApp and LinkedIn copy |
+| [Competitive analysis](docs/ux/competitive-analysis.md) | CoinGecko, CoinStats, CoinMarketCap, KoinX |
+| [Assumptions](docs/ux/assumptions.md) | Every PRD assumption and how it will be validated |
+
+> Status: research kit ready; no research has been run yet. Personas in the PRD are **assumptions** until validated. Findings will only ever come from real participants.
 
 ## 🧠 What I learned
 <!-- Fill this in at the end: 3–5 bullet points about real problems you solved

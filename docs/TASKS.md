@@ -60,6 +60,16 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 - [ ] **T11.1** README: live link, demo login, screenshots (desktop + mobile), 30-sec demo GIF, features, tech stack, architecture diagram, setup steps, "What I learned". → `docs: complete readme`
 - [ ] **T11.2** Pin repo on GitHub profile, add topics (`mern`, `react`, `nodejs`, `mongodb`, `express`, `crypto`), add to resume + LinkedIn.
 
+## UX track (runs alongside dev)
+Research-led case study. Kit and rules: [`docs/ux/`](ux/research-plan.md). Never invent research data (see `CLAUDE.md`).
+- [x] **U0** Research kit: research plan, interview script, survey, recruitment messages, competitive desk research, assumptions register. → `docs(ux): add research plan and ux track`
+- [ ] **U1 Discover** — Pilot the script with 1 person, launch the survey (40–60 responses), run 6–8 interviews, write notes per participant (codes, no names). → `docs(ux): add interview notes and survey results`
+- [ ] **U2 Define** — Affinity map → `docs/ux/findings.md` (each insight linked to evidence), validated/updated personas, journey map, update statuses in `assumptions.md`. → `docs(ux): add research findings`
+- [ ] **U3 Competitive analysis** — Hands-on audit of CoinGecko, CoinStats, CoinMarketCap and KoinX; replace every "Verify" cell. → `docs(ux): complete competitive audit`
+- [ ] **U4 Update flows** — **Before T8.3 starts:** turn findings into changes to `USER_FLOWS.md`, `ACCEPTANCE_CRITERIA.md` and, if agreed, the PRD. → `docs(ux): update flows from research`
+- [ ] **U5 Usability test** — **After T9:** 5 participants on the live app (log a buy, read P/L, find allocation); task success, time, issues by severity. → `docs(ux): add usability test report`
+- [ ] **U6 Case study** — Discover → Define → Design → Test → Outcome, with before/after assumptions and design changes; link from README. → `docs(ux): add case study`
+
 ## Stretch (only after Phase 11)
 - [ ] S1 Currency toggle USD/INR
 - [ ] S2 Light theme

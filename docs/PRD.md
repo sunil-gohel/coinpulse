@@ -17,10 +17,12 @@ Beginner investors often buy crypto on several exchanges and wallets. They have 
 - No mobile app (responsive web only).
 
 ## 4. Target users
+> **Assumptions, not validated yet.** These personas come from desk thinking, not research. They stay marked as assumptions until interviews and the survey confirm or change them — see [`ux/assumptions.md`](ux/assumptions.md).
+
 | Persona | Need |
 |---|---|
-| **Riya, 24, new investor** | Owns 3–5 coins bought at different prices; wants to know if she is up or down overall. |
-| **Arjun, 29, active hobbyist** | Watches 15+ coins; wants a fast watchlist and a clear allocation breakdown. |
+| **Riya, 24, new investor** *(assumption)* | Owns 3–5 coins bought at different prices; wants to know if she is up or down overall. |
+| **Arjun, 29, active hobbyist** *(assumption)* | Watches 15+ coins; wants a fast watchlist and a clear allocation breakdown. |
 
 ## 5. Scope
 
