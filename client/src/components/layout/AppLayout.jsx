@@ -1,10 +1,12 @@
 import { Outlet, ScrollRestoration } from 'react-router';
+import { useCompletePendingAdd } from '@/features/watchlist/use-watchlist';
 import { BottomNav } from './BottomNav';
 import { MobileHeader } from './MobileHeader';
 import { Sidebar } from './Sidebar';
 import { TopNav } from './TopNav';
 
 export function AppLayout() {
+  useCompletePendingAdd();
   return (
     <div className="min-h-dvh">
       <a

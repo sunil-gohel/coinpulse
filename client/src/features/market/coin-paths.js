@@ -8,8 +8,10 @@ export function useMarketsReturnState() {
   return { from: `${pathname}${search}` };
 }
 
-/** Where "← Markets" goes: the markets URL we came from, or plain /markets on a direct visit. */
-export function marketsBackPath(state) {
+/** The "←" link on a coin page: back to the markets or watchlist URL we came from, else /markets. */
+export function coinBackLink(state) {
   const from = state?.from;
-  return typeof from === 'string' && from.startsWith('/markets') ? from : '/markets';
+  if (typeof from === 'string' && from.startsWith('/watchlist')) return { to: from, label: 'Watchlist' };
+  if (typeof from === 'string' && from.startsWith('/markets')) return { to: from, label: 'Markets' };
+  return { to: '/markets', label: 'Markets' };
 }

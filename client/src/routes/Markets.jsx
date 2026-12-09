@@ -5,22 +5,10 @@ import { CardListSkeleton, TableSkeleton } from '@/components/shared/Skeletons';
 import { Input } from '@/components/ui/input';
 import { CoinGeckoAttribution } from '@/features/market/CoinGeckoAttribution';
 import { MarketsTable } from '@/features/market/MarketsTable';
+import { StaleBanner } from '@/features/market/StaleBanner';
 import { useMarketFilters } from '@/features/market/use-market-filters';
 import { MARKETS_PER_PAGE, useMarkets } from '@/features/market/use-markets';
 import { useMediaQuery } from '@/hooks/use-media-query';
-
-function StaleBanner({ updatedAt }) {
-  const time = new Date(updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  return (
-    <p
-      role="status"
-      className="flex items-center gap-2 rounded-lg border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning"
-    >
-      <TriangleAlert className="size-4 shrink-0" aria-hidden="true" />
-      Prices may be delayed. Last updated at {time}.
-    </p>
-  );
-}
 
 function MarketsContent({ query, search, page, setPage }) {
   const isTable = useMediaQuery('(min-width: 640px)');

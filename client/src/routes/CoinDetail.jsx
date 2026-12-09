@@ -6,7 +6,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { CoinGeckoAttribution } from '@/features/market/CoinGeckoAttribution';
 import { CoinHeader } from '@/features/market/CoinHeader';
 import { CoinStats } from '@/features/market/CoinStats';
-import { marketsBackPath } from '@/features/market/coin-paths';
+import { coinBackLink } from '@/features/market/coin-paths';
 import { PriceChart } from '@/features/market/PriceChart';
 import { useCoin } from '@/features/market/use-coin';
 
@@ -32,7 +32,7 @@ function CoinDetailSkeleton() {
 
 export default function CoinDetail() {
   const { id } = useParams();
-  const backTo = marketsBackPath(useLocation().state);
+  const back = coinBackLink(useLocation().state);
   const { data: coin, isPending, isError, error, refetch } = useCoin(id);
 
   let content;
@@ -42,7 +42,7 @@ export default function CoinDetail() {
       <EmptyState
         icon={SearchX}
         message={`We couldn't find a coin called '${id}'.`}
-        action={{ label: 'Back to markets', to: backTo }}
+        action={{ label: `Back to ${back.label.toLowerCase()}`, to: back.to }}
       />
     );
   } else if (isError) {
@@ -66,11 +66,11 @@ export default function CoinDetail() {
   return (
     <div className="space-y-6">
       <Link
-        to={backTo}
+        to={back.to}
         className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm text-text-muted hover:text-text"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
-        Markets
+        {back.label}
       </Link>
       {content}
       <CoinGeckoAttribution />

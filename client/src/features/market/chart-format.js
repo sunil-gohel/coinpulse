@@ -38,7 +38,13 @@ export const CHART_RANGES = [
     days: 1,
     tick: time,
     tooltip: dateTime,
-    ticks: (min, max) => ticksBetween(min, max, (t) => nextHour(t, 4), (d) => d.setHours(d.getHours() + 4)),
+    ticks: (min, max) =>
+      ticksBetween(
+        min,
+        max,
+        (t) => nextHour(t, 4),
+        (d) => d.setHours(d.getHours() + 4),
+      ),
   },
   {
     label: '7D',

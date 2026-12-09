@@ -42,8 +42,8 @@ Logged out (on `/markets` and `/coins/:id`): the same app shell, with **Log in**
 2. Search box filters by name/symbol (debounced 300 ms). Search text and page live in the URL (`/markets?search=sol&page=2`), so refresh, back/forward and shared links open the same view.
 3. Pagination 20 per page. Data refreshes every 120 s (TanStack Query `refetchInterval`); the current rows stay on screen while new data loads.
 4. If response has `stale: true` → small banner "Prices may be delayed".
-5. Click a row → `/coins/:id`. Click ☆ → add to watchlist (if logged out → redirect to login).
-6. Mobile: table becomes stacked cards (coin, price, 24h pill). Tablet hides market cap; it shows from 1280px up (with the sidebar, the full table does not fit below that).
+5. Click a row → `/coins/:id`. Click ☆ → add to watchlist (if logged out → redirect to login with `next`; the coin is remembered in `sessionStorage` for 10 min and added right after login, with a toast "Bitcoin added to your watchlist").
+6. Mobile: table becomes stacked cards (coin, price, 24h pill, ☆). So the table fits with the ☆ column, `#` and the sparkline show from 768px, 7d % and market cap from 1280px.
 
 ## Flow 5 — Coin detail
 1. Header: logo, name, symbol, rank, price, 24h pill.

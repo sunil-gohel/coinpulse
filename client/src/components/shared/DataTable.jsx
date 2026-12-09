@@ -21,7 +21,8 @@ function SortIcon({ direction }) {
  * DESIGN.md §5: sticky header, sortable columns, right-aligned numbers, surface-2 row hover.
  * Below 640px a table does not fit, so rows render as cards via `renderMobileCard` (DESIGN.md §4).
  *
- * columns: [{ key, header, cell(row), sortValue?(row), align?: 'right', hideBelow?: 'md' | 'lg' | 'xl' }]
+ * columns: [{ key, header, cell(row), sortValue?(row), align?: 'right', hideBelow?: 'md' | 'lg' | 'xl', className? }]
+ * `className` goes on the column's header and body cells (e.g. tighter padding for an icon column).
  * A column is sortable when it has `sortValue`.
  * `onRowClick(row)` makes the whole row clickable for mouse users. Keyboard users still need a real
  * link or button inside the row; clicks on those are left alone so they do not fire twice.
@@ -71,6 +72,7 @@ export function DataTable({ columns, rows, getRowKey, renderMobileCard, defaultS
                     'sticky top-16 z-10 border-b border-border bg-surface px-4 py-3 text-xs font-medium text-text-muted first:rounded-tl-xl last:rounded-tr-xl lg:top-0',
                     alignRight ? 'text-right' : 'text-left',
                     HIDE_BELOW[column.hideBelow],
+                    column.className,
                   )}
                 >
                   {column.sortValue ? (
@@ -107,6 +109,7 @@ export function DataTable({ columns, rows, getRowKey, renderMobileCard, defaultS
                     'px-4 py-3',
                     column.align === 'right' && 'text-right tabular-nums',
                     HIDE_BELOW[column.hideBelow],
+                    column.className,
                   )}
                 >
                   {column.cell(row)}

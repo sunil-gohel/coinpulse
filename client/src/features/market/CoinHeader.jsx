@@ -1,5 +1,6 @@
 import { ChangePill } from '@/components/shared/ChangePill';
 import { formatCurrency } from '@/lib/format';
+import { WatchlistStar } from '@/features/watchlist/WatchlistStar';
 
 // USER_FLOWS Flow 5.1: logo, name, symbol, rank, price and 24h change.
 export function CoinHeader({ coin }) {
@@ -17,6 +18,9 @@ export function CoinHeader({ coin }) {
               Rank #{coin.marketCapRank}
             </span>
           )}
+          <div className="mt-3">
+            <WatchlistStar coin={coin} variant="button" />
+          </div>
         </div>
       </div>
       <div className="flex items-center gap-3 sm:flex-col sm:items-end sm:gap-1">
