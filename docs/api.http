@@ -128,3 +128,26 @@ Content-Type: application/json
 
 ### 23. Remove a coin → 200 { coinIds }
 DELETE {{baseUrl}}/watchlist/bitcoin
+
+# --- Transactions & portfolio (log in first) ---
+
+### 24. Add a buy → 201
+POST {{baseUrl}}/transactions
+Content-Type: application/json
+
+{ "coinId": "bitcoin", "symbol": "BTC", "coinName": "Bitcoin", "type": "buy", "quantity": 0.5, "pricePerCoin": 40000, "fee": 10, "date": "2026-10-01" }
+
+### 25. Sell more than held → 400 INSUFFICIENT_QUANTITY ("You only hold 0.5 BTC")
+POST {{baseUrl}}/transactions
+Content-Type: application/json
+
+{ "coinId": "bitcoin", "symbol": "BTC", "coinName": "Bitcoin", "type": "sell", "quantity": 5, "pricePerCoin": 60000, "date": "2026-10-10" }
+
+### 26. Transactions, newest first, filtered by coin → 200
+GET {{baseUrl}}/transactions?coinId=bitcoin&page=1&limit=20
+
+### 27. Holdings → 200
+GET {{baseUrl}}/portfolio/holdings
+
+### 28. Summary → 200
+GET {{baseUrl}}/portfolio/summary

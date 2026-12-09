@@ -49,6 +49,7 @@ cp .env.example .env      # fill in MONGODB_URI, JWT_SECRET, COINGECKO_API_KEY
 npm install
 npm run seed              # optional: creates the demo user
 npm run dev               # http://localhost:5050
+npm test                  # unit tests (Vitest), incl. the hand-calculated P/L example
 
 # 2. Client (new terminal)
 cd client

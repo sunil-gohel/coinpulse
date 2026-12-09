@@ -100,12 +100,15 @@ Rules:
 ## 7. Portfolio math (server, `portfolioService`)
 For each coin, from the user's transactions sorted by date:
 - `quantity = Σ buy.qty − Σ sell.qty`
-- Average cost method: on each buy, `avgCost = (avgCost × qty + price × buyQty) / (qty + buyQty)`; sells reduce quantity and do not change `avgCost`.
+- Average cost method: on each buy, `avgCost = (avgCost × qty + price × buyQty + fee) / (qty + buyQty)` (the fee is part of what the coins cost); sells reduce quantity and do not change `avgCost`.
+- Same-date transactions are replayed in the order they were entered (`createdAt`).
 - `costBasis = quantity × avgCost`
 - `currentValue = quantity × currentPrice`
 - `unrealisedPnL = currentValue − costBasis`, `pnlPercent = unrealisedPnL / costBasis × 100`
-- `realisedPnL += (sellPrice − avgCost) × sellQty` on each sell
-- A sell larger than the held quantity is rejected with `400 INSUFFICIENT_QUANTITY`.
+- `realisedPnL += (sellPrice − avgCost) × sellQty − fee` on each sell
+- A sell larger than the quantity held **at its date** is rejected with `400 INSUFFICIENT_QUANTITY`. Create, edit and delete all replay the coin's whole history with the change applied, so a backdated sell or deleting an earlier buy cannot leave a later sell invalid.
+- Writes for one user go through an in-memory per-user queue (`utils/user-lock.js`), so two parallel sells cannot both pass the check. This covers our single server instance; more instances would need a database transaction instead.
+- The pure math lives in `services/portfolio-math.js` and is unit tested against a hand-calculated example (`server/tests/portfolio-math.test.js`, `npm test`).
 
 ## 8. Environments
 | Env | Client | API | DB |
