@@ -2,10 +2,11 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api-client';
 
 /** USER_FLOWS Flow 5: one coin's details (API_DOCUMENTATION `GET /market/coins/:id`). */
-export function useCoin(id) {
+export function useCoin(id, { enabled = true } = {}) {
   return useQuery({
     queryKey: ['market', 'coin', id],
     queryFn: () => api.get(`/market/coins/${encodeURIComponent(id)}`),
+    enabled: enabled && Boolean(id),
   });
 }
 

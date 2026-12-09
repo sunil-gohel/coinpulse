@@ -1,5 +1,6 @@
 import { ChangePill } from '@/components/shared/ChangePill';
 import { formatCurrency } from '@/lib/format';
+import { AddTransactionButton } from '@/features/portfolio/AddTransactionButton';
 import { WatchlistStar } from '@/features/watchlist/WatchlistStar';
 
 // USER_FLOWS Flow 5.1: logo, name, symbol, rank, price and 24h change.
@@ -18,8 +19,10 @@ export function CoinHeader({ coin }) {
               Rank #{coin.marketCapRank}
             </span>
           )}
-          <div className="mt-3">
+          {/* USER_FLOWS Flow 5.4: ☆ Watchlist and + Add transaction (coin pre-filled). */}
+          <div className="mt-3 flex flex-wrap gap-2">
             <WatchlistStar coin={coin} variant="button" />
+            <AddTransactionButton coin={coin} />
           </div>
         </div>
       </div>
