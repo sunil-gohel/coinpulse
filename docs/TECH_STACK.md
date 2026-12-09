@@ -32,6 +32,14 @@ Everything here is free and open source, or has a free tier that is enough for t
 | Logging | **morgan** | Request logs in dev |
 | Dev | **nodemon** | Auto-restart |
 
+## Analytics & monitoring (T10.4, not added yet)
+| Purpose | Library | Why |
+|---|---|---|
+| Product analytics, funnels, session replay | **posthog-js** (client) | See where users drop off (e.g. sign-up → first transaction); replays mask all inputs |
+| Error tracking | **@sentry/react** (client) + **@sentry/node** (server) | Errors with stack traces from production, on both sides |
+
+Privacy: no emails, names or typed values leave the app (replay input masking on, `sendDefaultPii: false`); keys live in env vars.
+
 ## Testing (stretch S5)
 | Purpose | Library |
 |---|---|
@@ -47,6 +55,8 @@ Everything here is free and open source, or has a free tier that is enough for t
 | Vercel | Hobby (free) | Host the React app + proxy `/api` |
 | Render | Free web service | Host the Express API |
 | GitHub | Free | Code, issues, Actions |
+| PostHog | Free tier | Analytics, funnels, session replay (T10.4) |
+| Sentry | Developer (free) | Client + server error tracking (T10.4) |
 
 ## Tooling
 - **Prettier** + **ESLint** (default React/Node configs)
