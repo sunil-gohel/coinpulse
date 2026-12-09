@@ -32,7 +32,7 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 - [x] **T5.1** Login + Register pages, `useAuth` hook (`/me`), ProtectedRoute with `next` redirect, logout, demo login button. Demo login needs the demo user from the T9.1 seed. → `feat(auth): add login and register pages`
 
 ## Phase 6 — Markets frontend (Days 9–10)
-- [ ] **T6.1** Markets page: table/cards, search, pagination, auto-refresh, stale banner, CoinGecko footer. Also downsample `sparkline7d` on the server from 168 to ~40 points (a 20-coin page is ~67 KB today; a 100×32px sparkline does not need more). → `feat(market): add markets page`
+- [x] **T6.1** Markets page: table/cards, search, pagination, auto-refresh, stale banner, CoinGecko footer. Also downsample `sparkline7d` on the server from 168 to ~40 points (a 20-coin page is ~67 KB today; a 100×32px sparkline does not need more). → `feat(market): add markets page`
 - [ ] **T6.2** Coin detail page: header, chart with ranges, stats grid. → `feat(market): add coin detail page`
 
 ## Phase 7 — Watchlist (Day 11)
