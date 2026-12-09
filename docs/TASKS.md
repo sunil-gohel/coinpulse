@@ -47,7 +47,7 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 - [ ] **T8.5** Frontend: Dashboard (stat cards, allocation donut, top holdings, gainer/loser, empty state). "Your position" card on coin detail. → `feat(dashboard): add portfolio dashboard`
 
 ## Phase 9 — Polish (Days 16–17)
-- [ ] **T9.1** Seed script with demo user + transactions. → `chore: add demo seed script`
+- [x] **T9.1** Seed script with demo user + transactions. → `chore: add demo seed script`
 - [ ] **T9.2** Responsive pass at 360 / 768 / 1440; keyboard + Lighthouse accessibility pass. → `fix(ui): responsive and accessibility improvements`
 - [ ] **T9.3** Landing page (hero, features, CTA). → `feat: add landing page`
 
