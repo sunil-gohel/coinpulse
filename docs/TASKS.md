@@ -36,8 +36,8 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 - [x] **T6.2** Coin detail page: header, chart with ranges, stats grid. → `feat(market): add coin detail page`
 
 ## Phase 7 — Watchlist (Day 11)
-- [ ] **T7.1** Backend: `Watchlist` model + routes. → `feat(watchlist): add watchlist api`
-- [ ] **T7.2** Frontend: watchlist page, ☆ toggle on markets/detail with optimistic update + undo. → `feat(watchlist): add watchlist ui`
+- [x] **T7.1** Backend: `Watchlist` model + routes. → `feat(watchlist): add watchlist api`
+- [x] **T7.2** Frontend: watchlist page, ☆ toggle on markets/detail with optimistic update + undo. → `feat(watchlist): add watchlist ui`
 
 ## Phase 8 — Portfolio (Days 12–15)
 - [ ] **T8.1** Backend: `Transaction` model + CRUD routes with ownership and quantity checks. → `feat(portfolio): add transactions api`
