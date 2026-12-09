@@ -185,3 +185,47 @@ describe('edge cases', () => {
     });
   });
 });
+
+/*
+ * 24 h change only counts coins held for the whole 24 h (found in the competitor audit: a coin bought
+ * a minute ago showed a 24 h gain). Now = Dec 9 12:00, so the window starts Dec 8 12:00.
+ * BTC price 55,000, +10% in 24 h → 50,000 yesterday. SOL price 80, −20% → 100 yesterday.
+ */
+describe('24h change', () => {
+  const NOW = new Date('2026-12-09T12:00:00Z');
+  const markets = new Map([
+    ['bitcoin', { currentPrice: 55_000, change24h: 10 }],
+    ['solana', { currentPrice: 80, change24h: -20 }],
+  ]);
+  const summarise = (history) => {
+    const positions = replayTransactions(history, NOW);
+    return buildSummary(buildHoldings(positions, markets), positions);
+  };
+
+  it('is zero for coins bought today', () => {
+    const summary = summarise([tx('solana', 'SOL', 'buy', 10, 79, '2026-12-09T11:59:00Z')]);
+    expect(summary).toMatchObject({ change24hValue: 0, change24hPercent: null });
+  });
+
+  it('counts only the quantity held since yesterday', () => {
+    // BTC: 1 held since Dec 1, 0.5 more bought this morning → 1 × (55,000 − 50,000) = +5,000
+    // SOL: all bought this morning → 0.   Base: 1 × 50,000 → 5,000 / 50,000 = 10%
+    const summary = summarise([
+      tx('bitcoin', 'BTC', 'buy', 1, 40_000, '2026-12-01'),
+      tx('bitcoin', 'BTC', 'buy', 0.5, 54_000, '2026-12-09T09:00:00Z'),
+      tx('solana', 'SOL', 'buy', 10, 90, '2026-12-09T09:00:00Z'),
+    ]);
+    expect(summary).toMatchObject({ change24hValue: 5_000, change24hPercent: 10 });
+  });
+
+  it('uses the smallest holding in the window when coins were sold and bought back', () => {
+    // 1 BTC → sell 0.6 at 10:00 (0.4 left) → buy 0.6 at 11:00 (1 again). Only 0.4 was held all day:
+    // 0.4 × 5,000 = +2,000
+    const summary = summarise([
+      tx('bitcoin', 'BTC', 'buy', 1, 40_000, '2026-12-01'),
+      tx('bitcoin', 'BTC', 'sell', 0.6, 52_000, '2026-12-09T10:00:00Z'),
+      tx('bitcoin', 'BTC', 'buy', 0.6, 53_000, '2026-12-09T11:00:00Z'),
+    ]);
+    expect(summary).toMatchObject({ change24hValue: 2_000, change24hPercent: 10 });
+  });
+});

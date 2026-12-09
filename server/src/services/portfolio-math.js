@@ -3,6 +3,7 @@
 // Floating-point sums like 0.1 + 0.2 - 0.3 leave tiny remainders; below this a quantity counts as zero.
 const EPSILON = 1e-10;
 const ALLOCATION_SLICES = 6; // ACCEPTANCE_CRITERIA F7: max 6 slices + "Others"
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 const round = (value, digits) => Math.round(value * 10 ** digits) / 10 ** digits;
 const money = (value) => round(value, 2);
@@ -24,16 +25,25 @@ export class InsufficientQuantityError extends Error {
 
 /**
  * Replays transactions with the average cost method and returns one position per coin:
- * `{ coinId, symbol, name, image, quantity, avgCost, costBasis, realisedPnL }`.
+ * `{ coinId, symbol, name, image, quantity, heldThrough24h, avgCost, costBasis, realisedPnL }`.
  * - Buy: cost includes the fee, so avgCost = (avgCost × qty + price × buyQty + fee) / (qty + buyQty).
  * - Sell: avgCost does not change; realisedPnL += (price − avgCost) × sellQty − fee.
+ * - heldThrough24h: the quantity held for the whole last 24 h (the smallest holding since `now − 24 h`),
+ *   so coins bought today don't get credited with a 24 h price move they never had.
  * Throws InsufficientQuantityError if any sell, at its date, is larger than the quantity held then.
  */
-export function replayTransactions(transactions) {
+export function replayTransactions(transactions, now = new Date()) {
   const positions = new Map();
+  const windowStart = now.getTime() - DAY_MS;
 
   for (const tx of sortChronologically(transactions)) {
-    const p = positions.get(tx.coinId) ?? { coinId: tx.coinId, quantity: 0, avgCost: 0, realisedPnL: 0 };
+    const p = positions.get(tx.coinId) ?? {
+      coinId: tx.coinId,
+      quantity: 0,
+      heldThrough24h: 0,
+      avgCost: 0,
+      realisedPnL: 0,
+    };
     // Newer transactions carry the freshest display details.
     Object.assign(p, { symbol: tx.symbol, name: tx.coinName, image: tx.image });
     const fee = tx.fee ?? 0;
@@ -50,6 +60,8 @@ export function replayTransactions(transactions) {
       p.quantity -= tx.quantity;
       if (p.quantity < EPSILON) p.quantity = 0;
     }
+    const beforeWindow = new Date(tx.date).getTime() <= windowStart;
+    p.heldThrough24h = beforeWindow ? p.quantity : Math.min(p.heldThrough24h, p.quantity);
     positions.set(tx.coinId, p);
   }
 
@@ -86,11 +98,12 @@ export function buildHoldings(positions, markets) {
     .sort((a, b) => (b.currentValue ?? -1) - (a.currentValue ?? -1));
 }
 
-// Value change over 24 h: today's value minus the same quantity at yesterday's price.
-function change24hValue(holding) {
-  if (holding.currentValue === null || typeof holding.change24h !== 'number') return 0;
-  const yesterdayValue = holding.currentValue / (1 + holding.change24h / 100);
-  return holding.currentValue - yesterdayValue;
+// 24 h change counts only the quantity held for the whole 24 h: it is valued at today's and
+// yesterday's price. Returns { now, before } so the percentage uses the same base.
+function change24hValues(holding, heldThrough24h) {
+  if (holding.currentPrice === null || typeof holding.change24h !== 'number') return { now: 0, before: 0 };
+  const now = heldThrough24h * holding.currentPrice;
+  return { now, before: now / (1 + holding.change24h / 100) };
 }
 
 // Rounds to 0.1% so the slices add up to exactly 100.0 (largest remainder method): plain rounding
@@ -132,7 +145,11 @@ export function buildSummary(holdings, positions) {
   const totalValue = priced.reduce((sum, h) => sum + h.currentValue, 0);
   const totalCost = priced.reduce((sum, h) => sum + h.costBasis, 0);
   const unrealisedPnL = totalValue - totalCost;
-  const change = priced.reduce((sum, h) => sum + change24hValue(h), 0);
+  const heldThrough24h = new Map(positions.map((p) => [p.coinId, p.heldThrough24h]));
+  const values24h = priced.map((h) => change24hValues(h, heldThrough24h.get(h.coinId) ?? 0));
+  const valueNow = values24h.reduce((sum, v) => sum + v.now, 0);
+  const valueBefore = values24h.reduce((sum, v) => sum + v.before, 0);
+  const change = valueNow - valueBefore;
   const realisedPnL = positions.reduce((sum, p) => sum + p.realisedPnL, 0);
 
   const ranked = priced.filter((h) => h.pnlPercent !== null).sort((a, b) => b.pnlPercent - a.pnlPercent);
@@ -146,7 +163,7 @@ export function buildSummary(holdings, positions) {
     unrealisedPnLPercent: percentOf(unrealisedPnL, totalCost),
     realisedPnL: money(realisedPnL),
     change24hValue: money(change),
-    change24hPercent: percentOf(change, totalValue - change),
+    change24hPercent: percentOf(change, valueBefore),
     allocation: allocation(priced, totalValue),
     topGainer: best?.pnlPercent > 0 ? { coinId: best.coinId, symbol: best.symbol, pnlPercent: best.pnlPercent } : null,
     topLoser:

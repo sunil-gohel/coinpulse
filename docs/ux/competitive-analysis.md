@@ -29,7 +29,7 @@
 | O2 | Showing realised and unrealised P/L separately, in plain words, reduces confusion | CoinStats added this split [5] | Interviews Q6–Q7; usability test comprehension question |
 | O3 | INR display matters more for Indian users than we planned (currently stretch S1) | KoinX is India-first [9]; PRD F6 already mentions ₹ | Survey Q6; interview Q6 probe |
 | O4 | "No exchange login needed" is a trust advantage for beginners | CMC highlights not sharing wallet credentials [7] | Interview Q11; survey Q10 themes |
-| O6 | Show "today's change" only for what was held 24 h ago, so a coin bought this morning doesn't show a fake daily gain | **[A]** CoinGecko and CoinStats both showed a 24 h gain on a coin bought one minute earlier. CoinPulse's `change24hValue` (server/src/services/portfolio-math.js) has the same behaviour | Usability test: ask what "24h change" means right after logging a buy |
+| O6 | Show "today's change" only for what was held 24 h ago, so a coin bought this morning doesn't show a fake daily gain | **[A]** CoinGecko and CoinStats both showed a 24 h gain on a coin bought one minute earlier. CoinPulse's `change24hValue` had the same behaviour; fixed Dec 9, 2026 (counts only coins held all 24 h) | Usability test: ask what "24h change" means right after logging a buy |
 | O7 | A manual-first product that never requires connecting an exchange is a real gap, not a nice-to-have | **[A]** CoinStats hides manual tracking; KoinX blocks it without an integration | Interviews Q8 (tools dropped and why); survey Q10 themes |
 | O5 | Tax is a strong pull but out of MVP scope; we should know how many users need it before ignoring it | KoinX's whole product is built on it [9] | Survey Q7 ("Tax ke liye record"); interview Q10 |
 

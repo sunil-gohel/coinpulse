@@ -106,6 +106,7 @@ For each coin, from the user's transactions sorted by date:
 - `currentValue = quantity × currentPrice`
 - `unrealisedPnL = currentValue − costBasis`, `pnlPercent = unrealisedPnL / costBasis × 100`
 - `realisedPnL += (sellPrice − avgCost) × sellQty − fee` on each sell
+- 24 h change counts only the quantity held for the **whole** last 24 h (`heldThrough24h`: the holding 24 h ago, lowered by any sell since): `change24hValue = Σ heldThrough24h × (currentPrice − price24hAgo)`, `change24hPercent = change24hValue / Σ heldThrough24h × price24hAgo × 100`. Coins bought today add nothing, so they never show a daily gain they did not have (competitor audit, `docs/ux/competitive-analysis.md` O6). Their gain since purchase shows in unrealised P/L.
 - A sell larger than the quantity held **at its date** is rejected with `400 INSUFFICIENT_QUANTITY`. Create, edit and delete all replay the coin's whole history with the change applied, so a backdated sell or deleting an earlier buy cannot leave a later sell invalid.
 - Writes for one user go through an in-memory per-user queue (`utils/user-lock.js`), so two parallel sells cannot both pass the check. This covers our single server instance; more instances would need a database transaction instead.
 - The pure math lives in `services/portfolio-math.js` and is unit tested against a hand-calculated example (`server/tests/portfolio-math.test.js`, `npm test`).

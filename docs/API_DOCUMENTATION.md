@@ -154,6 +154,7 @@ Any subset of the fields above → `200` updated. Must belong to the user, else 
 ```
 - `allocation`: the 6 largest holdings by value, then one `{ "coinId": "others", "symbol": "Others" }` slice; percents (0.1 precision) always add up to exactly 100.
 - `topGainer` / `topLoser` are `null` unless some holding is actually up / down. Percent fields are `null` when there is nothing to divide by (empty portfolio, zero cost).
+- `change24hValue` / `change24hPercent` count only coins held for the whole last 24 h; a coin bought today adds 0 (see ARCHITECTURE.md §7). Both are `0` / `null` when nothing was held 24 h ago.
 - `realisedPnL` includes closed positions. A holding without a current price is left out of value and unrealised P/L (never shown as a fake loss) and `stale` is `true`.
 
 ### `GET /api/portfolio/holdings`
