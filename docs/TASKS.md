@@ -71,6 +71,13 @@ Research-led case study. Kit and rules: [`docs/ux/`](ux/research-plan.md). Never
 - [ ] **U5 Usability test** — **After T9:** 5 participants on the live app (log a buy, read P/L, find allocation); task success, time, issues by severity. → `docs(ux): add usability test report`
 - [ ] **U6 Case study** — Discover → Define → Design → Test → Outcome, with before/after assumptions and design changes; link from README. → `docs(ux): add case study`
 
+## Phase N — Narratives (after Phase 11, before Stretch) — _proposed, not built_
+> **Evidence status: assumption, not a research finding.** None of the themes in the 250 coded reviews (`ux/review-mining.md`) is about narratives or sector exposure. The idea comes from a competitor feature (CoinGecko Learn, `ux/competitive-analysis.md` source 2). Tracked as **A20** in `ux/assumptions.md`; check it in U5 (usability test) before N2–N3. Add to the PRD only once we agree to build it.
+> Data rule: categories come from CoinGecko through our backend and are cached (CLAUDE.md rule 5); no extra paid calls.
+- [ ] **N1** Backend + Dashboard: "Exposure by theme" card in the slot next to the allocation donut. Map each coin's CoinGecko categories to a short fixed list (e.g. Layer 1, DeFi, Meme, AI, Stablecoin, Other); show % of portfolio value per theme. A coin can sit in more than one theme, so label it as "exposure", not a split that adds up to 100%. → `feat(dashboard): add exposure by theme`
+- [ ] **N2** Frontend: theme tags on holdings rows and the coin page, plus a theme filter on the Holdings tab. → `feat(portfolio): add theme tags and filter`
+- [ ] **N3** Backend + Frontend: Narratives market view: each theme's market cap and 24h change (CoinGecko `/coins/categories`, cached), with "you hold X% here" next to the themes the user owns. → `feat(market): add narratives view`
+
 ## Stretch (only after Phase 11)
 - [ ] S1 Currency toggle USD/INR
 - [ ] S2 Light theme

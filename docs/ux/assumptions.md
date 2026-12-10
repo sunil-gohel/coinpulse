@@ -40,6 +40,7 @@ New proto-personas (secondary research based): [`proto-personas.md`](proto-perso
 | A17 | **Top gainer / top loser** among holdings is useful | I6; UT | **Unvalidated** | No mentions |
 | A18 *(new)* | Users want to enter the **total paid** instead of price per coin | UT | **Supported (secondary)** | R32; CoinGecko already offers "total spent" [A] |
 | A19 *(new)* | A typed price must **never be auto-changed** | UT | **Supported (secondary)** | R280, R306, R283 |
+| A20 *(new)* | Users want to see their **exposure by theme / narrative** (DeFi, Meme, AI…) | U5 usability test; survey if it gets responses | **Unvalidated** | No mention in the 250 coded reviews; idea comes from a competitor feature (CoinGecko Learn). Basis for Phase N in `TASKS.md`. |
 
 ## 4. How this file is used
 1. Before T8 (done Dec 9, 2026 with secondary research): any **Challenged** or **Critical** item got a design decision in `USER_FLOWS.md` or the PRD (see their "Research" notes).
