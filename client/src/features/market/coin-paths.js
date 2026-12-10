@@ -8,10 +8,16 @@ export function useMarketsReturnState() {
   return { from: `${pathname}${search}` };
 }
 
-/** The "←" link on a coin page: back to the markets or watchlist URL we came from, else /markets. */
+const BACK_LABELS = {
+  '/watchlist': 'Watchlist',
+  '/markets': 'Markets',
+  '/portfolio': 'Portfolio',
+  '/dashboard': 'Dashboard',
+};
+
+/** The "←" link on a coin page: back to the app page we came from (with its URL), else /markets. */
 export function coinBackLink(state) {
   const from = state?.from;
-  if (typeof from === 'string' && from.startsWith('/watchlist')) return { to: from, label: 'Watchlist' };
-  if (typeof from === 'string' && from.startsWith('/markets')) return { to: from, label: 'Markets' };
-  return { to: '/markets', label: 'Markets' };
+  const base = typeof from === 'string' ? Object.keys(BACK_LABELS).find((path) => from.startsWith(path)) : null;
+  return base ? { to: from, label: BACK_LABELS[base] } : { to: '/markets', label: 'Markets' };
 }

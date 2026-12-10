@@ -1,6 +1,11 @@
 // Number formatting rules from DESIGN.md §9. Formatters are created once: Intl.NumberFormat is slow to build.
 
-const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const usd = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
 
 // Below $1 we keep up to 6 significant digits, so $0.000012 does not show as $0.00.
 const usdSmall = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumSignificantDigits: 6 });
@@ -54,4 +59,10 @@ export function formatQuantity(value) {
 export function formatCompactNumber(value) {
   if (!isNumber(value)) return PLACEHOLDER;
   return compactNumber.format(value);
+}
+
+/** P/L amounts carry their sign (DESIGN.md §2): +$1,850.00 · -$45.10 · $0.00 */
+export function formatSignedCurrency(value) {
+  if (!isNumber(value)) return PLACEHOLDER;
+  return value > 0 ? `+${formatCurrency(value)}` : formatCurrency(value);
 }
