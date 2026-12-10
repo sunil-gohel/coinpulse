@@ -48,7 +48,7 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 
 ## Phase 9 — Polish (Days 16–17)
 - [x] **T9.1** Seed script with demo user + transactions. → `chore: add demo seed script`
-- [ ] **T9.2** Responsive pass at 360 / 768 / 1440; keyboard + Lighthouse accessibility pass. → `fix(ui): responsive and accessibility improvements`
+- [x] **T9.2** Responsive pass at 360 / 768 / 1440; keyboard + Lighthouse accessibility pass. → `fix(ui): responsive and accessibility improvements`
 - [ ] **T9.3** Landing page (hero, features, CTA). → `feat: add landing page`
 
 ## Phase 10 — Deploy (Day 18)
