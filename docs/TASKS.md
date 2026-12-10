@@ -58,7 +58,7 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 - [ ] **T10.4** Add PostHog (analytics, funnels, session replay with input masking) and Sentry (client + server error tracking), both free tier. Keys only in env vars; mask every input in replays and send no emails or names (Sentry `sendDefaultPii: false`). → `feat: add posthog analytics and sentry error tracking`
 
 ## Phase 11 — Showcase (Day 19)
-- [ ] **T11.1** README: live link, demo login, screenshots (desktop + mobile), 30-sec demo GIF, features, tech stack, architecture diagram, setup steps, "What I learned". → `docs: complete readme`
+- [x] **T11.1** README: live link, demo login, screenshots (desktop + mobile), 30-sec demo GIF, features, tech stack, architecture diagram, setup steps, "What I learned". → `docs: complete readme`
 - [ ] **T11.2** Pin repo on GitHub profile, add topics (`mern`, `react`, `nodejs`, `mongodb`, `express`, `crypto`), add to resume + LinkedIn.
 
 ## UX track (runs alongside dev)
