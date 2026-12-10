@@ -42,8 +42,8 @@ Estimated total: ~3 weeks at 2–3 hours/day.
 ## Phase 8 — Portfolio (Days 12–15)
 - [x] **T8.1** Backend: `Transaction` model + CRUD routes with ownership and quantity checks. → `feat(portfolio): add transactions api`
 - [x] **T8.2** Backend: `portfolioService` (avg cost, P/L, allocation) + summary/holdings routes. Add a hand-calculated example as a unit test. → `feat(portfolio): add holdings and summary calculations`
-- [ ] **T8.3** Frontend: Add/Edit transaction modal/sheet with coin search combobox and total preview. → `feat(portfolio): add transaction form`
-- [ ] **T8.4** Frontend: Portfolio page (holdings table + transactions tab with edit/delete). → `feat(portfolio): add portfolio page`
+- [x] **T8.3** Frontend: Add/Edit transaction modal/sheet with coin search combobox and total preview. → `feat(portfolio): add transaction form`
+- [x] **T8.4** Frontend: Portfolio page (holdings table + transactions tab with edit/delete). → `feat(portfolio): add portfolio page`
 - [ ] **T8.5** Frontend: Dashboard (stat cards, allocation donut, top holdings, gainer/loser, empty state). "Your position" card on coin detail. → `feat(dashboard): add portfolio dashboard`
 
 ## Phase 9 — Polish (Days 16–17)
