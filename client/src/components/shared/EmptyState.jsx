@@ -4,8 +4,9 @@ import { Button } from '@/components/ui/button';
 /**
  * DESIGN.md §5: icon + one-line message + primary action.
  * `action` is `{ label, to }` for navigation or `{ label, onClick }` for an in-page action.
+ * `hint` is an optional smaller line under the message.
  */
-export function EmptyState({ icon: Icon, message, action }) {
+export function EmptyState({ icon: Icon, message, hint, action }) {
   return (
     <div className="flex flex-col items-center gap-4 rounded-xl border border-dashed border-border px-6 py-12 text-center">
       {Icon && (
@@ -13,7 +14,10 @@ export function EmptyState({ icon: Icon, message, action }) {
           <Icon className="size-6" aria-hidden="true" />
         </span>
       )}
-      <p className="max-w-sm text-text-muted">{message}</p>
+      <div className="max-w-sm space-y-1">
+        <p className="text-text-muted">{message}</p>
+        {hint && <p className="text-sm text-text-muted">{hint}</p>}
+      </div>
       {action &&
         (action.to ? (
           <Button asChild className="h-11 px-5">

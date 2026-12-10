@@ -53,7 +53,8 @@ Contrast: `--profit` and `--loss` text must stay ≥ 4.5:1 on `--bg`, `--surface
 | Button | Variants: `primary`, `secondary`, `ghost`, `destructive`. Loading state shows a spinner and disables the button. Disabled (any variant): `surface-2` background, `text-muted` text, `cursor-not-allowed` — never a faded primary. |
 | Input / Select / DatePicker | Label above, error text below in `--loss`. |
 | Card | `bg-surface border border-border rounded-xl` |
-| StatCard | Label (muted, 12px) + value (24–32px, tabular) + change pill. |
+| StatCard | Label (muted, 12px) + value (18px below 640px, 24–32px above; tabular) + change pill. Below 640px two cards share a row, so the value is smaller and wraps instead of overflowing. |
+| Allocation donut | Recharts donut (hidden from screen readers) + a legend list with symbol, value and % as text. Others is always grey. |
 | ChangePill | `▲ 2.34%` green or `▼ 1.20%` red — arrow only, no `+`/`−` sign. Small rounded background at 10% opacity. Screen-reader text says "up"/"down". |
 | DataTable | Sticky header, sortable columns, right-aligned numbers, row hover `surface-2`. |
 | CoinCell | 24px coin logo + name + muted symbol. |

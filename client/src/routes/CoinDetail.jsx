@@ -9,6 +9,7 @@ import { CoinStats } from '@/features/market/CoinStats';
 import { coinBackLink } from '@/features/market/coin-paths';
 import { PriceChart } from '@/features/market/PriceChart';
 import { useCoin } from '@/features/market/use-coin';
+import { YourPosition } from '@/features/portfolio/YourPosition';
 
 // 400 means the id is not even a valid CoinGecko id, so for the user it is "not found" too.
 const isNotFound = (error) => error?.status === 404 || error?.status === 400;
@@ -57,6 +58,7 @@ export default function CoinDetail() {
     content = (
       <div className="space-y-6">
         <CoinHeader coin={coin} />
+        <YourPosition coinId={coin.id} />
         <PriceChart coin={coin} />
         <CoinStats coin={coin} />
       </div>
