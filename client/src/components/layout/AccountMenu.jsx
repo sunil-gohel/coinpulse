@@ -30,7 +30,9 @@ export function AccountMenu({ showName = false, align = 'end', side = 'bottom' }
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={`Account menu for ${user.name}`}
+        // WCAG 2.5.3 (label in name): when the name is on screen, the accessible name must
+        // contain it, so the sidebar uses visible text + an sr-only suffix instead of aria-label.
+        aria-label={showName ? undefined : `Account menu for ${user.name}`}
         className={cn(
           'flex min-h-11 min-w-11 items-center justify-center gap-3 rounded-lg text-left hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-ring',
           showName && 'w-full justify-start px-2',
@@ -42,6 +44,7 @@ export function AccountMenu({ showName = false, align = 'end', side = 'bottom' }
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-medium">{user.name}</span>
               <span className="block truncate text-xs text-text-muted">{user.email}</span>
+              <span className="sr-only">Account menu</span>
             </span>
             <ChevronsUpDown className="size-4 text-text-muted" aria-hidden="true" />
           </>

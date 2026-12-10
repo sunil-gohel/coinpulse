@@ -28,8 +28,11 @@ export function AllocationDonut({ allocation }) {
       <div className="mt-4 flex flex-col items-center gap-6 sm:flex-row">
         <div className="size-44 shrink-0" aria-hidden="true">
           <ResponsiveContainer>
-            <PieChart>
+            {/* The chart is hidden from screen readers (the legend carries the data), so nothing
+              inside it may take keyboard focus either (axe: aria-hidden-focus). */}
+            <PieChart accessibilityLayer={false} tabIndex={-1}>
               <Pie
+                rootTabIndex={-1}
                 data={allocation}
                 dataKey="value"
                 nameKey="symbol"

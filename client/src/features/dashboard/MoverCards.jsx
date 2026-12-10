@@ -14,7 +14,7 @@ function MoverCard({ label, icon: Icon, mover, holdings }) {
       {holding ? (
         <CoinLink
           coin={{ id: holding.coinId, name: holding.name, symbol: holding.symbol }}
-          className="mt-2 flex items-center justify-between gap-3 rounded outline-none"
+          className="mt-2 flex items-center justify-between gap-3 rounded"
         >
           <span className="min-w-0">
             <CoinCell image={holding.image} name={holding.name} symbol={holding.symbol} />

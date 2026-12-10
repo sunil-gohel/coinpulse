@@ -31,7 +31,7 @@ const COLUMNS = [
     header: 'Coin',
     // A real link keeps the row reachable by keyboard (Tab + Enter) and allows open-in-new-tab.
     cell: (c) => (
-      <CoinLink coin={c} className="block max-w-40 rounded outline-none md:max-w-44">
+      <CoinLink coin={c} className="block max-w-40 rounded md:max-w-44">
         <CoinCell image={c.image} name={c.name} symbol={c.symbol} />
       </CoinLink>
     ),
@@ -73,7 +73,7 @@ function MobileCoinCard(coin) {
     <div className="flex items-center rounded-xl border border-border bg-surface transition-colors hover:bg-surface-2">
       <CoinLink
         coin={coin}
-        className="flex min-h-16 min-w-0 flex-1 items-center justify-between gap-3 rounded-xl py-4 pl-4 outline-none"
+        className="flex min-h-16 min-w-0 flex-1 items-center justify-between gap-3 rounded-xl py-4 pl-4"
       >
         <span className="min-w-0">
           <CoinCell image={coin.image} name={coin.name} symbol={coin.symbol} />

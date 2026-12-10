@@ -132,7 +132,8 @@
     @apply bg-background text-foreground antialiased;
   }
   /* DESIGN.md §8: visible focus ring in --primary for keyboard users. */
-  a:focus-visible {
+  a:focus-visible,
+  button:focus-visible {
     @apply rounded-lg outline-2 outline-offset-2 outline-ring;
   }
 }

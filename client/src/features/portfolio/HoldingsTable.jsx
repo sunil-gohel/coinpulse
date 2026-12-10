@@ -15,7 +15,7 @@ const COLUMNS = [
     header: 'Coin',
     sortValue: (h) => h.name,
     cell: (h) => (
-      <CoinLink coin={toCoin(h)} className="block max-w-44 rounded outline-none">
+      <CoinLink coin={toCoin(h)} className="block max-w-44 rounded">
         <CoinCell image={h.image} name={h.name} symbol={h.symbol} />
       </CoinLink>
     ),
@@ -74,7 +74,7 @@ function HoldingCard(h) {
   return (
     <CoinLink
       coin={toCoin(h)}
-      className="block rounded-xl border border-border bg-surface p-4 outline-none transition-colors hover:bg-surface-2"
+      className="block rounded-xl border border-border bg-surface p-4 transition-colors hover:bg-surface-2"
     >
       <span className="flex items-start justify-between gap-3">
         <span className="min-w-0">
