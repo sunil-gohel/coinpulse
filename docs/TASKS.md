@@ -71,6 +71,18 @@ Research-led case study. Kit and rules: [`docs/ux/`](ux/research-plan.md). Never
 - [ ] **U5 Usability test** — **After T9:** 5 participants on the live app (log a buy, read P/L, find allocation); task success, time, issues by severity. → `docs(ux): add usability test report`
 - [ ] **U6 Case study** — Discover → Define → Design → Test → Outcome, with before/after assumptions and design changes; link from README. → `docs(ux): add case study`
 
+## Phase D — Design refresh (after Phase 11) — _in progress_
+> Direction: **"Calm by default (Robinhood/Mercury), bold at moments (Phantom/Zerion), dense when needed (Kraken Pro/Linear)."**
+> Rules: free tools only; font stays Inter (a free Google font only if clearly needed); references are inspiration only, never copied (no logos, artwork, copy or screenshots in the repo). One task at a time; D1 starts only after a variant is chosen in D0.
+- [x] **D0** Explore: look at public pages of Robinhood, Mercury, Phantom, Zerion, Kraken Pro and Linear; build 2 Dashboard and 2 Landing variants on `/design/variants` (dev only) with demo data; screenshots at 1440 and 360px; pick one direction. → `feat(design): add design refresh variants`
+  - **Decision (Dec 11, 2026):** Dashboard B on desktop, with a Dashboard A-style start on mobile (big total value first, then the P/L card). Landing A plus Landing B's "P/L, with the math showing" section. Tweaks: P/L card gets a light tint, not a full red/green gradient; no duplicate "Invested"; keep the existing labelled sidebar (no icon rail); landing hero shows no red loss number; the landing preview shows portfolio value and a chart; no colourful icon tiles.
+- [ ] **D1** Foundations: type scale (hero 48–56px), spacing, fewer borders, colour rules (colour only on P/L and the primary action). Update DESIGN.md. → `feat(design): refresh design foundations`
+- [ ] **D2** Dashboard: chosen layout + portfolio value chart (1W / 1M / ALL). New backend endpoint for value over time, built from the user's transactions + CoinGecko price history, with caching. → `feat(dashboard): refresh layout and add portfolio value chart`
+- [ ] **D3** Data surfaces: Comfortable / Compact density toggle on Markets and Transactions; keyboard shortcuts (`/` focuses search, `N` opens a new transaction). → `feat(ui): add density toggle and keyboard shortcuts`
+- [ ] **D4** Landing: Landing A + the "P/L, with the math showing" section. → `feat: refresh landing page`
+- [ ] **D5** Motion: number tick animation, success animation when a transaction is saved, respect `prefers-reduced-motion`. → `feat(ui): add motion`
+- [ ] **D6** QA: Lighthouse accessibility 100, 360 / 768 / 1440 check, contrast check, live verify. → `fix(ui): design refresh qa`
+
 ## Phase N — Narratives (after Phase 11, before Stretch) — _proposed, not built_
 > **Evidence status: assumption, not a research finding.** None of the themes in the 250 coded reviews (`ux/review-mining.md`) is about narratives or sector exposure. The idea comes from a competitor feature (CoinGecko Learn, `ux/competitive-analysis.md` source 2). Tracked as **A20** in `ux/assumptions.md`; check it in U5 (usability test) before N2–N3. Add to the PRD only once we agree to build it.
 > Data rule: categories come from CoinGecko through our backend and are cached (CLAUDE.md rule 5); no extra paid calls.

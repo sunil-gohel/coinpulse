@@ -20,7 +20,18 @@ const devRoutes = import.meta.env.DEV
   ? [{ path: '/design', lazy: () => import('@/routes/DesignPreview').then((m) => ({ Component: m.default })) }]
   : [];
 
+// D0 design lab (TASKS.md Phase D): full-page variants with their own chrome, dev only, no login.
+const designLabRoutes = import.meta.env.DEV
+  ? [
+      {
+        path: '/design/variants/:variant?',
+        lazy: () => import('@/routes/DesignVariants').then((m) => ({ Component: m.default })),
+      },
+    ]
+  : [];
+
 export const router = createBrowserRouter([
+  ...designLabRoutes,
   {
     element: <PublicLayout />,
     children: [
