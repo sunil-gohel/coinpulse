@@ -138,7 +138,7 @@ export function TransactionForm({ transaction, coin, type, onDone }) {
             <Button
               type="button"
               variant="ghost"
-              className="absolute top-1/2 right-1 h-9 -translate-y-1/2 px-3 text-primary"
+              className="absolute top-1/2 right-1 h-9 -translate-y-1/2 px-3 text-text underline underline-offset-4"
               onClick={() => setValue('quantity', String(holding.quantity), { shouldValidate: true })}
             >
               Max

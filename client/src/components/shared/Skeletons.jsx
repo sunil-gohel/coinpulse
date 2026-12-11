@@ -12,7 +12,7 @@ function Loading({ label = 'Loading', className, children }) {
 
 export function StatCardSkeleton() {
   return (
-    <Loading className="rounded-xl border border-border bg-surface p-4 md:p-6">
+    <Loading className="rounded-xl bg-surface p-4 md:p-6">
       <Skeleton className="h-3 w-20" />
       <Skeleton className="mt-3 h-8 w-36" />
       <Skeleton className="mt-4 h-5 w-16" />
@@ -22,7 +22,7 @@ export function StatCardSkeleton() {
 
 export function TableSkeleton({ rows = 8, columns = 5 }) {
   return (
-    <Loading className="overflow-hidden rounded-xl border border-border bg-surface">
+    <Loading className="overflow-hidden rounded-xl bg-surface">
       {Array.from({ length: rows }, (_, row) => (
         <div key={row} className="flex items-center gap-6 border-b border-border px-4 py-3 last:border-b-0">
           <Skeleton className="size-6 shrink-0 rounded-full" />
@@ -40,7 +40,7 @@ export function CardListSkeleton({ rows = 6 }) {
   return (
     <Loading className="space-y-2">
       {Array.from({ length: rows }, (_, row) => (
-        <div key={row} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4">
+        <div key={row} className="flex items-center gap-3 rounded-xl bg-surface p-4">
           <Skeleton className="size-6 shrink-0 rounded-full" />
           <div className="flex-1 space-y-2">
             <Skeleton className="h-4 w-28" />

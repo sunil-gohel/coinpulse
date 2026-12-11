@@ -74,7 +74,7 @@ function HoldingCard(h) {
   return (
     <CoinLink
       coin={toCoin(h)}
-      className="block rounded-xl border border-border bg-surface p-4 transition-colors hover:bg-surface-2"
+      className="block rounded-xl bg-surface p-4 transition-colors hover:bg-surface-2"
     >
       <span className="flex items-start justify-between gap-3">
         <span className="min-w-0">

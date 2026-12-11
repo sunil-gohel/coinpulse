@@ -20,7 +20,7 @@ export function BottomNav() {
                 cn(
                   'flex min-h-14 min-w-11 flex-col items-center justify-center gap-1 rounded-full px-1 text-xs font-medium transition-colors',
                   isActive
-                    ? 'glass-pill text-primary'
+                    ? 'glass-pill text-text'
                     : 'text-glass-text-muted hover:text-text',
                 )
               }

@@ -82,7 +82,7 @@ const columns = (onDelete) => [
 const mobileCard = (onDelete) =>
   function TransactionCard(tx) {
     return (
-      <div className="flex items-center gap-3 rounded-xl border border-border bg-surface py-3 pr-1 pl-4">
+      <div className="flex items-center gap-3 rounded-xl bg-surface py-3 pr-1 pl-4">
         <div className="min-w-0 flex-1 space-y-1">
           {/* Name only on the first line: at 360px a logo + name + symbol leaves the name cut off. */}
           <div className="flex min-w-0 items-center gap-2">

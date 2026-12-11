@@ -6,7 +6,7 @@ import { CoinLink } from '@/features/market/CoinLink';
 function MoverCard({ label, icon: Icon, mover, holdings }) {
   const holding = mover && holdings.find((h) => h.coinId === mover.coinId);
   return (
-    <div className="rounded-xl border border-border bg-surface p-4">
+    <div className="rounded-xl bg-surface p-4">
       <p className="flex items-center gap-2 text-xs text-text-muted">
         <Icon className="size-4" aria-hidden="true" />
         {label}

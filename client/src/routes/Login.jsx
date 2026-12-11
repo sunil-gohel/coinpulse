@@ -54,7 +54,7 @@ export default function Login() {
       footer={
         <>
           New to CoinPulse?{' '}
-          <Link to={registerLink} className="font-medium text-primary hover:underline">
+          <Link to={registerLink} className="font-medium text-text underline underline-offset-4 hover:text-text-muted">
             Create an account
           </Link>
         </>

@@ -36,7 +36,7 @@ export function WatchlistStar({ coin, variant = 'icon', size = 'sm' }) {
   };
 
   const label = isWatched ? `Remove ${coin.name} from watchlist` : `Add ${coin.name} to watchlist`;
-  const icon = <Star className={cn('size-5', isWatched && 'fill-current text-primary')} aria-hidden="true" />;
+  const icon = <Star className={cn('size-5', isWatched && 'fill-current text-text')} aria-hidden="true" />;
 
   if (variant === 'button') {
     return (

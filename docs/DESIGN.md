@@ -3,6 +3,8 @@
 Design is done directly in code with Tailwind CSS + shadcn/ui. No Figma. This file is the single source of truth for the look and feel.
 
 ## 1. Principles
+> **Design refresh (Phase D, Dec 2026):** *Calm by default (Robinhood/Mercury), bold at moments (Phantom/Zerion), dense when needed (Kraken Pro/Linear).* D1 rules below (§2 colour rules, §3 type scale, §4 spacing and borders) win over older text in this file.
+
 1. **Data first.** Numbers are the hero. Big, aligned, easy to scan.
 2. **Calm, not flashy.** Dark neutral surfaces; color only for meaning (profit, loss, focus).
 3. **Fast feedback.** Every action shows a loading state, a success toast or an error message.
@@ -24,6 +26,16 @@ Define as CSS variables in `client/src/index.css` and map them to Tailwind utili
 | `--loss` | `#EF6970` | Negative change, sell (lightened from `#EA3943` to pass 4.5:1 contrast on `--surface-2`) |
 | `--warning` | `#F5A524` | Warnings |
 
+### Colour rules (D1)
+Colour is a signal, so it is spent on two things only:
+| Colour | Allowed on | Not on |
+|---|---|---|
+| `--primary` | The primary action button (one per view), the focus ring, the logo mark, the skip link | Text links, active nav items, eyebrows, icons, avatars, spinners, toggles |
+| `--profit` / `--loss` | P/L numbers, 24h/7d changes, Buy/Sell labels, sparklines | Decoration, headings, icons that carry no gain/loss meaning |
+| Chart category colours (`--chart-*`, coin colours) | Data series only (allocation, legends) | UI chrome |
+
+Everything else uses `--text` and `--text-muted`. Text links are `--text` and **always underlined** (WCAG 1.4.1: a link must not rely on colour). Active nav is `--text` on a `--surface-2` / glass pill. A watchlisted star is filled `--text`.
+
 Rule: never show profit/loss with color alone — always add a `+`/`−` sign or an ▲/▼ icon (accessibility).
 Pills: arrow only. Tables/text: signed percentage (+2.34%).
 
@@ -31,11 +43,15 @@ Contrast: `--profit` and `--loss` text must stay ≥ 4.5:1 on `--bg`, `--surface
 
 ## 3. Typography
 - Font: **Inter** (Google Fonts, free). Numbers use `font-variant-numeric: tabular-nums` so columns line up.
-- Scale: `12 / 14 / 16 / 20 / 24 / 32 px` (Tailwind `text-xs` → `text-3xl`).
+- Scale: `12 / 14 / 16 / 20 / 24 / 32 / 48 / 56 px` (Tailwind `text-xs` → `text-3xl`, plus `text-display` 48px and `text-hero` 56px, defined in `index.css`).
+- **Hero number** (one per page: total value on the dashboard, the landing headline): `text-display` (48px) below 768px, `text-hero` (56px) above; semibold, tracking −0.02em, tabular. Nothing else on the page is bigger than 32px.
+- Page title 24px semibold; section title 16–18px semibold; labels 12–14px muted.
 - Body 14px on tables, 16px elsewhere. Headings semibold, body regular.
 
 ## 4. Spacing & layout
-- 4px base grid (Tailwind default). Card padding `p-4` mobile, `p-6` desktop.
+- 4px base grid (Tailwind default). Card padding `p-4` mobile, `p-6` desktop (`p-5` in dense surfaces).
+- **Rhythm (D1):** 8px inside a group (label → value), 16px between items in a card, 24px between cards in a row, 32px (mobile) / 48px (desktop) between page sections.
+- **Fewer borders (D1):** cards and panels are a `--surface` fill on `--bg` with no border. Borders stay only where they do a job: inputs and selects, table row dividers (`divide-border`), tooltips, and glass edges. Separate items with space first, a hairline divider second, a box last.
 - Radius: `rounded-xl` cards (12px), `rounded-lg` buttons and inputs (8px). Set by shadcn's `--radius: 0.5rem` in `index.css`.
 - Layout: left sidebar (240px) on ≥1024px; bottom tab bar on mobile.
 - Max content width `1280px`, centered.
@@ -52,7 +68,7 @@ Contrast: `--profit` and `--loss` text must stay ≥ 4.5:1 on `--bg`, `--surface
 |---|---|
 | Button | Variants: `primary`, `secondary`, `ghost`, `destructive`. Loading state shows a spinner and disables the button. Disabled (any variant): `surface-2` background, `text-muted` text, `cursor-not-allowed` — never a faded primary. |
 | Input / Select / DatePicker | Label above, error text below in `--loss`. |
-| Card | `bg-surface border border-border rounded-xl` |
+| Card | `bg-surface rounded-xl`, no border (D1) |
 | StatCard | Label (muted, 12px) + value (18px below 640px, 24–32px above; tabular) + change pill. Below 640px two cards share a row, so the value is smaller and wraps instead of overflowing. |
 | Allocation donut | Recharts donut (hidden from screen readers) + a legend list with symbol, value and % as text. Others is always grey. |
 | ChangePill | `▲ 2.34%` green or `▼ 1.20%` red — arrow only, no `+`/`−` sign. Small rounded background at 10% opacity. Screen-reader text says "up"/"down". |
@@ -107,7 +123,7 @@ Use the `.glass` utility class (background, border colour, highlight, shadow, bl
 
 ### Floating bottom nav (mobile)
 - Pill shape (`rounded-full`), 16px from the screen edges and 16px + safe area from the bottom.
-- Active tab: a glass pill behind it (`.glass-pill`: `black/20` tint, 1px highlight + faint rim), icon and label in `--primary`. Inactive: `--glass-text-muted`. The tint is darker, not lighter, because a white tint drops `--primary` below 4.5:1 over a bright backdrop.
+- Active tab: a glass pill behind it (`.glass-pill`: `black/20` tint, 1px highlight + faint rim), icon and label in `--text` (D1 colour rules; was `--primary`). Inactive: `--glass-text-muted`.
 - Page content scrolls behind it; `main` has enough bottom padding that the last item can scroll above it.
 
 ### Background glows

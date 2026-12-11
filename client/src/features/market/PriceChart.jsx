@@ -41,7 +41,7 @@ function RangeTabs({ value, onChange }) {
           onClick={() => onChange(range)}
           className={cn(
             'h-11 min-w-12 flex-1 rounded-md px-3 text-sm sm:h-9 sm:flex-none font-medium text-text-muted transition-colors hover:text-text',
-            range.days === value.days && 'bg-surface text-primary shadow-sm hover:text-primary',
+            range.days === value.days && 'bg-surface text-text shadow-sm hover:text-text',
           )}
         >
           {range.label}
@@ -130,7 +130,7 @@ export function PriceChart({ coin }) {
   }
 
   return (
-    <section aria-labelledby="price-chart-heading" className="rounded-xl border border-border bg-surface p-4 md:p-6">
+    <section aria-labelledby="price-chart-heading" className="rounded-xl bg-surface p-4 md:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <h2 id="price-chart-heading" className="font-semibold">

@@ -22,7 +22,7 @@ export function YourPosition({ coinId }) {
   ];
 
   return (
-    <section aria-labelledby="position-title" className="rounded-xl border border-border bg-surface p-4 md:p-6">
+    <section aria-labelledby="position-title" className="rounded-xl bg-surface p-4 md:p-6">
       <div className="flex items-start justify-between gap-4">
         <h2 id="position-title" className="text-base font-semibold">
           Your position
@@ -42,7 +42,7 @@ export function YourPosition({ coinId }) {
       </dl>
       <Link
         to={`/portfolio?tab=transactions&coin=${encodeURIComponent(coinId)}`}
-        className="mt-3 inline-flex min-h-11 items-center text-sm text-primary hover:underline"
+        className="mt-3 inline-flex min-h-11 items-center text-sm text-text underline underline-offset-4 hover:text-text-muted"
       >
         See your {holding.name} transactions
       </Link>

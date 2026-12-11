@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 function Avatar({ name }) {
   return (
     <span
-      className="grid size-8 shrink-0 place-items-center rounded-full bg-primary/15 text-sm font-semibold text-primary"
+      className="grid size-8 shrink-0 place-items-center rounded-full bg-surface-2 text-sm font-semibold text-text"
       aria-hidden="true"
     >
       {name.charAt(0).toUpperCase()}

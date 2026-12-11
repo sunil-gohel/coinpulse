@@ -47,7 +47,7 @@ export function ServerWakeGate({ children }) {
 
   return (
     <FullPage>
-      <LoaderCircle className="size-8 animate-spin text-primary" aria-hidden="true" />
+      <LoaderCircle className="size-8 animate-spin text-text-muted" aria-hidden="true" />
       <p className="text-sm text-text-muted">
         {isSlow ? 'Waking up the server, this can take up to a minute on free hosting.' : 'Loading CoinPulse…'}
       </p>

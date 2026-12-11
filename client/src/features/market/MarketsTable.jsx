@@ -70,7 +70,7 @@ const COLUMNS = [
 // are siblings, because a button inside a link is invalid HTML and confuses screen readers.
 function MobileCoinCard(coin) {
   return (
-    <div className="flex items-center rounded-xl border border-border bg-surface transition-colors hover:bg-surface-2">
+    <div className="flex items-center rounded-xl bg-surface transition-colors hover:bg-surface-2">
       <CoinLink
         coin={coin}
         className="flex min-h-16 min-w-0 flex-1 items-center justify-between gap-3 rounded-xl py-4 pl-4"

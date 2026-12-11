@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
  */
 export function HowCalculated({ className }) {
   return (
-    <details className={cn('group rounded-xl border border-border bg-surface px-4 py-3 text-sm', className)}>
+    <details className={cn('group rounded-xl bg-surface px-4 py-3 text-sm', className)}>
       <summary className="flex min-h-6 cursor-pointer list-none items-center gap-2 text-text-muted hover:text-text [&::-webkit-details-marker]:hidden">
         <Info className="size-4 shrink-0" aria-hidden="true" />
         How is this calculated?

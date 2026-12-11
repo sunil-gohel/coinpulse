@@ -42,7 +42,7 @@ function DashboardContent({ summary, holdings }) {
           </h2>
           <Link
             to="/portfolio"
-            className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm text-primary hover:underline"
+            className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm text-text underline underline-offset-4 hover:text-text-muted"
           >
             View all
           </Link>

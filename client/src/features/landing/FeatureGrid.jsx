@@ -8,8 +8,8 @@ export function FeatureGrid() {
       </h2>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {FEATURES.map(({ icon: Icon, title, body }) => (
-          <li key={title} className="rounded-xl border border-border bg-surface p-4 md:p-6">
-            <span className="grid size-10 place-items-center rounded-lg bg-primary/15 text-primary">
+          <li key={title} className="rounded-xl bg-surface p-4 md:p-6">
+            <span className="grid size-10 place-items-center rounded-lg bg-surface-2 text-text">
               <Icon className="size-5" aria-hidden="true" />
             </span>
             <h3 className="mt-4 font-semibold">{title}</h3>

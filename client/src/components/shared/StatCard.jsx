@@ -6,7 +6,7 @@ import { ChangePill } from './ChangePill';
 // `hint` is an optional muted line under the value (e.g. the date of an all-time high).
 export function StatCard({ label, value, change, hint, valueClassName }) {
   return (
-    <div className="rounded-xl border border-border bg-surface p-3 sm:p-4 md:p-6">
+    <div className="rounded-xl bg-surface p-3 sm:p-4 md:p-6">
       <p className="text-xs text-text-muted">{label}</p>
       <p
         className={cn(

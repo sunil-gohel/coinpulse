@@ -54,7 +54,7 @@ export function DataTable({ columns, rows, getRowKey, renderMobileCard, defaultS
   }
 
   return (
-    <div className="rounded-xl border border-border bg-surface">
+    <div className="rounded-xl bg-surface">
       <table className="w-full text-sm">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>

@@ -21,7 +21,7 @@ function SliceTooltip({ active, payload }) {
  */
 export function AllocationDonut({ allocation }) {
   return (
-    <section aria-labelledby="allocation-title" className="rounded-xl border border-border bg-surface p-4 md:p-6">
+    <section aria-labelledby="allocation-title" className="rounded-xl bg-surface p-4 md:p-6">
       <h2 id="allocation-title" className="text-base font-semibold">
         Allocation
       </h2>

@@ -20,7 +20,7 @@ export function TopNav() {
                   className={({ isActive }) =>
                     cn(
                       'inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors',
-                      isActive ? 'glass-pill text-primary' : 'text-glass-text-muted hover:bg-white/5 hover:text-text',
+                      isActive ? 'glass-pill text-text' : 'text-glass-text-muted hover:bg-white/5 hover:text-text',
                     )
                   }
                 >

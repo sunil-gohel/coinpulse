@@ -44,7 +44,7 @@ export default function Landing() {
   return (
     <>
       <section aria-labelledby="hero-title" className="mx-auto flex max-w-3xl flex-col items-center pt-6 text-center md:pt-16">
-        <p className="text-sm font-medium text-primary">Free crypto portfolio tracker</p>
+        <p className="text-sm font-medium text-text-muted">Free crypto portfolio tracker</p>
         <h1 id="hero-title" className="mt-3 text-3xl font-semibold text-balance md:text-5xl md:leading-tight">
           Know your real profit and loss. No exchange login needed.
         </h1>
@@ -58,7 +58,7 @@ export default function Landing() {
         {!user && (
           <p className="mt-4 text-sm text-text-muted">
             The demo opens a sample portfolio, no sign-up needed. Have an account?{' '}
-            <Link to="/login" className="font-medium text-primary hover:underline">
+            <Link to="/login" className="font-medium text-text underline underline-offset-4 hover:text-text-muted">
               Log in
             </Link>
           </p>
@@ -69,7 +69,7 @@ export default function Landing() {
 
       <section
         aria-labelledby="cta-title"
-        className="mt-20 flex flex-col items-center rounded-xl border border-border bg-surface p-6 text-center md:p-10"
+        className="mt-20 flex flex-col items-center rounded-xl bg-surface p-6 text-center md:p-10"
       >
         <h2 id="cta-title" className="text-2xl font-semibold">
           See it with real numbers
