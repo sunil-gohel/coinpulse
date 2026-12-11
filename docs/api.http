@@ -151,3 +151,6 @@ GET {{baseUrl}}/portfolio/holdings
 
 ### 28. Summary → 200
 GET {{baseUrl}}/portfolio/summary
+
+### 29. Portfolio value history (D2), range = 1w | 1m | all → 200
+GET {{baseUrl}}/portfolio/history?range=1m

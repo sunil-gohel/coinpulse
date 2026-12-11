@@ -1,6 +1,8 @@
 import { Transaction } from '../models/transaction-model.js';
 import { AppError } from '../utils/app-error.js';
-import { getMarketsByIds } from './market-service.js';
+import { cached } from '../utils/cache.js';
+import { getCoinChart, getMarketsByIds } from './market-service.js';
+import { HISTORY_RANGES, buildTimeline, buildValueHistory, rangeStart } from './portfolio-history.js';
 import { InsufficientQuantityError, buildHoldings, buildSummary, replayTransactions } from './portfolio-math.js';
 
 const shortDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
@@ -42,4 +44,48 @@ export async function getHoldings(userId) {
 export async function getSummary(userId) {
   const { positions, holdings, stale, updatedAt } = await loadPortfolio(userId);
   return { ...buildSummary(holdings, positions), stale, updatedAt };
+}
+
+const HISTORY_TTL = 120; // same as the markets cache, so the last point moves with the summary
+
+// Price history per coin from the shared chart cache (1 h TTL, de-duplicated in flight), so many
+// users and ranges reuse the same CoinGecko calls. One missing coin makes the result `partial`;
+// if every coin fails, the upstream error is passed on.
+async function loadPriceSeries(coinIds, chartDays) {
+  const results = await Promise.allSettled(coinIds.map((id) => getCoinChart(id, chartDays)));
+  if (results.every((r) => r.status === 'rejected')) throw results[0].reason;
+  return new Map(results.flatMap((r, i) => (r.status === 'fulfilled' ? [[coinIds[i], r.value.prices]] : [])));
+}
+
+async function buildHistory(transactions, range) {
+  const now = Date.now();
+  const { chartDays, points } = HISTORY_RANGES[range];
+  const openIds = replayTransactions(transactions)
+    .filter((p) => p.quantity > 0)
+    .map((p) => p.coinId);
+  const [priceSeries, markets] = await Promise.all([
+    loadPriceSeries([...new Set(transactions.map((tx) => tx.coinId))], chartDays),
+    openIds.length ? getMarketsByIds(openIds) : { coins: [], stale: false, updatedAt: new Date() },
+  ]);
+  const latestPrices = new Map(markets.coins.map((c) => [c.id, c.currentPrice]));
+  const timeline = buildTimeline(rangeStart(transactions, range, now), now, points);
+  const history = buildValueHistory(transactions, priceSeries, timeline, latestPrices);
+  return {
+    range,
+    points: history,
+    partial: history.some((p) => p.partial),
+    stale: markets.stale,
+    updatedAt: markets.updatedAt,
+  };
+}
+
+/** D2: portfolio value over time for the dashboard chart. `range` is 1w, 1m or all. */
+export async function getHistory(userId, range) {
+  const transactions = await Transaction.find({ userId }).lean();
+  if (transactions.length === 0) {
+    return { range, points: [], partial: false, stale: false, updatedAt: new Date() };
+  }
+  // Any create, edit or delete changes the count or the newest updatedAt, so the key changes too.
+  const version = `${transactions.length}:${Math.max(...transactions.map((tx) => new Date(tx.updatedAt ?? 0).getTime()))}`;
+  return cached(`history:${userId}:${range}:${version}`, HISTORY_TTL, () => buildHistory(transactions, range));
 }

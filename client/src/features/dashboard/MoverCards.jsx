@@ -1,7 +1,7 @@
-import { TrendingDown, TrendingUp } from 'lucide-react';
-import { CoinCell } from '@/components/shared/CoinCell';
-import { PnlValue } from '@/components/shared/PnlValue';
-import { CoinLink } from '@/features/market/CoinLink';
+import { TrendingDown, TrendingUp } from "lucide-react";
+import { CoinCell } from "@/components/shared/CoinCell";
+import { PnlValue } from "@/components/shared/PnlValue";
+import { CoinLink } from "@/features/market/CoinLink";
 
 function MoverCard({ label, icon: Icon, mover, holdings }) {
   const holding = mover && holdings.find((h) => h.coinId === mover.coinId);
@@ -13,18 +13,32 @@ function MoverCard({ label, icon: Icon, mover, holdings }) {
       </p>
       {holding ? (
         <CoinLink
-          coin={{ id: holding.coinId, name: holding.name, symbol: holding.symbol }}
+          coin={{
+            id: holding.coinId,
+            name: holding.name,
+            symbol: holding.symbol,
+          }}
           className="mt-2 flex items-center justify-between gap-3 rounded"
         >
           <span className="min-w-0">
-            <CoinCell image={holding.image} name={holding.name} symbol={holding.symbol} />
+            <CoinCell
+              image={holding.image}
+              name={holding.name}
+              symbol={holding.symbol}
+            />
           </span>
-          <PnlValue value={holding.unrealisedPnL} percent={holding.pnlPercent} className="text-sm" />
+          <PnlValue
+            value={holding.unrealisedPnL}
+            percent={holding.pnlPercent}
+            className="text-sm"
+          />
         </CoinLink>
       ) : (
         // The server sends null when nothing is up (or down): say so instead of an empty card.
         <p className="mt-2 text-sm text-text-muted">
-          {label === 'Top gainer' ? 'No coin is in profit.' : 'No coin is at a loss.'}
+          {label === "Top gainer"
+            ? "No coin is in profit."
+            : "No coin is at a loss."}
         </p>
       )}
     </div>
@@ -35,8 +49,18 @@ function MoverCard({ label, icon: Icon, mover, holdings }) {
 export function MoverCards({ summary, holdings }) {
   return (
     <div className="grid gap-3">
-      <MoverCard label="Top gainer" icon={TrendingUp} mover={summary.topGainer} holdings={holdings} />
-      <MoverCard label="Top loser" icon={TrendingDown} mover={summary.topLoser} holdings={holdings} />
+      <MoverCard
+        label="Top gainer"
+        icon={TrendingUp}
+        mover={summary.topGainer}
+        holdings={holdings}
+      />
+      <MoverCard
+        label="Top loser"
+        icon={TrendingDown}
+        mover={summary.topLoser}
+        holdings={holdings}
+      />
     </div>
   );
 }

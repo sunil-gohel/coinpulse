@@ -52,7 +52,7 @@ Beginner investors often buy crypto on several exchanges and wallets. They have 
 | S3 | Export transactions to CSV — **first stretch item** *(F6: losing hand-entered data is the worst outcome, 13 reviewers)* |
 | S4 | In-app price alerts (checked when the user opens the app) |
 | S5 | Unit + integration tests in CI (GitHub Actions) |
-| S6 | Portfolio value-over-time chart *(T12: 5 reviewers asked for it instead of only a pie)* |
+| S6 | Portfolio value-over-time chart *(T12: 5 reviewers asked for it instead of only a pie)* — **moved into the design refresh as D2 (Dec 11, 2026)**, see TASKS.md Phase D |
 
 ## 6. Constraints
 - **Free only:** CoinGecko Demo API (10,000 calls/month, 100 calls/min, attribution required), MongoDB Atlas free cluster (512 MB), Render free (sleeps after 15 min idle), Vercel Hobby.

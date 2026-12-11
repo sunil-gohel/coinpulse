@@ -95,6 +95,7 @@ Rules:
 - Holdings/watchlist prices are read from the cached top-100 list first; only coins outside it trigger `/simple/price` (batched, one call for all ids, TTL 120 s).
 - After each successful markets fetch, save it to the `MarketSnapshot` collection. If CoinGecko fails or returns 429, serve the last snapshot and add `"stale": true` to the response.
 - In-flight de-duplication: if a fetch for the same key is already running, await the same promise.
+- **Portfolio value history (D2, `GET /api/portfolio/history`)** makes no CoinGecko calls of its own: it reuses the price-chart cache above (`days=7` for 1W, `30` for 1M, `365` for ALL), one entry per coin the user ever traded, shared by every user and by the coin page. The computed result is cached per user for 120 s under `history:{userId}:{range}:{count}:{newest updatedAt}`, so any create/edit/delete of a transaction misses the cache at once. Worst case: 3 ranges × coins traded × 24 calls/day while someone is active.
 - Budget check: ~120 s TTL ≈ max 720 market calls/day only while someone is using the app; Render sleeps when idle, so real usage stays far below the cap.
 
 ## 7. Portfolio math (server, `portfolioService`)

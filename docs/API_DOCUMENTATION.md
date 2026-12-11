@@ -163,6 +163,16 @@ Any subset of the fields above → `200` updated. Must belong to the user, else 
 ```
 Coins with quantity 0 are excluded. Sorted by `currentValue`, largest first. If a coin's price is unavailable, `currentPrice`, `currentValue`, `unrealisedPnL`, `pnlPercent` and `change24h` are `null`.
 
+### `GET /api/portfolio/history?range=1m`
+Portfolio value over time for the dashboard chart (D2). `range`: `1w` | `1m` (default) | `all` (from the first trade, at most 365 days back: the CoinGecko Demo plan limit).
+```json
+{ "success": true, "data": { "range": "1m", "points": [ { "t": 1762905600000, "value": 10785.54, "invested": 14900.11 } ], "partial": false, "stale": false, "updatedAt": "2026-12-11T06:00:00.000Z" } }
+```
+- `t` is a Unix timestamp in ms. 84 / 90 / 120 evenly spaced points for 1w / 1m / all; the chart starts at the first trade if that is newer than the range.
+- Each point replays the trades made up to `t` (average cost method, same as the summary) and prices open positions with CoinGecko history. The last point uses the current price, so it equals `summary.totalValue`.
+- A coin with no price at `t` is left out of that point (never counted as $0) and the point has `"partial": true`; `data.partial` is true if any point is.
+- Empty portfolio: `points: []`. Invalid `range`: 400 `VALIDATION_ERROR`.
+
 ## Rate limits
 - `POST /api/auth/login` and `POST /api/auth/register`: 20 requests / 15 min / IP (`/me` and `/logout` use the general limit, because `/me` runs on every page load)
 - All other routes: 300 requests / 15 min / IP

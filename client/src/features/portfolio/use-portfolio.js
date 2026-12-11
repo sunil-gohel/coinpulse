@@ -24,6 +24,16 @@ export function useHoldings({ enabled = true } = {}) {
   });
 }
 
+/** GET /portfolio/history?range=1w|1m|all: value and invested over time (D2 chart). */
+export function usePortfolioHistory(range) {
+  return useQuery({
+    queryKey: [...PORTFOLIO_KEY, 'history', range],
+    queryFn: () => api.get('/portfolio/history', { params: { range } }),
+    refetchInterval: PRICE_REFRESH_MS,
+    placeholderData: keepPreviousData, // keep the old line on screen while another range loads
+  });
+}
+
 /** GET /transactions, newest first. Keeps the current page on screen while the next one loads. */
 export function useTransactions({ page = 1, coinId } = {}) {
   return useQuery({

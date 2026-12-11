@@ -70,7 +70,9 @@ Contrast: `--profit` and `--loss` text must stay ≥ 4.5:1 on `--bg`, `--surface
 | Input / Select / DatePicker | Label above, error text below in `--loss`. |
 | Card | `bg-surface rounded-xl`, no border (D1) |
 | StatCard | Label (muted, 12px) + value (18px below 640px, 24–32px above; tabular) + change pill. Below 640px two cards share a row, so the value is smaller and wraps instead of overflowing. |
-| Allocation donut | Recharts donut (hidden from screen readers) + a legend list with symbol, value and % as text. Others is always grey. |
+| Allocation bar (D2) | One segmented bar (hidden from screen readers) + a legend list with symbol, value and % as text. Others is always grey. Replaces the donut: it fits the dashboard's side column. |
+| Portfolio value chart (D2) | Area line in `--text` (neutral: a rise can be a new buy, not profit) + a dashed `--text-muted` "invested" step line; the gap between them is the P/L. 1W / 1M / ALL in a SegmentedControl. Hidden from screen readers; an sr-only sentence states start value, end value and invested. |
+| P/L card (D2) | The dashboard's "bold moment": P/L in `--profit`/`--loss` at 30–36px on a light tint of the same colour (≈9%, fading out), never a full gradient. Invested vs Value now as two bars with the amounts written out. |
 | ChangePill | `▲ 2.34%` green or `▼ 1.20%` red — arrow only, no `+`/`−` sign. Small rounded background at 10% opacity. Screen-reader text says "up"/"down". |
 | DataTable | Sticky header, sortable columns, right-aligned numbers, row hover `surface-2`. |
 | CoinCell | 24px coin logo + name + muted symbol. |
@@ -83,7 +85,7 @@ Contrast: `--profit` and `--loss` text must stay ≥ 4.5:1 on `--bg`, `--surface
 
 ## 6. Charts (Recharts)
 - Line/area chart for price history; gradient fill from line color at 20% to 0%.
-- Donut chart for allocation; max 6 slices, the rest grouped as "Others".
+- Allocation: segmented bar (D2, was a donut); max 6 slices, the rest grouped as "Others".
 - Tooltips show full value and date. Axis text `--text-muted`, 12px.
 - Exception: the **Sparkline** is a plain SVG `<polyline>`, not Recharts. A markets page renders up to 100 of them, and a chart library per row is heavy for a 100×32px line. Optional `fill` prop adds a gradient under the line (line colour at 15% → 0%); tables use it without fill.
 

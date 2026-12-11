@@ -2,9 +2,11 @@ import { Link } from 'react-router';
 import { TriangleAlert, Wallet } from 'lucide-react';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { StatCardSkeleton, TableSkeleton } from '@/components/shared/Skeletons';
-import { AllocationDonut } from '@/features/dashboard/AllocationDonut';
-import { DashboardStats } from '@/features/dashboard/DashboardStats';
+import { AllocationBreakdown } from '@/features/dashboard/AllocationBreakdown';
 import { MoverCards } from '@/features/dashboard/MoverCards';
+import { PnlCard } from '@/features/dashboard/PnlCard';
+import { ValueChart } from '@/features/dashboard/ValueChart';
+import { ValueHero } from '@/features/dashboard/ValueHero';
 import { CoinGeckoAttribution } from '@/features/market/CoinGeckoAttribution';
 import { StaleBanner } from '@/features/market/StaleBanner';
 import { AddTransactionButton } from '@/features/portfolio/AddTransactionButton';
@@ -18,26 +20,50 @@ const TOP_HOLDINGS = 5;
 function DashboardSkeleton() {
   return (
     <div role="status" aria-label="Loading dashboard" className="space-y-6">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {Array.from({ length: 4 }, (_, i) => (
-          <StatCardSkeleton key={i} />
-        ))}
+      <div className="grid gap-6 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <StatCardSkeleton />
+        </div>
+        <div className="lg:col-span-5">
+          <StatCardSkeleton />
+        </div>
       </div>
       <TableSkeleton rows={TOP_HOLDINGS} columns={6} />
     </div>
   );
 }
 
+// D2 (Phase D): Dashboard B on desktop, a Dashboard A start on mobile. The DOM order is the mobile
+// order (total value first, then P/L), and `lg:order-*` swaps the two cards on wide screens.
 function DashboardContent({ summary, holdings }) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 lg:space-y-8">
       {summary.stale && <StaleBanner updatedAt={summary.updatedAt} />}
-      <DashboardStats summary={summary} />
+      <div className="grid gap-6 lg:grid-cols-12">
+        <div className="lg:order-2 lg:col-span-5 [&>section]:h-full">
+          <ValueHero summary={summary} holdingsCount={holdings.length} />
+        </div>
+        <div className="lg:order-1 lg:col-span-7">
+          <PnlCard summary={summary} />
+        </div>
+      </div>
       <HowCalculated />
 
+      <div className="grid gap-6 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+          <ValueChart />
+        </div>
+        {/* This column is also the slot reserved for "Exposure by theme" (TASKS N1). */}
+        <div className="space-y-6 lg:col-span-4">
+          <AllocationBreakdown allocation={summary.allocation} />
+          <MoverCards summary={summary} holdings={holdings} />
+        </div>
+      </div>
+
+      {/* Full width: the holdings table needs 7 columns, which do not fit in 8 of 12. */}
       <section aria-labelledby="top-holdings-title" className="space-y-3">
         <div className="flex items-center justify-between gap-4">
-          <h2 id="top-holdings-title" className="text-base font-semibold">
+          <h2 id="top-holdings-title" className="font-semibold">
             Top holdings
           </h2>
           <Link
@@ -49,13 +75,6 @@ function DashboardContent({ summary, holdings }) {
         </div>
         <HoldingsTable holdings={holdings.slice(0, TOP_HOLDINGS)} caption="Top holdings" />
       </section>
-
-      {/* Two columns from lg: the donut, then the slot reserved for "Exposure by theme" (TASKS N1).
-          Until N1 is built the gainer/loser cards sit there, so the row is never half empty. */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        <AllocationDonut allocation={summary.allocation} />
-        <MoverCards summary={summary} holdings={holdings} />
-      </div>
     </div>
   );
 }
