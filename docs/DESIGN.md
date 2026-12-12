@@ -100,6 +100,13 @@ Contrast: `--profit` and `--loss` text must stay ≥ 4.5:1 on `--bg`, `--surface
 - Inputs have labels; icons-only buttons have `aria-label`.
 - Respect `prefers-reduced-motion`.
 
+### Motion (D5)
+- Subtle and short: **150–250ms, ease-out**, only to confirm that something changed. No motion on first load, no loops.
+- **Number tick** (`useAnimatedNumber`, `<AnimatedNumber>`): dashboard total value and Total P/L count from the value on screen to the new one in 200ms when it changes (price refresh, saved trade). The first render shows the real number at once.
+- **P/L bars** ease their width in 200ms.
+- **Saved trade**: every success toast's icon is a ring that scales in (150ms) and a tick that draws itself (200ms, 100ms delay). Neutral colour, not green (green means profit).
+- **Reduced motion**: the global rule in `index.css` sets animation and transition durations and delays to ~0, and `useAnimatedNumber` skips the tick, so values and icons simply appear in their final state.
+
 ### Keyboard shortcuts (D3)
 | Key | Action |
 |---|---|

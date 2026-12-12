@@ -1,3 +1,4 @@
+import { AnimatedNumber } from '@/components/shared/AnimatedNumber';
 import { ChangePill } from '@/components/shared/ChangePill';
 import { formatCurrency, formatSignedCurrency } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -15,7 +16,7 @@ export function ValueHero({ summary, holdingsCount }) {
         Total value
       </h2>
       <p className="mt-1 text-display font-semibold tabular-nums [overflow-wrap:anywhere] md:text-hero">
-        {formatCurrency(summary.totalValue)}
+        <AnimatedNumber value={summary.totalValue} format={formatCurrency} />
       </p>
       <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm tabular-nums">
         <span className={cn('font-medium', tone(summary.change24hValue))}>

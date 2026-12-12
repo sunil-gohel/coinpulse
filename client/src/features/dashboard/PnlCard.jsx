@@ -1,4 +1,5 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { AnimatedNumber } from '@/components/shared/AnimatedNumber';
 import { formatCurrency, formatPercent, formatSignedCurrency } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
@@ -33,7 +34,7 @@ export function PnlCard({ summary }) {
         Total P/L
       </h2>
       <p className={cn('mt-1 text-3xl font-semibold tabular-nums md:text-4xl', isUp ? 'text-profit' : 'text-loss')}>
-        {formatSignedCurrency(pnl)}
+        <AnimatedNumber value={pnl} format={formatSignedCurrency} />
       </p>
       {typeof summary.unrealisedPnLPercent === 'number' && (
         <p
@@ -51,7 +52,7 @@ export function PnlCard({ summary }) {
             <dd className="flex items-center gap-3">
               <span className="h-2 flex-1 rounded-full bg-surface-2" aria-hidden="true">
                 <span
-                  className={cn('block h-full rounded-full', bar.className)}
+                  className={cn('block h-full rounded-full transition-[width] duration-200 ease-out', bar.className)}
                   style={{ width: `${(bar.value / max) * 100}%` }}
                 />
               </span>

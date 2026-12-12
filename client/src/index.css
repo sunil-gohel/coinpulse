@@ -206,12 +206,37 @@ body::before {
   }
 }
 
+/* D5 motion: 150–250ms, ease-out, only to confirm a change. See DESIGN.md §8. */
+.success-ring {
+  transform-origin: center;
+  animation: success-pop 150ms ease-out both;
+}
+.success-tick {
+  stroke-dasharray: 14;
+  animation: success-draw 200ms ease-out 100ms both;
+}
+@keyframes success-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes success-draw {
+  from {
+    stroke-dashoffset: 14;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 /* DESIGN.md §8: respect users who turn off animations. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

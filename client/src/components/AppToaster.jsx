@@ -1,4 +1,5 @@
 import { Toaster } from 'sonner';
+import { SuccessCheck } from '@/components/shared/SuccessCheck';
 import { useMediaQuery } from '@/hooks/use-media-query';
 
 // Toasts float above the page, so they are glass (DESIGN.md §10). Inline styles because sonner's
@@ -21,6 +22,7 @@ export function AppToaster() {
       position={isMobile ? 'top-center' : 'top-right'}
       duration={4000}
       toastOptions={{ style: GLASS_TOAST_STYLE }}
+      icons={{ success: <SuccessCheck /> }}
     />
   );
 }
