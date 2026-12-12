@@ -79,7 +79,7 @@ Research-led case study. Kit and rules: [`docs/ux/`](ux/research-plan.md). Never
 - [x] **D1** Foundations: type scale (hero 48–56px), spacing, fewer borders, colour rules (colour only on P/L and the primary action). Update DESIGN.md. → `feat(design): refresh design foundations`
 - [x] **D2** Dashboard: chosen layout + portfolio value chart (1W / 1M / ALL). New backend endpoint for value over time, built from the user's transactions + CoinGecko price history, with caching. → `feat(dashboard): refresh layout and add portfolio value chart`
 - [x] **D3** Data surfaces: Comfortable / Compact density toggle on Markets and Transactions; keyboard shortcuts (`/` focuses search, `N` opens a new transaction). → `feat(ui): add density toggle and keyboard shortcuts`
-- [ ] **D4** Landing: Landing A + the "P/L, with the math showing" section. → `feat: refresh landing page`
+- [x] **D4** Landing: Landing A + the "P/L, with the math showing" section. → `feat: refresh landing page`
 - [ ] **D5** Motion: number tick animation, success animation when a transaction is saved, respect `prefers-reduced-motion`. → `feat(ui): add motion`
 - [ ] **D6** QA: Lighthouse accessibility 100, 360 / 768 / 1440 check, contrast check, live verify. → `fix(ui): design refresh qa`
 
