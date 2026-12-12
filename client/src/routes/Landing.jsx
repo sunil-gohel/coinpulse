@@ -43,7 +43,7 @@ export default function Landing() {
       <section aria-labelledby="hero-title" className="pt-6 md:pt-16">
         <p className="text-sm font-medium text-text-muted">Free crypto portfolio tracker</p>
         {/* DESIGN.md §3: the headline is the landing's one hero-size element. */}
-        <h1 id="hero-title" className="mt-4 max-w-4xl text-display font-semibold text-balance md:text-hero">
+        <h1 id="hero-title" className="mt-4 max-w-4xl text-headline font-semibold text-balance sm:text-display md:text-hero">
           Know your real profit and loss. <span className="text-text-muted">No exchange login needed.</span>
         </h1>
         <p className="mt-6 max-w-xl text-base text-pretty text-text-muted md:text-lg">

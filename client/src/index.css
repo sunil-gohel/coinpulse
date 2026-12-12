@@ -76,6 +76,11 @@
   --text-hero: 3.5rem;
   --text-hero--line-height: 1.05;
   --text-hero--letter-spacing: -0.02em;
+  /* Landing headline below 640px: 36px at 320px wide → 40px from ~430px, so it wraps in 3–4 lines
+     and "Try demo" stays above the fold. A sentence at 48px took 6 lines at 360px. */
+  --text-headline: clamp(2.25rem, 1.5rem + 3.75vw, 2.5rem);
+  --text-headline--line-height: 1.1;
+  --text-headline--letter-spacing: -0.02em;
 
   /* Our own utilities: bg-surface, bg-surface-2, text-text-muted, text-profit, bg-loss/10, ... */
   --color-bg: var(--bg);

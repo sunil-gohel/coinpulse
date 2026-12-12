@@ -45,6 +45,7 @@ Contrast: `--profit` and `--loss` text must stay ≥ 4.5:1 on `--bg`, `--surface
 - Font: **Inter** (Google Fonts, free). Numbers use `font-variant-numeric: tabular-nums` so columns line up.
 - Scale: `12 / 14 / 16 / 20 / 24 / 32 / 48 / 56 px` (Tailwind `text-xs` → `text-3xl`, plus `text-display` 48px and `text-hero` 56px, defined in `index.css`).
 - **Hero number** (one per page: total value on the dashboard, the landing headline): `text-display` (48px) below 768px, `text-hero` (56px) above; semibold, tracking −0.02em, tabular. Nothing else on the page is bigger than 32px.
+  - **Mobile exception (landing headline, < 640px):** `text-headline` = `clamp(36px, 24px + 3.75vw, 40px)`, line-height 1.1. A full sentence at 48px wraps to 6 lines at 360px and pushes "Try demo" below the fold; at 36–40px it takes 3–4 lines. From 640px it is `text-display`, from 768px `text-hero`. Numbers (the dashboard total value) keep 48px on mobile.
 - Page title 24px semibold; section title 16–18px semibold; labels 12–14px muted.
 - Body 14px on tables, 16px elsewhere. Headings semibold, body regular.
 
