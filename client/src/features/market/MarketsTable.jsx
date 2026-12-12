@@ -3,6 +3,7 @@ import { ChangePill } from '@/components/shared/ChangePill';
 import { CoinCell } from '@/components/shared/CoinCell';
 import { DataTable } from '@/components/shared/DataTable';
 import { Sparkline } from '@/components/shared/Sparkline';
+import { useDensity } from '@/hooks/use-local-setting';
 import { formatCompactCurrency, formatCurrency, formatPercent } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { WatchlistStar } from '@/features/watchlist/WatchlistStar';
@@ -93,6 +94,7 @@ function MobileCoinCard(coin) {
 export function MarketsTable({ coins, isUpdating, caption = 'Top coins by market cap' }) {
   const navigate = useNavigate();
   const returnState = useMarketsReturnState();
+  const [density] = useDensity();
   return (
     // While a new page or search loads, the old rows stay (no blink), just dimmed.
     <div aria-busy={isUpdating} className={cn('transition-opacity', isUpdating && 'opacity-60')}>
@@ -102,6 +104,7 @@ export function MarketsTable({ coins, isUpdating, caption = 'Top coins by market
         rows={coins}
         getRowKey={(c) => c.id}
         renderMobileCard={MobileCoinCard}
+        density={density}
         onRowClick={(coin) => navigate(coinPath(coin), { state: returnState })}
       />
     </div>

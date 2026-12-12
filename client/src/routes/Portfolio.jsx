@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router';
 import { ReceiptText, TriangleAlert, Wallet } from 'lucide-react';
+import { DensityToggle } from '@/components/shared/DensityToggle';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { Pagination } from '@/components/shared/Pagination';
 import { SegmentedControl } from '@/components/shared/SegmentedControl';
@@ -67,23 +68,26 @@ function TransactionsTab({ page, coinId, onPageChange, onCoinChange, onAdd }) {
   const { transactions, total, limit } = query.data;
   return (
     <div className="space-y-4">
-      {(coins.length > 1 || coinId) && (
-        <label className="flex items-center gap-3 text-sm text-text-muted">
-          Coin
-          <select
-            value={coinId ?? ''}
-            onChange={(event) => onCoinChange(event.target.value || null)}
-            className="h-11 rounded-lg border border-border bg-surface-2 px-3 text-text"
-          >
-            <option value="">All coins</option>
-            {coins.map((h) => (
-              <option key={h.coinId} value={h.coinId}>
-                {h.name}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
+      <div className="flex flex-wrap items-center gap-3">
+        {(coins.length > 1 || coinId) && (
+          <label className="flex items-center gap-3 text-sm text-text-muted">
+            Coin
+            <select
+              value={coinId ?? ''}
+              onChange={(event) => onCoinChange(event.target.value || null)}
+              className="h-11 rounded-lg border border-border bg-surface-2 px-3 text-text"
+            >
+              <option value="">All coins</option>
+              {coins.map((h) => (
+                <option key={h.coinId} value={h.coinId}>
+                  {h.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {transactions.length > 0 && <DensityToggle className="ml-auto" />}
+      </div>
       {transactions.length === 0 ? (
         <EmptyState
           icon={ReceiptText}

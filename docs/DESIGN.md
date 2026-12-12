@@ -74,7 +74,7 @@ Contrast: `--profit` and `--loss` text must stay ≥ 4.5:1 on `--bg`, `--surface
 | Portfolio value chart (D2) | Area line in `--text` (neutral: a rise can be a new buy, not profit) + a dashed `--text-muted` "invested" step line; the gap between them is the P/L. 1W / 1M / ALL in a SegmentedControl. Hidden from screen readers; an sr-only sentence states start value, end value and invested. |
 | P/L card (D2) | The dashboard's "bold moment": P/L in `--profit`/`--loss` at 30–36px on a light tint of the same colour (≈9%, fading out), never a full gradient. Invested vs Value now as two bars with the amounts written out. |
 | ChangePill | `▲ 2.34%` green or `▼ 1.20%` red — arrow only, no `+`/`−` sign. Small rounded background at 10% opacity. Screen-reader text says "up"/"down". |
-| DataTable | Sticky header, sortable columns, right-aligned numbers, row hover `surface-2`. |
+| DataTable | Sticky header, sortable columns, right-aligned numbers, row hover `surface-2`.  **Density (D3):** Comfortable (cells `py-3`, default) or Compact (cells `py-1`, icon buttons 28–32px, still ≥ 24px for WCAG 2.5.8). One saved choice (`localStorage`) for Markets and Transactions; the toggle shows from 640px, because below that tables are cards. |
 | CoinCell | 24px coin logo + name + muted symbol. |
 | Sparkline | 7-day mini line chart, 100×32px, colored by 7d trend. |
 | Modal / Sheet | Dialog on desktop, bottom sheet on mobile (transaction form). `ResponsiveDialog` (Radix Dialog): glass, close button 44px, sheet has a drag handle and scrolls inside. |
@@ -98,6 +98,16 @@ Contrast: `--profit` and `--loss` text must stay ≥ 4.5:1 on `--bg`, `--surface
 - All interactive elements reachable by keyboard; visible focus ring (`--primary`).
 - Inputs have labels; icons-only buttons have `aria-label`.
 - Respect `prefers-reduced-motion`.
+
+### Keyboard shortcuts (D3)
+| Key | Action |
+|---|---|
+| `/` | Focus the coin search (opens Markets first if you are elsewhere) |
+| `N` | Open "Add transaction" (logged in only) |
+
+- Ignored while typing in a field, inside a dialog or menu, or with Ctrl / ⌘ / Alt held.
+- Exposed with `aria-keyshortcuts`; a `/` hint shows in the search field from 1024px.
+- Can be turned off in the account menu (WCAG 2.1.4 Character Key Shortcuts: speech-input users can trigger single-key shortcuts by accident).
 
 ## 9. Number formatting
 - Currency: `Intl.NumberFormat`, 2 decimals for ≥ $1, up to 6 significant digits below $1.

@@ -10,6 +10,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useDensity } from '@/hooks/use-local-setting';
 import { formatCurrency, formatQuantity } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { useTransactionDialog } from './transaction-dialog-context';
@@ -46,7 +47,7 @@ function RowMenu({ tx, onDelete }) {
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger
         aria-label={`Actions for ${tx.type} of ${tx.coinName} on ${formatDate(tx.date)}`}
-        className="inline-grid size-11 place-items-center rounded-lg text-text-muted hover:bg-surface-2 hover:text-text"
+        className="inline-grid size-11 place-items-center rounded-lg text-text-muted group-data-[density=compact]/table:size-8 hover:bg-surface-2 hover:text-text"
       >
         <MoreHorizontal className="size-5" aria-hidden="true" />
       </DropdownMenuTrigger>
@@ -104,6 +105,7 @@ const mobileCard = (onDelete) =>
 export function TransactionsTable({ transactions }) {
   const [pendingDelete, setPendingDelete] = useState(null);
   const remove = useDeleteTransaction();
+  const [density] = useDensity();
 
   const confirmDelete = () =>
     remove.mutate(pendingDelete.id, {
@@ -123,6 +125,7 @@ export function TransactionsTable({ transactions }) {
         rows={transactions}
         getRowKey={(tx) => tx.id}
         renderMobileCard={mobileCard(setPendingDelete)}
+        density={density}
       />
       <ConfirmDialog
         open={Boolean(pendingDelete)}

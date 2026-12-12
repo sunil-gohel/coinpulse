@@ -2,6 +2,7 @@ import { Plus } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/use-auth';
+import { useShortcutsSetting } from '@/hooks/use-local-setting';
 import { cn } from '@/lib/utils';
 import { toTransactionCoin, useTransactionDialog } from './transaction-dialog-context';
 
@@ -14,6 +15,7 @@ export function AddTransactionButton({ coin, className, label = 'Add transaction
   const { open } = useTransactionDialog();
   const navigate = useNavigate();
   const { pathname, search } = useLocation();
+  const [shortcuts] = useShortcutsSetting();
 
   const onClick = () => {
     if (!user) return navigate(`/login?next=${encodeURIComponent(pathname + search)}`);
@@ -21,7 +23,11 @@ export function AddTransactionButton({ coin, className, label = 'Add transaction
   };
 
   return (
-    <Button className={cn('h-11 px-4', className)} onClick={onClick}>
+    <Button
+      className={cn('h-11 px-4', className)}
+      onClick={onClick}
+      aria-keyshortcuts={user && shortcuts === 'on' ? 'N' : undefined}
+    >
       <Plus className="size-4" aria-hidden="true" />
       {label}
     </Button>

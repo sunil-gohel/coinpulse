@@ -1,6 +1,7 @@
 import { ChevronsUpDown, LogOut } from 'lucide-react';
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -8,6 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useAuth, useLogout } from '@/hooks/use-auth';
+import { useShortcutsSetting } from '@/hooks/use-local-setting';
 import { cn } from '@/lib/utils';
 
 function Avatar({ name }) {
@@ -25,6 +27,7 @@ function Avatar({ name }) {
 export function AccountMenu({ showName = false, align = 'end', side = 'bottom' }) {
   const { user } = useAuth();
   const logout = useLogout();
+  const [shortcuts, setShortcuts] = useShortcutsSetting();
   if (!user) return null;
 
   return (
@@ -56,6 +59,20 @@ export function AccountMenu({ showName = false, align = 'end', side = 'bottom' }
           <span className="block truncate text-sm font-medium text-text">{user.name}</span>
           <span className="block truncate text-xs text-text-muted">{user.email}</span>
         </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        {/* WCAG 2.1.4: single-key shortcuts must be possible to turn off. Stays open on select. */}
+        <DropdownMenuCheckboxItem
+          checked={shortcuts === 'on'}
+          onCheckedChange={(checked) => setShortcuts(checked ? 'on' : 'off')}
+          onSelect={(event) => event.preventDefault()}
+        >
+          <span className="flex flex-col">
+            Keyboard shortcuts
+            <span className="text-xs text-text-muted">
+              <kbd className="font-sans">/</kbd> search · <kbd className="font-sans">N</kbd> new transaction
+            </span>
+          </span>
+        </DropdownMenuCheckboxItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => logout.mutate()} disabled={logout.isPending}>
           <LogOut aria-hidden="true" />

@@ -6,7 +6,8 @@ import { cn } from '@/lib/utils';
 import { savePendingAdd } from './pending-add';
 import { useAddToWatchlist, useIsWatched, useRemoveFromWatchlist } from './use-watchlist';
 
-const ICON_SIZES = { sm: 'size-9', lg: 'size-11' }; // 36px in tables (mouse), 44px on touch cards
+// 36px in tables (mouse; 28px in a compact table), 44px on touch cards
+const ICON_SIZES = { sm: 'size-9 group-data-[density=compact]/table:size-7', lg: 'size-11' };
 
 /**
  * USER_FLOWS Flow 4.5 / 5.4 / 9.2: toggles a coin in the watchlist.

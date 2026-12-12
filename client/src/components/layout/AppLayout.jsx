@@ -2,6 +2,7 @@ import { Outlet, ScrollRestoration } from 'react-router';
 import { TransactionDialogProvider } from '@/features/portfolio/TransactionDialogProvider';
 import { useCompletePendingAdd } from '@/features/watchlist/use-watchlist';
 import { BottomNav } from './BottomNav';
+import { KeyboardShortcuts } from './KeyboardShortcuts';
 import { MobileHeader } from './MobileHeader';
 import { Sidebar } from './Sidebar';
 import { TopNav } from './TopNav';
@@ -10,6 +11,7 @@ export function AppLayout() {
   useCompletePendingAdd();
   return (
     <TransactionDialogProvider>
+      <KeyboardShortcuts />
       <div className="min-h-dvh">
         <a
           href="#main"
