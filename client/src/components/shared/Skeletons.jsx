@@ -69,3 +69,16 @@ export function PageSkeleton() {
     </Loading>
   );
 }
+
+/** Same size as a chart card, shown while Recharts downloads, so the page does not jump when it arrives. */
+export function ChartCardSkeleton({ label = 'Loading chart', chartClassName }) {
+  return (
+    <Loading label={label} className="rounded-xl bg-surface p-4 md:p-6">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <Skeleton className="h-5 w-32" />
+        <Skeleton className="h-9 w-full sm:w-44" />
+      </div>
+      <Skeleton className={chartClassName} />
+    </Loading>
+  );
+}

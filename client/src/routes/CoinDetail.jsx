@@ -1,17 +1,20 @@
+import { lazy, Suspense } from 'react';
 import { ArrowLeft, SearchX, TriangleAlert } from 'lucide-react';
 import { Link, useLocation, useParams } from 'react-router';
 import { EmptyState } from '@/components/shared/EmptyState';
-import { StatCardSkeleton } from '@/components/shared/Skeletons';
+import { ChartCardSkeleton, StatCardSkeleton } from '@/components/shared/Skeletons';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CoinGeckoAttribution } from '@/features/market/CoinGeckoAttribution';
 import { CoinHeader } from '@/features/market/CoinHeader';
 import { CoinStats } from '@/features/market/CoinStats';
 import { coinBackLink } from '@/features/market/coin-paths';
-import { PriceChart } from '@/features/market/PriceChart';
 import { useCoin } from '@/features/market/use-coin';
 import { YourPosition } from '@/features/portfolio/YourPosition';
 import { useHoldings } from '@/features/portfolio/use-portfolio';
 import { useAuth } from '@/hooks/use-auth';
+
+// Recharts is the biggest dependency; the price and stats render first, the chart when it arrives.
+const PriceChart = lazy(() => import('@/features/market/PriceChart').then((m) => ({ default: m.PriceChart })));
 
 // 400 means the id is not even a valid CoinGecko id, so for the user it is "not found" too.
 const isNotFound = (error) => error?.status === 404 || error?.status === 400;
@@ -66,7 +69,9 @@ export default function CoinDetail() {
       <div className="space-y-6">
         <CoinHeader coin={coin} />
         <YourPosition coinId={coin.id} />
-        <PriceChart coin={coin} />
+        <Suspense fallback={<ChartCardSkeleton label="Loading price chart" chartClassName="h-60 w-full sm:h-80" />}>
+          <PriceChart coin={coin} />
+        </Suspense>
         <CoinStats coin={coin} />
       </div>
     );

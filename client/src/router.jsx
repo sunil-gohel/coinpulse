@@ -1,7 +1,7 @@
 import { createBrowserRouter } from 'react-router';
 import { GuestRoute } from '@/components/auth/GuestRoute';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
-import { AppLayout } from '@/components/layout/AppLayout';
+import { LazyAppLayout } from '@/components/layout/LazyAppLayout';
 import { AuthAwareLayout } from '@/components/layout/AuthAwareLayout';
 import { PublicLayout } from '@/components/layout/PublicLayout';
 import Landing from '@/routes/Landing';
@@ -40,7 +40,7 @@ export const router = createBrowserRouter([
     ],
   },
   {
-    element: <AppLayout />,
+    element: <LazyAppLayout />,
     children: [
       // USER_FLOWS sitemap: market pages are public; only their actions (☆, add transaction) need login.
       { path: '/markets', element: <Markets /> },

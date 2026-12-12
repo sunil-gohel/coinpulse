@@ -1,11 +1,11 @@
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router';
 import { TriangleAlert, Wallet } from 'lucide-react';
 import { EmptyState } from '@/components/shared/EmptyState';
-import { StatCardSkeleton, TableSkeleton } from '@/components/shared/Skeletons';
+import { ChartCardSkeleton, StatCardSkeleton, TableSkeleton } from '@/components/shared/Skeletons';
 import { AllocationBreakdown } from '@/features/dashboard/AllocationBreakdown';
 import { MoverCards } from '@/features/dashboard/MoverCards';
 import { PnlCard } from '@/features/dashboard/PnlCard';
-import { ValueChart } from '@/features/dashboard/ValueChart';
 import { ValueHero } from '@/features/dashboard/ValueHero';
 import { CoinGeckoAttribution } from '@/features/market/CoinGeckoAttribution';
 import { StaleBanner } from '@/features/market/StaleBanner';
@@ -14,6 +14,9 @@ import { HoldingsTable } from '@/features/portfolio/HoldingsTable';
 import { HowCalculated } from '@/features/portfolio/HowCalculated';
 import { useTransactionDialog } from '@/features/portfolio/transaction-dialog-context';
 import { useHoldings, usePortfolioSummary } from '@/features/portfolio/use-portfolio';
+
+// Recharts is the biggest dependency; the totals render first, the chart when it arrives.
+const ValueChart = lazy(() => import('@/features/dashboard/ValueChart').then((m) => ({ default: m.ValueChart })));
 
 const TOP_HOLDINGS = 5;
 
@@ -51,7 +54,9 @@ function DashboardContent({ summary, holdings }) {
 
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <ValueChart />
+          <Suspense fallback={<ChartCardSkeleton label="Loading value chart" chartClassName="h-50 w-full sm:h-65" />}>
+            <ValueChart />
+          </Suspense>
         </div>
         {/* This column is also the slot reserved for "Exposure by theme" (TASKS N1). */}
         <div className="space-y-6 lg:col-span-4">

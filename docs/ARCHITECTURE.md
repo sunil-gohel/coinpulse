@@ -75,7 +75,9 @@ All errors are thrown as `AppError(status, message)` and formatted by one `error
 
 ### Code splitting (client)
 - Every page except the landing is a `React.lazy` chunk (`client/src/routes/lazy-pages.js`); `AppLayout` and `PublicLayout` wrap `<Outlet />` in `<Suspense fallback={<PageSkeleton />}>`.
-- Recharts is only imported by the dashboard value chart and the coin price chart, so it ships in a shared chunk that only those two pages load.
+- The app shell (`AppLayout`: account menu, transaction dialog, shortcuts) is lazy too (`LazyAppLayout`), so the landing, login and register pages skip Radix menus and dialogs.
+- Recharts is only used by the dashboard value chart and the coin price chart. Both are lazy inside their page with a same-size `ChartCardSkeleton`, so the price and totals (the LCP) render without waiting for the chart library.
+- On a full page load `preloadPage(pathname)` (main.jsx) starts the current page's chunk and the shell at once, so they download in parallel instead of main → shell → page.
 - The transaction form (react-hook-form, zod, coin search) is lazy inside the app-wide dialog and downloads when the dialog first opens.
 - The landing's "Try demo" reads the demo account from `lib/demo-credentials.js`, not `auth-schemas.js`, so zod stays out of the main bundle.
 
