@@ -82,6 +82,8 @@ Research-led case study. Kit and rules: [`docs/ux/`](ux/research-plan.md). Never
 - [x] **D4** Landing: Landing A + the "P/L, with the math showing" section. → `feat: refresh landing page`
 - [ ] **D5** Motion: number tick animation, success animation when a transaction is saved, respect `prefers-reduced-motion`. → `feat(ui): add motion`
 - [ ] **D6** QA: Lighthouse accessibility 100, 360 / 768 / 1440 check, contrast check, live verify. → `fix(ui): design refresh qa`
+  - Logged-out `GET /api/auth/me` returns 401, which the browser logs as a console error (Lighthouse best-practices 96). A 401 there is expected: answer "not logged in" without an error status, or otherwise stop logging it as an error.
+  - Add `robots.txt` (Lighthouse SEO 91 without it).
 
 ## Phase N — Narratives (after Phase 11, before Stretch) — _proposed, not built_
 > **Evidence status: assumption, not a research finding.** None of the themes in the 250 coded reviews (`ux/review-mining.md`) is about narratives or sector exposure. The idea comes from a competitor feature (CoinGecko Learn, `ux/competitive-analysis.md` source 2). Tracked as **A20** in `ux/assumptions.md`; check it in U5 (usability test) before N2–N3. Add to the PRD only once we agree to build it.
