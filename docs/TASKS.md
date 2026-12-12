@@ -71,7 +71,7 @@ Research-led case study. Kit and rules: [`docs/ux/`](ux/research-plan.md). Never
 - [ ] **U5 Usability test** — **After T9:** 5 participants on the live app (log a buy, read P/L, find allocation); task success, time, issues by severity. → `docs(ux): add usability test report`
 - [ ] **U6 Case study** — Discover → Define → Design → Test → Outcome, with before/after assumptions and design changes; link from README. → `docs(ux): add case study`
 
-## Phase D — Design refresh (after Phase 11) — _in progress_
+## Phase D — Design refresh (after Phase 11) — _done_
 > Direction: **"Calm by default (Robinhood/Mercury), bold at moments (Phantom/Zerion), dense when needed (Kraken Pro/Linear)."**
 > Rules: free tools only; font stays Inter (a free Google font only if clearly needed); references are inspiration only, never copied (no logos, artwork, copy or screenshots in the repo). One task at a time; D1 starts only after a variant is chosen in D0.
 - [x] **D0** Explore: look at public pages of Robinhood, Mercury, Phantom, Zerion, Kraken Pro and Linear; build 2 Dashboard and 2 Landing variants on `/design/variants` (dev only) with demo data; screenshots at 1440 and 360px; pick one direction. → `feat(design): add design refresh variants`
@@ -85,6 +85,8 @@ Research-led case study. Kit and rules: [`docs/ux/`](ux/research-plan.md). Never
   - Logged-out `GET /api/auth/me` returns 401, which the browser logs as a console error (Lighthouse best-practices 96). A 401 there is expected: answer "not logged in" without an error status, or otherwise stop logging it as an error.
   - Done: `/me` answers `200 { user: null }` when logged out. Add `robots.txt` (Lighthouse SEO 91 without it).
   - **Result (Dec 12, 2026):** accessibility 100 and best-practices 100 on every page (mobile + desktop); all text tokens ≥ 4.5:1 on every background (lowest 4.95:1); no horizontal overflow at 360 / 768 / 1440; coin page CLS 0.105 → 0.004 when logged in. SEO is 100 on public pages; login, register and pages behind login score lower on purpose (robots.txt disallows them).
+- [x] **D7** Performance (asked after D6): route-level code splitting (React.lazy + Suspense with skeletons; Recharts only on the dashboard and coin pages), Inter self-hosted with `@fontsource/inter` (400–700, `font-display: swap`) instead of Google Fonts; README refresh. → `perf: split routes and self-host Inter`
+  - **Result (Dec 12, 2026):** main JS 1,232 KB → 508 KB (gzip 374 → 164 KB). Live mobile performance: landing 72 → 94, markets 74 → 95, coin 75 → 95, login 75 → 97, register 78 → 96, 404 79 → 97. Desktop 99–100.
 
 ## Phase N — Narratives (after Phase 11, before Stretch) — _proposed, not built_
 > **Evidence status: assumption, not a research finding.** None of the themes in the 250 coded reviews (`ux/review-mining.md`) is about narratives or sector exposure. The idea comes from a competitor feature (CoinGecko Learn, `ux/competitive-analysis.md` source 2). Tracked as **A20** in `ux/assumptions.md`; check it in U5 (usability test) before N2–N3. Add to the PRD only once we agree to build it.
