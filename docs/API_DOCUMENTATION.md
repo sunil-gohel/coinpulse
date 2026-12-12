@@ -56,7 +56,7 @@ Body: `{ "email": "...", "password": "..." }` → `200` sets cookie, returns `{ 
 Auth required. Clears cookie → `200 { "success": true, "data": null }`.
 
 ### `GET /api/auth/me`
-Auth required → `200 { user }`, or `401` if not logged in.
+Always `200`: `{ user }` when logged in, `{ user: null }` when not (no cookie, an expired or invalid token, or a deleted account). Not a 401, because "logged out" is a normal answer here and a 4xx shows as a console error on every public page (D6).
 
 ## Market (public, cached)
 ### `GET /api/market/coins?page=1&perPage=20&search=sol`

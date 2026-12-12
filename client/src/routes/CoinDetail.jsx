@@ -10,6 +10,8 @@ import { coinBackLink } from '@/features/market/coin-paths';
 import { PriceChart } from '@/features/market/PriceChart';
 import { useCoin } from '@/features/market/use-coin';
 import { YourPosition } from '@/features/portfolio/YourPosition';
+import { useHoldings } from '@/features/portfolio/use-portfolio';
+import { useAuth } from '@/hooks/use-auth';
 
 // 400 means the id is not even a valid CoinGecko id, so for the user it is "not found" too.
 const isNotFound = (error) => error?.status === 404 || error?.status === 400;
@@ -35,9 +37,14 @@ export default function CoinDetail() {
   const { id } = useParams();
   const back = coinBackLink(useLocation().state);
   const { data: coin, isPending, isError, error, refetch } = useCoin(id);
+  // D6: "Your position" sits above the chart, so wait for holdings too (they load in parallel).
+  // Without this the card popped in later and pushed the chart down (CLS 0.105 when logged in).
+  const { user } = useAuth();
+  const holdings = useHoldings({ enabled: Boolean(user) });
+  const isWaitingForPosition = Boolean(user) && holdings.isPending;
 
   let content;
-  if (isPending) content = <CoinDetailSkeleton />;
+  if (isPending || isWaitingForPosition) content = <CoinDetailSkeleton />;
   else if (isNotFound(error)) {
     content = (
       <EmptyState

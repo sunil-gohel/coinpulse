@@ -71,7 +71,7 @@ GET {{baseUrl}}/auth/me
 ### 8. Logout → 200 and clears the cookie
 POST {{baseUrl}}/auth/logout
 
-### 9. Current user after logout → 401 UNAUTHORIZED
+### 9. Current user after logout → 200 { user: null }
 GET {{baseUrl}}/auth/me
 
 

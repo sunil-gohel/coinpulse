@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { login, logout, me, register } from '../controllers/auth-controller.js';
 import { authLimiter } from '../middleware/rate-limit.js';
-import { requireAuth } from '../middleware/require-auth.js';
+import { optionalAuth, requireAuth } from '../middleware/require-auth.js';
 import { validate } from '../middleware/validate.js';
 
 const email = z.string().trim().toLowerCase().pipe(z.email('Invalid email address'));
@@ -30,6 +30,6 @@ const router = Router();
 router.post('/register', authLimiter, validate({ body: registerSchema }), register);
 router.post('/login', authLimiter, validate({ body: loginSchema }), login);
 router.post('/logout', requireAuth, logout);
-router.get('/me', requireAuth, me);
+router.get('/me', optionalAuth, me);
 
 export default router;

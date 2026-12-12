@@ -22,3 +22,18 @@ export async function requireAuth(req, res, next) {
   req.user = user;
   next();
 }
+
+/**
+ * For GET /auth/me: "not logged in" is a normal answer there, not an error. Answering 200 with
+ * `user: null` instead of 401 keeps the browser from logging a red console error on every visit
+ * by a logged-out visitor. Any non-auth error (e.g. the database is down) still goes to the handler.
+ */
+export async function optionalAuth(req, res, next) {
+  try {
+    await requireAuth(req, res, () => {});
+  } catch (error) {
+    if (error.status !== 401) throw error;
+    req.user = null;
+  }
+  next();
+}

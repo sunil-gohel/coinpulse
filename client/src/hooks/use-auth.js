@@ -7,11 +7,12 @@ export const AUTH_KEY = ['auth', 'me'];
 const WAKE_RETRY_DELAY_MS = 3000;
 const WAKE_MAX_RETRIES = 30; // ~90 s, longer than a Render cold start
 
-// A 401 is a valid answer ("logged out"), not an error, so the app can still render public pages.
+// Logged out is a valid answer, not an error: the server sends `user: null` (D6). A 401 is still
+// accepted, so an older server during a deploy cannot break the public pages.
 async function fetchCurrentUser() {
   try {
     const { user } = await api.get('/auth/me');
-    return user;
+    return user ?? null;
   } catch (error) {
     if (error.status === 401) return null;
     throw error;

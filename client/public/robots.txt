@@ -1,0 +1,9 @@
+# CoinPulse: the landing, markets and coin pages are public. Pages behind login have
+# nothing for crawlers (they only show a login redirect).
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /portfolio
+Disallow: /watchlist
+Disallow: /login
+Disallow: /register

@@ -51,6 +51,7 @@ export function logout(req, res) {
   res.json({ success: true, data: null });
 }
 
+// `req.user` is null when logged out (optionalAuth): 200 { user: null }, not 401.
 export function me(req, res) {
   sendUser(res, 200, req.user);
 }
