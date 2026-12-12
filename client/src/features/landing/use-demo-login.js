@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router';
 import { useLogin } from '@/hooks/use-auth';
-import { DEMO_CREDENTIALS } from '@/lib/auth-schemas';
+import { DEMO_CREDENTIALS } from '@/lib/demo-credentials';
 import { toastWithRetry } from '@/lib/form-errors';
 
 /** Landing "Try demo": log in as the seeded demo user and open the dashboard in one click. */

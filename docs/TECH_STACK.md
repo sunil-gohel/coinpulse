@@ -15,6 +15,7 @@ Everything here is free and open source, or has a free tier that is enough for t
 | Forms | **react-hook-form** + **zod** | Simple forms with shared validation |
 | Charts | **Recharts** | Line, area, donut charts |
 | Icons | **lucide-react** | Comes with shadcn/ui |
+| Font | **@fontsource/inter** (OFL, free) | Inter self-hosted from our own domain: 400/500/600/700, `font-display: swap`. Replaced the Google Fonts `<link>`, which blocked rendering for ~1 s on mobile. |
 | Toasts | **sonner** | shadcn/ui default toast |
 
 ## Backend (`/server`)

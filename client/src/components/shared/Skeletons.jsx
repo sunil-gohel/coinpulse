@@ -52,3 +52,20 @@ export function CardListSkeleton({ rows = 6 }) {
     </Loading>
   );
 }
+
+/** Route-level fallback while a page's code chunk downloads (router.jsx lazy routes). */
+export function PageSkeleton() {
+  return (
+    <Loading label="Loading page" className="space-y-6">
+      <div>
+        <Skeleton className="h-7 w-40" />
+        <Skeleton className="mt-2 h-4 w-64 max-w-full" />
+      </div>
+      <div className="rounded-xl bg-surface p-4 md:p-6">
+        <Skeleton className="h-3 w-20" />
+        <Skeleton className="mt-3 h-10 w-48" />
+      </div>
+      <Skeleton className="h-64 w-full rounded-xl" />
+    </Loading>
+  );
+}

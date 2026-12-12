@@ -4,15 +4,9 @@ import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { AuthAwareLayout } from '@/components/layout/AuthAwareLayout';
 import { PublicLayout } from '@/components/layout/PublicLayout';
-import CoinDetail from '@/routes/CoinDetail';
-import Dashboard from '@/routes/Dashboard';
 import Landing from '@/routes/Landing';
-import Login from '@/routes/Login';
-import Markets from '@/routes/Markets';
-import NotFound from '@/routes/NotFound';
-import Portfolio from '@/routes/Portfolio';
-import Register from '@/routes/Register';
-import Watchlist from '@/routes/Watchlist';
+
+import { CoinDetail, Dashboard, Login, Markets, NotFound, Portfolio, Register, Watchlist } from '@/routes/lazy-pages';
 
 // Design token / component preview for local development only.
 // The DEV check is false in production builds, so Vite drops this route and its code entirely.

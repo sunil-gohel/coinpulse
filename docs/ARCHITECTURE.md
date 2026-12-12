@@ -73,6 +73,12 @@ All errors are thrown as `AppError(status, message)` and formatted by one `error
 { "success": false, "error": { "message": "Invalid credentials", "code": "INVALID_CREDENTIALS" } }
 ```
 
+### Code splitting (client)
+- Every page except the landing is a `React.lazy` chunk (`client/src/routes/lazy-pages.js`); `AppLayout` and `PublicLayout` wrap `<Outlet />` in `<Suspense fallback={<PageSkeleton />}>`.
+- Recharts is only imported by the dashboard value chart and the coin price chart, so it ships in a shared chunk that only those two pages load.
+- The transaction form (react-hook-form, zod, coin search) is lazy inside the app-wide dialog and downloads when the dialog first opens.
+- The landing's "Try demo" reads the demo account from `lib/demo-credentials.js`, not `auth-schemas.js`, so zod stays out of the main bundle.
+
 ## 5. Authentication
 1. `POST /api/auth/register` or `/login` → server checks password with bcrypt → signs JWT `{ sub: userId }` (expires 7d).
 2. JWT is set as cookie `token`: `httpOnly`, `secure` in production, `sameSite: 'lax'`, `maxAge` 7d.

@@ -23,5 +23,4 @@ export const registerSchema = z.object({
     .regex(/\d/, 'Password must contain a number'),
 });
 
-// Seeded by server/src/scripts/seed.js (DATABASE_SCHEMA.md). Public on purpose, so reviewers can try the app.
-export const DEMO_CREDENTIALS = { email: 'demo@coinpulse.dev', password: 'Demo@1234' };
+export { DEMO_CREDENTIALS } from './demo-credentials';

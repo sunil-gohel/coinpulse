@@ -1,7 +1,21 @@
-import { useCallback, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
 import { ResponsiveDialog } from '@/components/ui/responsive-dialog';
 import { TransactionDialogContext } from './transaction-dialog-context';
-import { TransactionForm } from './TransactionForm';
+
+// The form (react-hook-form, zod, coin search) is only downloaded when the dialog first opens, so
+// it stays out of the bundle every page loads. It is small, so the skeleton shows only briefly.
+const TransactionForm = lazy(() => import('./TransactionForm').then((m) => ({ default: m.TransactionForm })));
+
+function FormSkeleton() {
+  return (
+    <div role="status" aria-label="Loading form" className="space-y-4 px-4 pb-6 sm:px-6">
+      {[0, 1, 2, 3].map((i) => (
+        <Skeleton key={i} className="h-11 w-full" />
+      ))}
+    </div>
+  );
+}
 
 /**
  * One transaction dialog for the whole app (USER_FLOWS Flow 6.1: opened from Dashboard,
@@ -24,7 +38,9 @@ export function TransactionDialogProvider({ children }) {
         title={transaction ? 'Edit transaction' : 'Add transaction'}
       >
         {/* A new key per opening gives a fresh form, so values never leak between openings. */}
-        <TransactionForm key={state.key} transaction={transaction} coin={coin} type={type} onDone={close} />
+        <Suspense fallback={<FormSkeleton />}>
+          <TransactionForm key={state.key} transaction={transaction} coin={coin} type={type} onDone={close} />
+        </Suspense>
       </ResponsiveDialog>
     </TransactionDialogContext.Provider>
   );

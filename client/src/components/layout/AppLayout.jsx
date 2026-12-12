@@ -1,4 +1,6 @@
+import { Suspense } from 'react';
 import { Outlet, ScrollRestoration } from 'react-router';
+import { PageSkeleton } from '@/components/shared/Skeletons';
 import { TransactionDialogProvider } from '@/features/portfolio/TransactionDialogProvider';
 import { useCompletePendingAdd } from '@/features/watchlist/use-watchlist';
 import { BottomNav } from './BottomNav';
@@ -32,7 +34,9 @@ export function AppLayout() {
             tabIndex={-1}
             className="mx-auto w-full max-w-7xl px-4 pt-6 pb-[calc(6.5rem_+_env(safe-area-inset-bottom))] outline-none sm:pb-10 md:px-6"
           >
-            <Outlet />
+            <Suspense fallback={<PageSkeleton />}>
+              <Outlet />
+            </Suspense>
           </main>
         </div>
 
