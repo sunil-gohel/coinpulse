@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router';
 import { GuestRoute } from '@/components/auth/GuestRoute';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
+import { RouteError } from '@/components/shared/RouteError';
 import { LazyAppLayout } from '@/components/layout/LazyAppLayout';
 import { AuthAwareLayout } from '@/components/layout/AuthAwareLayout';
 import { PublicLayout } from '@/components/layout/PublicLayout';
@@ -25,39 +26,44 @@ const designLabRoutes = import.meta.env.DEV
   : [];
 
 export const router = createBrowserRouter([
-  ...designLabRoutes,
   {
-    element: <PublicLayout />,
+    errorElement: <RouteError />,
     children: [
-      { path: '/', element: <Landing /> },
+      ...designLabRoutes,
       {
-        element: <GuestRoute />,
+        element: <PublicLayout />,
         children: [
-          { path: '/login', element: <Login /> },
-          { path: '/register', element: <Register /> },
+          { path: '/', element: <Landing /> },
+          {
+            element: <GuestRoute />,
+            children: [
+              { path: '/login', element: <Login /> },
+              { path: '/register', element: <Register /> },
+            ],
+          },
         ],
       },
-    ],
-  },
-  {
-    element: <LazyAppLayout />,
-    children: [
-      // USER_FLOWS sitemap: market pages are public; only their actions (☆, add transaction) need login.
-      { path: '/markets', element: <Markets /> },
-      { path: '/coins/:id', element: <CoinDetail /> },
       {
-        element: <ProtectedRoute />,
+        element: <LazyAppLayout />,
         children: [
-          { path: '/dashboard', element: <Dashboard /> },
-          { path: '/portfolio', element: <Portfolio /> },
-          { path: '/watchlist', element: <Watchlist /> },
-          ...devRoutes,
+          // USER_FLOWS sitemap: market pages are public; only their actions (☆, add transaction) need login.
+          { path: '/markets', element: <Markets /> },
+          { path: '/coins/:id', element: <CoinDetail /> },
+          {
+            element: <ProtectedRoute />,
+            children: [
+              { path: '/dashboard', element: <Dashboard /> },
+              { path: '/portfolio', element: <Portfolio /> },
+              { path: '/watchlist', element: <Watchlist /> },
+              ...devRoutes,
+            ],
+          },
         ],
       },
+      {
+        element: <AuthAwareLayout />,
+        children: [{ path: '*', element: <NotFound /> }],
+      },
     ],
-  },
-  {
-    element: <AuthAwareLayout />,
-    children: [{ path: '*', element: <NotFound /> }],
   },
 ]);

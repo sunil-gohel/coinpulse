@@ -42,6 +42,7 @@ const PAGE_BY_PATH = [
 export function preloadPage(pathname) {
   if (pathname === '/') return;
   const page = PAGE_BY_PATH.find(([pattern]) => pattern.test(pathname))?.[1] ?? 'NotFound';
-  loaders[page]();
-  if (APP_SHELL_PAGES.has(page)) import('@/components/layout/AppLayout');
+  // Errors are ignored here: React.lazy imports the same file again and shows them properly.
+  loaders[page]().catch(() => {});
+  if (APP_SHELL_PAGES.has(page)) import('@/components/layout/AppLayout').catch(() => {});
 }
