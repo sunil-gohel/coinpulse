@@ -80,7 +80,7 @@ Research-led case study. Kit and rules: [`docs/ux/`](ux/research-plan.md). Never
 - [x] **D2** Dashboard: chosen layout + portfolio value chart (1W / 1M / ALL). New backend endpoint for value over time, built from the user's transactions + CoinGecko price history, with caching. → `feat(dashboard): refresh layout and add portfolio value chart`
 - [x] **D3** Data surfaces: Comfortable / Compact density toggle on Markets and Transactions; keyboard shortcuts (`/` focuses search, `N` opens a new transaction). → `feat(ui): add density toggle and keyboard shortcuts`
 - [x] **D4** Landing: Landing A + the "P/L, with the math showing" section. → `feat: refresh landing page`
-- [ ] **D5** Motion: number tick animation, success animation when a transaction is saved, respect `prefers-reduced-motion`. → `feat(ui): add motion`
+- [x] **D5** Motion: number tick animation, success animation when a transaction is saved, respect `prefers-reduced-motion`. → `feat(ui): add motion`
 - [ ] **D6** QA: Lighthouse accessibility 100, 360 / 768 / 1440 check, contrast check, live verify. → `fix(ui): design refresh qa`
   - Logged-out `GET /api/auth/me` returns 401, which the browser logs as a console error (Lighthouse best-practices 96). A 401 there is expected: answer "not logged in" without an error status, or otherwise stop logging it as an error.
   - Add `robots.txt` (Lighthouse SEO 91 without it).
